@@ -1,0 +1,263 @@
+# Design
+
+Supahand's visual system is the **Fold** system, shared in theme with its sibling projects and voiced for a hand at work. Paper and charcoal. One open hand. Ink that stays live while you think. No recolouring the hand.
+
+This document is the spec. Tokens live in [`../design/fold.css`](../design/fold.css); this page is the meaning.
+
+## Thesis
+
+> The hand is the instrument. Ink is how it thinks out loud.
+
+Concretely:
+
+- The hand is always the same hand. One open-palm silhouette, one gesture language, one ink line.
+- Work rides under the hand, never on top of it. Files, canvases, and sessions stay in their own colours; the hand and its ink sit in a clear layer above them.
+- State (pointing, grabbing, drawing, resting) is expressed by the hand's posture and the ink's behaviour. Never by recolouring the hand.
+- A clean desktop with one ink stroke is the default. Density of ink expresses how hard someone is thinking, not how decorated the surface is.
+
+This is also the interaction metaphor. The primary surface is a desktop you can reach into. You read what is happening by following the hand and reading the ink trail, not by hunting through panels.
+
+## Voice
+
+Supahand copy is plain, warm, and short. It sounds like a person at the desk, not a product announcement.
+
+- Say what the hand just did, in the past tense, with the object named: "Moved three notes to the tray", "Ink saved to this page".
+- Prefer verbs a hand actually performs: *point, grab, hold, drag, draw, circle, cross out, set down, let go.*
+- One sentence per state. No hype, no exclamation marks, no "excited to announce".
+- Errors name the thing and the next step: "That stroke didn't save. Your ink is still on screen — try again."
+- Empty states invite one action, not a tour: "Nothing here yet. Draw on it, or drop something in."
+- Labels are sentence case and literal: `Draw`, `Grab`, `Clear ink`, not `Ink Studio` or `Magic Canvas`.
+
+Avoid hand puns in UI chrome. The metaphor carries itself; the words stay literal so the surface stays usable when someone is tired or in a hurry.
+
+## Marks
+
+Three marks are locked. They are roles, not alternatives.
+
+| Mark | Role | Where it lives | Treatment |
+| --- | --- | --- | --- |
+| Open hand, flat mono silhouette | Structure | Favicon, 16–32 px, window chrome, light docs | `ink` on light, `paper-white` on dark. Only. |
+| Open hand, flat app tile | Product | Dock / taskbar icon, app launcher, dark UI chrome | `paper-100` / `paper-200` / `paper-300` facets on `charcoal-800`. No gradients. |
+| Open hand, cream still | Soul | Marketing, hero, onboarding empty states | Same paper hues plus grain and a soft warm shadow. No glow. |
+
+Mark hierarchy, smallest to largest: mono → app tile → cream still.
+
+Rules:
+
+- Never tint the mono mark. It is `ink` or `paper-white`. Only.
+- Never outline, rotate, or mirror the hand to mean a different state. Posture changes; the silhouette's construction does not.
+- The wordmark "Supahand" sits beside the mono mark in product chrome, or alone with the app tile in launchers. Medium weight, slightly tight tracking, sentence case: "Supahand", not "SUPAHAND" or "supahand".
+- Reserve a margin of half the mark's width on every side. No text, edge, or ink stroke enters it in brand contexts. Live ink on the canvas may pass under the mark in product use; it never repaints it.
+
+## Palette
+
+The Fold palette is paper and charcoal. Amber is a functional UI accent, not a brand colour. Hex values live in [`fold.css`](../design/fold.css); this page is the meaning.
+
+### Neutrals
+
+| Token | Hex | Use |
+| --- | --- | --- |
+| `ink` | `#0A0A0A` | Mono mark, text on light, default ink on light |
+| `charcoal-950` | `#121212` | App background |
+| `charcoal-900` | `#1A1A1A` | Panels, sidebar |
+| `charcoal-800` | `#242424` | Elevated cards, app icon tile |
+| `charcoal-700` | `#333333` | Borders, dividers |
+| `fog` | `#A8A29E` | Muted text, inactive |
+
+### Paper
+
+| Token | Hex | Use |
+| --- | --- | --- |
+| `paper-100` | `#F5F0E8` | Primary paper (mark face, light-mode background, default ink on dark) |
+| `paper-200` | `#E8E0D4` | Fold shade mid, canvas tint |
+| `paper-300` | `#D4C9B8` | Fold shade deep |
+| `paper-white` | `#FAFAF8` | Pure highlight, stills |
+
+### Accents (functional only)
+
+| Token | Hex (dark) | Hex (light) | Use |
+| --- | --- | --- | --- |
+| `signal` | `#E8B33D` | `#8C6110` | Primary buttons, focus ring, live-ink active colour, "live" status |
+| `fly` | `#3D9B6E` | `#3D9B6E` | Success, set down, saved |
+| `crash` | `#C45C5C` | `#C45C5C` | Errors only |
+
+On `signal`, label text is `ink` in dark mode and `paper-white` in light mode.
+
+Rules:
+
+- Logo and brand chrome stay paper + charcoal.
+- Amber (`signal`) is for UI signal: buttons, focus rings, the active ink tip, "live" indicators. Not identity.
+- Errors use `crash` on UI chrome only. Never paint the hand red.
+- No cyan sky gradients, metallic silver, chrome, or sci-fi glow anywhere in brand or product chrome.
+
+## Typography
+
+Geometric sans for product UI. Mono for logs, code, and ink annotations rendered as text.
+
+| Role | Family | Weight |
+| --- | --- | --- |
+| Product UI | Inter | 400 / 500 / 600 |
+| Wordmark | Inter | 500, −1% tracking |
+| Logs / code / timestamps | JetBrains Mono | 400 / 500 |
+
+Handwritten input is the user's ink, rendered as strokes (see Live ink). Supahand never fakes handwriting with a script font in UI chrome.
+
+## Live ink
+
+Live ink is Supahand's core interaction: a stroke appears under the pointer as it moves, with no perceptible lag, and stays exactly where it was left until someone moves or clears it.
+
+### Ink model
+
+- **One layer, above content, below chrome.** Ink lives on a transparent canvas that covers the work surface. It never edits the document beneath it. Export, copy, and clear act on the ink layer alone.
+- **Strokes, not pixels.** Every stroke is stored as an ordered point sequence with pressure and timestamp, so it can be replayed, re-flowed on resize, selected as one object, and exported as vector paths.
+- **Anchored, not floating.** Each stroke anchors to the surface coordinate beneath its first point. When the surface scrolls, ink scrolls with it. Ink anchored to a selection moves with that selection.
+- **Wet, then dry.** A stroke is *wet* while the pointer is down and for 180 ms after lift: it renders at full saturation with a soft edge. It then *dries* to its resting state — same colour, matte edge, slightly reduced width. Drying is a state cue, never a colour change.
+
+### Ink colours
+
+| Ink | Dark surface | Light surface | Meaning |
+| --- | --- | --- | --- |
+| Paper ink (default) | `paper-100` `#F5F0E8` | `ink` `#0A0A0A` | Ordinary drawing, pointing annotations |
+| Signal ink | `signal` `#E8B33D` | `#8C6110` | The one thing to look at; at most one signal stroke group per view |
+| Settled ink | `fly` `#3D9B6E` | `fly` `#3D9B6E` | Confirmed, done, set down |
+| Strike ink | `crash` `#C45C5C` | `crash` `#C45C5C` | Crossing out only; never freehand decoration |
+
+Colour is meaning, not decoration. If everything is signal, nothing is.
+
+### Stroke rendering
+
+- **Width follows pressure.** Pen pressure maps to 1–6 px at 1× scale; mouse and trackpad, which report no pressure, use velocity: fast movement thins to 1.5 px, slow deliberate movement settles at 3 px.
+- **Smoothing without lying.** Points are fitted with a light curve so the line feels like a pen, but corners the user clearly made stay corners. Never auto-straighten, auto-close, or snap ink to shapes without an explicit action.
+- **Latency budget.** Pointer capture to pixels on screen stays under one frame (16 ms at 60 Hz). If the budget is missed, drop smoothing first, never drop points.
+- **Tip.** Round cap and join everywhere. The active tip shows as a 6 px ring in `signal` with an `ink` centre dot while ink mode is armed and the pointer hovers.
+
+## Desktop interaction
+
+Supahand is a desktop-first workbench. The hand works through four modes; everything else is chrome around them.
+
+### Modes
+
+| Mode | Pointer | Hand posture | What it does |
+| --- | --- | --- | --- |
+| Rest | Arrow | Open, relaxed | Ordinary desktop use. Ink layer is visible but inert. |
+| Point | Finger extended | Pointing | Tap to focus, press-and-hold 300 ms to peek, drag to move the view. Leaves no ink. |
+| Grab | Closed hand | Gripping | Drag any object or selection. The object lifts 2 px with a soft shadow; release sets it down with the Settle motion. |
+| Ink | Pen tip ring | Holding a pen | Draw live ink (see above). `Esc` or pen lift + mode key returns to Rest. |
+
+Mode rules:
+
+- One mode at a time. The mode indicator sits in the top bar and at the pointer; both always agree.
+- Mode switches are keyboard-first: `V` Rest, `P` Point, `G` Grab, `I` Ink, `E` Erase. Every mode also has a toolbar control with the same label.
+- Switching modes mid-stroke finishes the stroke (dries it immediately) rather than discarding it.
+- Erase is a mode, not a delete key: dragging through ink removes whole strokes it touches. `Cmd/Ctrl+Z` restores them, in reverse order, one stroke per step.
+
+### Gesture language
+
+| Gesture | Meaning | Feedback |
+| --- | --- | --- |
+| Circle a thing | Select it and open its actions | Stroke dries, the circled object gets a `signal` outline |
+| Cross out | Remove / reject | Strike ink (see colours), then the object fades in 160 ms |
+| Underline once | Emphasise; link ink to the underlined object | Ink anchors to that object |
+| Lasso (closed free loop) | Group-select everything fully inside | Contents get `bg-selected`; ink stays as the boundary until deselect |
+| Flick off an edge | Dismiss / set aside | Object follows the flick with the Land motion, then rests off-canvas |
+| Long press (500 ms) | Hold in place while the other hand (second pointer / key) acts | Held object pulses once at 70% opacity, never spins |
+
+Gestures are recognised from dried-or-drying strokes only, never from UI clicks, so ordinary drawing beside an object never triggers it. Every gesture has a non-gesture equivalent (toolbar, menu, or keyboard) with the same label and result.
+
+### Surfaces and corners
+
+| Surface | Tokens | Treatment |
+| --- | --- | --- |
+| Work canvas (ink surface) | `bg-app` | Base surface. Ink renders above it. |
+| Navigation and inspection | `bg-panel`, `border-hairline` | Separate adjacent panes with a 1 px divider. Ink never crosses a pane boundary; a stroke that reaches an edge stops there. |
+| Composer and elevated surface | `bg-elevated`, `radius-lg` | 12 px radius around the composer group. Ink mode is suspended while typing. |
+| Inputs and code blocks | `bg-inset`, `border-control`, `radius-md` | Boundaries stay visible in both themes. Ink can annotate beside, never inside, a text field. |
+| Dialogs and drawers | `bg-panel`, `bg-overlay` | Dim the workbench underneath. The ink layer dims with it and accepts no new strokes until dismissal. |
+| Controls | `radius-md`, `control-min-height` | 8 px radius, 44 px minimum target. |
+
+At 1280 px and above the workbench has a 288 px navigation rail, a flexible canvas, and a 360–430 px inspection pane. Below 1280 px, navigation and inspection open as drawers over the canvas and the canvas stays visible. Below 768 px, use 16–24 px gutters and keep controls at least 44 px tall. Panes scroll independently; anchored ink scrolls with its pane.
+
+### Pointer, focus, and feedback
+
+- Use `bg-hover` for pointer feedback. The current surface and selection get the persistent `bg-selected` fill.
+- Use `border-focus` with the 2 px `stroke-focus` for keyboard focus. Hover, selection, and focus can appear together and must remain distinguishable without colour alone (fill, outline, and underline respectively).
+- Render 16 px interface glyphs in the surrounding control's text colour. The hand mark keeps its own colours.
+- Placeholders use `text-subtle` and reach 4.5:1 contrast in each theme.
+- Validation uses `bg-error` and `text-error`, with the field label and message kept together.
+- While a mode is armed, the pointer shows posture + tip; it never hides. No custom pointer may reduce the pointer below 16 px effective size.
+
+### Motion
+
+Motion is small and paper-like. The hand's motion is reaching, lifting, and setting down — nothing spins.
+
+| Motion | Spec | Duration / token |
+| --- | --- | --- |
+| Control hover / mode switch | Shared control timing, `ease-out` | 120 ms, `--fold-motion-control` |
+| Reach (mode arm) | Pointer posture cross-fades, tip ring scales 0.9 → 1.0 | 120 ms |
+| Lift (grab start) | Object rises 2 px, shadow softens in | 140 ms |
+| Settle (release / set down) | Object eases down, shadow tightens, 1° tilt returns to level | 180 ms, `--fold-motion-cast-settle` |
+| Land (flick / drop success) | Object travels its arc, then settles | 220 ms |
+| Dry (stroke lift) | Wet edge firms up; width relaxes to resting width | 180 ms |
+| Clear ink | Strokes fade in stroke order, last-drawn first | 160 ms per stroke, capped at 400 ms total |
+
+Easing is `cubic-bezier(0.22, 1, 0.36, 1)` throughout. `prefers-reduced-motion` removes lift, land, and dry animation (states change instantly) and freezes all decorative motion. Real-time ink drawing is never animated away — it is the user's own movement.
+
+## Light and dark
+
+The system inverts cleanly.
+
+- **Dark (default).** `charcoal-*` background, `paper-*` mark, text, and default ink.
+- **Light.** `paper-100` background, `ink` mark and default ink, `charcoal-900` text.
+
+In dark, accent amber is `signal` (`#E8B33D`). In light, use the deeper amber (`#8C6110`) so label and ink contrast stay at least 4.5:1. Ink colours swap per the table above; ink already on a canvas keeps the colour it was drawn with when the theme flips, and new ink uses the new theme's colour.
+
+## Components
+
+Components are minimal and rely on token, hand, and ink primitives.
+
+### Mode bar
+
+- Shows Rest, Point, Grab, Ink, Erase in that order, each with glyph, label, and shortcut.
+- The armed mode uses `bg-selected` plus a `signal` underline. Exactly one is armed.
+- A live-ink indicator (small wet-ink dot in `signal`) appears only while a stroke is wet.
+
+### Ink chip
+
+- Shows ink state for a selection: stroke count and state (`Wet`, `Dry`, `Saved`, `Error`) as text on `bg-elevated`, with a decorative dot in the matching `state-*` colour.
+- Keep the label visible so state is clear without colour. Never recolour existing ink to show state.
+
+### Button
+
+- **Primary.** `accent` with `text-on-accent` — starting a session, saving ink.
+- **Secondary.** `bg-elevated` with `border-control` — cancelling, clearing ink (with confirmation when ink is unsaved).
+- **Danger.** `text-error` label and border; hover uses `bg-error`.
+- Preserve the action label while busy. Disabled controls use `bg-disabled` and `text-disabled`.
+
+### Empty state
+
+- Use the idle hand mark at 28–32 px in product chrome. Marketing may use the cream still.
+- Title in `paper-100` (dark) or `ink` (light), body in `fog`, one primary CTA in `signal`.
+- One mark, one message, one action. No illustration spam.
+
+## Forbidden patterns
+
+- Recolouring the hand to mean a state, a mode, or an identity.
+- Painting the hand or the mark red for errors; `crash` lives on chips and strike ink only.
+- Fake handwriting fonts in UI chrome.
+- Auto-beautifying, straightening, or shape-snapping a user's stroke without an explicit action.
+- Ink that edits the document beneath it, or ink crossing pane, dialog, or text-field boundaries.
+- Spinning logos, shimmer on the mark, pulsing pointers, or gesture feedback that moves on its own.
+- Drop shadows under the brand mark in product chrome (shadows belong to lifted objects and premium stills).
+- Tailwind palette defaults. Use the tokens in [`fold.css`](../design/fold.css), exported as CSS custom properties and theme keys.
+
+## Implementation
+
+Tokens: [`../design/fold.css`](../design/fold.css) is the source. Import it once at the app root and map the `--fold-*` and `--ink-*` custom properties into the framework theme; components consume tokens by role, never raw hex.
+
+- Choose tokens by role so the same component renders in light and dark.
+- Store ink as vector stroke data (points, pressure, timestamp, anchor, colour token) beside the surface it annotates, never flattened into the surface's own content.
+- Honour `prefers-reduced-motion`, keep pointer-to-pixel latency under one frame, and give every gesture a labelled non-gesture equivalent.
+
+## Cross-references
+
+- [`../design/fold.css`](../design/fold.css) — Fold + live-ink tokens (hex, spacing, radii, motion).

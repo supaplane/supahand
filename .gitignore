@@ -1,0 +1,11 @@
+.tmp/
+.DS_Store
+node_modules/
+dist/
+target/
+.env*
+*.onnx
+*.gguf
+*.safetensors
+*.wav
+*.pcm
