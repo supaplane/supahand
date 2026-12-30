@@ -29,8 +29,20 @@ try {
     await input.press("Enter");
     await waitForInk(command);
   };
-  const screenshot = (name) =>
-    page.screenshot({ path: ".tmp/" + name + ".png", scale: "css" });
+  const screenshot = async (name) => {
+    // A matching layout can precede the first composited frame on X11.
+    await page.evaluate(
+      () =>
+        new Promise((resolve) => {
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+        }),
+    );
+    await page.screenshot({
+      path: ".tmp/" + name + ".png",
+      fullPage: true,
+      scale: "css",
+    });
+  };
   const fit = async (width, height) => {
     await page.waitForFunction(
       ([w, h]) => {
@@ -53,6 +65,21 @@ try {
     assert.equal(bounds.height, height);
     return bounds;
   };
+  await app.evaluate(async ({ BrowserWindow }) => {
+    const win = BrowserWindow.getAllWindows()[0];
+    if (!win.isVisible()) {
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(
+          () => reject(new Error("Guide did not open")),
+          4500,
+        );
+        win.once("show", () => {
+          clearTimeout(timer);
+          resolve();
+        });
+      });
+    }
+  });
   await button("Try it").waitFor();
   assert.equal(await input.getAttribute("placeholder"), "Circle Save");
   assert.equal(await input.inputValue(), "");
