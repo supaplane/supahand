@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en-AU" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Security — Supahand</title>
+    <meta name="description" content="Supahand security overview and responsible disclosure guidance for the offline practice preview.">
+    <meta name="theme-color" content="#121212">
+    <link rel="canonical" href="https://supaplane.github.io/supahand/security/">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../assets/fold.css">
+    <link rel="stylesheet" href="../assets/site.css">
+    <script src="../assets/site.js" defer></script>
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id="hands-seam" maskUnits="userSpaceOnUse" x="-16" y="-16" width="78" height="72">
+          <rect x="-16" y="-16" width="78" height="72" fill="white" />
+          <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" stroke="black" stroke-width="4" fill="black" />
+        </mask>
+        <symbol id="hands-mark" viewBox="0 0 46 40">
+          <g mask="url(#hands-seam)">
+            <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)" />
+          </g>
+          <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="nav-inner">
+        <a class="brand" href="../index.html" aria-label="Supahand home">
+          <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
+            <use href="#hands-mark" />
+          </svg>
+          <span>Supahand</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav-links">
+            <li><a href="../docs/index.html">Docs</a></li>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
+            <li><a class="nav-cta" href="../index.html#install">Install</a></li>
+            <li>
+              <button class="icon-button" type="button" data-theme-toggle aria-label="Switch to light theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z" />
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z" />
+                </svg>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="docs-hero">
+        <div class="wrap">
+          <div class="docs-hero-copy">
+            <p class="eyebrow">Trust &amp; policies · Last updated 30 December 2026</p>
+            <h1>Security &amp; responsible disclosure</h1>
+            <p class="lead">How the preview is isolated, what evidence helps, and how to report a problem without exposing private content.</p>
+          </div>
+          <div class="docs-emblem" aria-hidden="true">
+            <svg viewBox="0 0 46 40"><use href="#hands-mark" /></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap docs-layout">
+        <aside class="docs-sidebar">
+          <div class="sidebar-brand">
+            <svg viewBox="0 0 46 40" aria-hidden="true"><use href="#hands-mark" /></svg>
+            <span>Trust pages</span>
+          </div>
+          <nav aria-label="Trust and policies">
+            <p class="sidebar-label">Policies</p>
+            <ul>
+              <li><a href="../privacy/index.html">Privacy policy</a></li>
+              <li><a href="../security/index.html" aria-current="page">Security</a></li>
+              <li><a href="../terms/index.html">Terms of use</a></li>
+              <li><a href="../accessibility/index.html">Accessibility</a></li>
+              <li><a href="../credits/index.html">Credits & licences</a></li>
+            </ul>
+          </nav>
+        </aside>
+
+        <article class="docs-content policy-content">
+          <section class="doc-section">
+            
+            <div class="doc-callout warn">
+              <strong>Public issue tracker — do not post sensitive details</strong>
+              <p>
+                The only contact path currently stated by the project is
+                <a href="https://github.com/supaplane/supahand/issues">GitHub repository issues</a>, which are public. Do not include
+                credentials, tokens, raw observations, screenshots of private windows, speech
+                recordings or model weights in a report.
+              </p>
+            </div>
+
+            <h2>Reporting</h2>
+            <p>
+              Describe the problem with a minimal, synthetic reproduction: the exercise fixtures
+              are synthetic by design, and Guide is never exercised by injecting input. A private
+              disclosure channel, acknowledgement target and safe-harbour wording are not yet
+              stated in the repository and are not promised here. Nothing on this page promises a
+              response timeframe.
+            </p>
+
+            <h2>Scope of the current build</h2>
+            <p>
+              The practice window runs locally and offline, requests no microphone, screen or
+              accessibility permission, and has no input-injection channel. Accessibility, capture,
+              microphone, network and input are designed as separate grants, none of which the
+              current preview requests. Sandboxed renderers have no Node access, and native
+              operations are planned behind isolated workers with deadlines. A local broker is
+              designed to issue per-session grants, with <kbd>Esc</kbd> advancing the session epoch
+              and clearing pending work.
+            </p>
+
+            <h2>What helps a report</h2>
+            <ul>
+              <li>The branch and commit you ran.</li>
+              <li>Your operating system and runtime versions.</li>
+              <li>The exact steps using synthetic content.</li>
+              <li>What you expected versus what happened, with redacted evidence.</li>
+            </ul>
+
+            <h2>Model and dependency provenance</h2>
+            <p>
+              Future local speech packs are planned as separate, verified downloads showing size,
+              provenance and attribution before use. Model weights are not in Git and are not
+              bundled with the practice preview. Required dependency and model attribution must be
+              preserved when code or packs are redistributed.
+            </p>
+          </section>
+
+          <div class="colophon">
+            <svg viewBox="0 0 46 40" aria-hidden="true"><use href="#hands-mark" /></svg>
+            <span>Guide draws · You decide</span>
+          </div>
+
+          <div class="doc-footer-nav">
+            <a href="../index.html">← Back to landing</a>
+            <a href="../docs/index.html">Read the docs →</a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a class="footer-brand" href="../index.html">
+              <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
+                <use href="#hands-mark" />
+              </svg>
+              Supahand
+            </a>
+            <p class="footer-note">
+              Local-first desktop guide. Guide draws; your keyboard and mouse stay yours.
+            </p>
+            <span class="footer-status">Preview build · offline practice window</span>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <p class="footer-heading">Product</p>
+            <ul class="footer-links">
+              <li><a href="../index.html#practice">Practice window</a></li>
+              <li><a href="../index.html#install">Install preview</a></li>
+              <li><a href="../docs/index.html#design">Fold design</a></li>
+              <li><a href="../index.html#faq">FAQ</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Docs and source">
+            <p class="footer-heading">Docs &amp; source</p>
+            <ul class="footer-links">
+              <li><a href="../docs/index.html#start">Quickstart</a></li>
+              <li><a href="../docs/index.html#guide">Using Guide</a></li>
+              <li><a href="../docs/index.html#architecture">Architecture</a></li>
+              <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/supaplane/supahand/issues" rel="noopener">Issue board</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Trust and policies">
+            <p class="footer-heading">Trust &amp; policies</p>
+            <ul class="footer-links">
+              <li><a href="../privacy/index.html">Privacy policy</a></li>
+              <li><a href="../security/index.html" aria-current="page">Security</a></li>
+              <li><a href="../terms/index.html">Terms of use</a></li>
+              <li><a href="../accessibility/index.html">Accessibility</a></li>
+              <li><a href="../credits/index.html">Credits & licences</a></li>
+            </ul>
+          </nav>
+          <div class="footer-mark" aria-hidden="true">
+            <svg viewBox="0 0 46 40"><use href="#hands-mark" /></svg>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Supahand preview · Not a signed release</span>
+          <span>No analytics cookies on this site · <a href="#main">Back to top</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

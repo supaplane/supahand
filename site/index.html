@@ -15,58 +15,39 @@
       content="A local-first desktop guide that draws the answer over the app. Your keyboard and mouse stay yours."
     >
     <meta property="og:type" content="website">
-    <meta property="og:image" content="assets/og-card.png">
+    <meta property="og:url" content="https://supaplane.github.io/supahand/">
+    <meta property="og:image" content="https://supaplane.github.io/supahand/assets/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://supaplane.github.io/supahand/">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <script>
-      document.documentElement.classList.add("js");
-    </script>
     <link rel="stylesheet" href="assets/fold.css">
     <link rel="stylesheet" href="assets/site.css">
     <script src="assets/site.js" defer></script>
   </head>
   <body>
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id="hands-seam" maskUnits="userSpaceOnUse" x="-16" y="-16" width="78" height="72">
+          <rect x="-16" y="-16" width="78" height="72" fill="white" />
+          <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" stroke="black" stroke-width="4" fill="black" />
+        </mask>
+        <symbol id="hands-mark" viewBox="0 0 46 40">
+          <g mask="url(#hands-seam)">
+            <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)" />
+          </g>
+          <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" />
+        </symbol>
+      </defs>
+    </svg>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="wrap nav-inner">
+      <div class="nav-inner">
         <a class="brand" href="index.html" aria-label="Supahand home">
-          <svg
-            class="brand-mark"
-            viewBox="0 0 46 40"
-            aria-hidden="true"
-            focusable="false"
-            fill="currentColor"
-          >
-            <defs>
-              <mask
-                id="hand-seam"
-                maskUnits="userSpaceOnUse"
-                x="-16"
-                y="-16"
-                width="78"
-                height="72"
-              >
-                <rect x="-16" y="-16" width="78" height="72" fill="white" />
-                <path
-                  d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z"
-                  transform="translate(17 8)"
-                  stroke="black"
-                  stroke-width="4"
-                  fill="black"
-                />
-              </mask>
-            </defs>
-            <g mask="url(#hand-seam)">
-              <path
-                d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z"
-                transform="translate(29 0) scale(-1 1)"
-              />
-            </g>
-            <path
-              d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z"
-              transform="translate(17 8)"
-            />
+          <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
+            <use href="#hands-mark" />
           </svg>
           <span>Supahand</span>
         </a>
@@ -78,7 +59,7 @@
             <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
             <li><a class="nav-cta" href="#install">Install</a></li>
             <li>
-              <button class="icon-button" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+              <button class="icon-button" type="button" data-theme-toggle aria-label="Switch to light theme">
                 <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
                   <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z" />
                 </svg>
@@ -94,22 +75,17 @@
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
+        <svg class="hero-swoosh" viewBox="0 0 1200 420" aria-hidden="true" focusable="false">
+          <path pathLength="1" d="M-40 310C180 110 360 400 590 230S960 60 1250 220" />
+        </svg>
         <div class="wrap hero-grid">
           <div class="hero-copy">
             <p class="eyebrow">Local-first desktop guide</p>
-            <h1 class="hero-title" id="hero-title">
-              Ask the
-              <span class="ink-word">
-                window
-                <svg class="scribble" viewBox="0 0 200 16" aria-hidden="true" focusable="false">
-                  <path pathLength="1" d="M3 11c38-9 84-9 126-4 24 3 42 2 68-2" />
-                </svg>
-              </span>
-              in front of you.
-            </h1>
+            <h1 class="hero-title" id="hero-title">Ask the window in front of you.</h1>
             <p class="hero-lead">
-              Supahand draws the answer over the app — a ring around the button, an arrow to the
-              next step — while your keyboard and mouse stay yours.
+              In the offline practice window, Supahand draws the answer over the app — a ring
+              around the button, an arrow to the next step — while your keyboard and mouse stay
+              yours.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#install">
@@ -124,6 +100,9 @@
           </div>
 
           <div class="hero-visual">
+            <div class="hero-emblem" aria-hidden="true">
+              <svg viewBox="0 0 46 40"><use href="#hands-mark" /></svg>
+            </div>
             <div class="demo-shell">
               <div class="demo-stage" data-demo>
                 <svg
@@ -171,6 +150,7 @@
                       <path d="M92 113q68-50 136 0M92 118q68-49 136 0M98 109V96q62-43 124 0v13" stroke-width="1.5" />
                     </g>
 
+                    <rect class="ink-stroke ink-box demo-box" pathLength="1" x="454" y="24" width="116" height="60" rx="18" />
                     <path
                       class="ink-stroke ink-ring"
                       pathLength="1"
@@ -194,11 +174,7 @@
 
                   <g filter="url(#guide-shadow)">
                     <rect class="demo-guide-bg" x="184" y="386" width="352" height="54" rx="27" />
-                    <path
-                      class="demo-guide-hand"
-                      transform="translate(207 403) scale(0.56)"
-                      d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z"
-                    />
+                    <use class="demo-guide-hand" href="#hands-mark" x="204" y="400" width="31" height="27" />
                     <line class="guide-divider" x1="242" y1="399" x2="242" y2="427" />
                     <text class="demo-guide-command" x="258" y="414">Circle Save</text>
                     <rect class="demo-caret" x="341" y="400" width="1.5" height="18" />
@@ -208,13 +184,23 @@
                 </svg>
               </div>
               <div class="demo-meta">
-                <span>Synthetic practice window</span>
+                <span>Illustrative practice scene</span>
+                <span class="demo-mobile-hint">Circle Save draws a ring and arrow around Save.</span>
+                <span class="demo-status" data-demo-status aria-live="polite"></span>
                 <button class="replay-button" type="button" data-replay-demo>
                   <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M20 11a8 8 0 1 0 1.5 6M20 4v7h-7" />
                   </svg>
                   Replay ink
                 </button>
+              </div>
+              <div class="demo-chips" role="group" aria-label="Practice commands">
+                <button class="chip" type="button" data-demo-command="circle" aria-pressed="true">Circle Save</button>
+                <button class="chip" type="button" data-demo-command="arrow" aria-pressed="false">Arrow Search</button>
+                <button class="chip" type="button" data-demo-command="box" aria-pressed="false">Box Search</button>
+                <button class="chip" type="button" data-demo-command="clear" aria-pressed="false">Clear · Esc</button>
+                <button class="chip" type="button" data-demo-action="save">Try Save</button>
+                <button class="chip" type="button" data-demo-action="search">Try Search</button>
               </div>
             </div>
           </div>
@@ -247,15 +233,22 @@
               <span class="media-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span>Practice window · preview</span>
             </div>
-            <img
-              src="assets/practice.gif"
-              width="800"
-              height="512"
-              alt="Animated practice window: Guide draws a ring, arrow and Save label for Circle Save, then clears the ink."
-              loading="lazy"
-            >
+            <picture>
+              <source srcset="assets/practice-dark.png" media="(prefers-reduced-motion: reduce)">
+              <img
+                data-preview-image
+                src="assets/practice.gif"
+                data-animated="assets/practice.gif"
+                data-still="assets/practice-dark.png"
+                width="800"
+                height="512"
+                alt="Illustrative animated reconstruction of Guide drawing a ring, arrow and Save label for Circle Save, then clearing the ink. Pause the preview below."
+                loading="lazy"
+              >
+            </picture>
             <figcaption>
-              Synthetic capture. No microphone, screen recording or accessibility permission is used.
+              <span>Illustrative synthetic reconstruction — not an Electron capture. Actual Electron proof captures are in the docs. No microphone, screen recording or accessibility permission is used.</span>
+              <button class="replay-button" type="button" data-preview-toggle aria-pressed="false">Pause preview</button>
             </figcaption>
           </figure>
         </div>
@@ -351,7 +344,7 @@ bun install --frozen-lockfile</code></pre>
                   <path d="M4 16 16 4a3 3 0 0 1 4 4L8 20l-5 1zM14 6l4 4" />
                 </svg>
               </span>
-              <h3>It draws, it doesn’t drive.</h3>
+              <h3>No input channel.</h3>
               <p>
                 Guide never clicks, types or moves your pointer. Every mark is an annotation above
                 the window; the app underneath stays in charge.
@@ -383,10 +376,17 @@ bun install --frozen-lockfile</code></pre>
             </article>
           </div>
 
-          <blockquote class="quote-panel" data-reveal>
-            <p class="quote">“The hand is the instrument. Ink is how it thinks out loud.”</p>
-            <p class="quote-src">Fold design thesis</p>
-          </blockquote>
+          <figure class="quote-panel" data-reveal>
+            <div class="quote-mark" aria-hidden="true">
+              <svg viewBox="0 0 46 40"><use href="#hands-mark" /></svg>
+            </div>
+            <div>
+              <p class="quote">“The hand is the instrument. Ink is how it thinks out loud.”</p>
+              <figcaption class="quote-src">
+                Fold design thesis · <a href="docs/index.html#design">Read the spec</a>
+              </figcaption>
+            </div>
+          </figure>
         </div>
       </section>
 
@@ -424,7 +424,7 @@ bun install --frozen-lockfile</code></pre>
             <a class="doc-card" href="docs/index.html#design" data-reveal>
               <span class="doc-index">03 · FOLD</span>
               <h3>Design system</h3>
-              <p>Paper, charcoal, one hand and amber as a functional signal.</p>
+              <p>Paper, charcoal, overlapping hands and amber as a functional signal.</p>
               <svg class="doc-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
@@ -532,36 +532,57 @@ bun install --frozen-lockfile</code></pre>
     </main>
 
     <footer class="site-footer">
-      <div class="wrap footer-grid">
-        <div>
-          <a class="footer-brand" href="index.html">
-            <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
-              <defs>
-                <mask id="hand-seam-footer" maskUnits="userSpaceOnUse" x="-16" y="-16" width="78" height="72">
-                  <rect x="-16" y="-16" width="78" height="72" fill="white" />
-                  <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" stroke="black" stroke-width="4" fill="black" />
-                </mask>
-              </defs>
-              <g mask="url(#hand-seam-footer)">
-                <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)" />
-              </g>
-              <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" />
-            </svg>
-            Supahand
-          </a>
-          <p class="footer-note">
-            A local-first desktop guide. Built in the open with the Fold design system; Guide
-            draws, you decide.
-          </p>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a class="footer-brand" href="index.html">
+              <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
+                <use href="#hands-mark" />
+              </svg>
+              Supahand
+            </a>
+            <p class="footer-note">
+              Local-first desktop guide. Guide draws; your keyboard and mouse stay yours.
+            </p>
+            <span class="footer-status">Preview build · offline practice window</span>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <p class="footer-heading">Product</p>
+            <ul class="footer-links">
+              <li><a href="#practice">Practice window</a></li>
+              <li><a href="#install">Install preview</a></li>
+              <li><a href="docs/index.html#design">Fold design</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Docs and source">
+            <p class="footer-heading">Docs &amp; source</p>
+            <ul class="footer-links">
+              <li><a href="docs/index.html#start">Quickstart</a></li>
+              <li><a href="docs/index.html#guide">Using Guide</a></li>
+              <li><a href="docs/index.html#architecture">Architecture</a></li>
+              <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/supaplane/supahand/issues" rel="noopener">Issue board</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Trust and policies">
+            <p class="footer-heading">Trust &amp; policies</p>
+            <ul class="footer-links">
+              <li><a href="privacy/index.html">Privacy</a></li>
+              <li><a href="security/index.html">Security</a></li>
+              <li><a href="terms/index.html">Terms</a></li>
+              <li><a href="accessibility/index.html">Accessibility</a></li>
+              <li><a href="credits/index.html">Credits &amp; licences</a></li>
+            </ul>
+          </nav>
+          <div class="footer-mark" aria-hidden="true">
+            <svg viewBox="0 0 46 40"><use href="#hands-mark" /></svg>
+          </div>
         </div>
-        <ul class="footer-links">
-          <li><a href="docs/index.html#start">Quickstart</a></li>
-          <li><a href="docs/index.html#guide">Guide</a></li>
-          <li><a href="docs/index.html#design">Fold</a></li>
-          <li><a href="docs/index.html#architecture">Architecture</a></li>
-          <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
-          <li><a href="https://github.com/supaplane/supahand/issues" rel="noopener">Issues</a></li>
-        </ul>
+        <div class="footer-bottom">
+          <span>Supahand preview · Not a signed release</span>
+          <span>No analytics cookies on this site · <a href="#main">Back to top</a></span>
+        </div>
       </div>
     </footer>
   </body>
