@@ -19,6 +19,13 @@
   height: auto;
   flex: none;
   color: var(--hand-mark-color);
+  overflow: visible;
+}
+.fold-hands [data-palm="back"] {
+  transform-origin: 18px 30px;
+}
+.fold-hands [data-palm="front"] {
+  transform-origin: 28px 38px;
 }
 .fold-icon {
   width: var(--fold-icon-size);
@@ -38,6 +45,7 @@
     var(--fold-font-size-control)/var(--fold-line-height-control)
     var(--fold-font-ui);
   transition:
+    transform var(--fold-motion-control) var(--fold-ease-out),
     background-color var(--fold-motion-control) var(--fold-ease-out),
     border-color var(--fold-motion-control) var(--fold-ease-out);
 }
@@ -45,6 +53,11 @@
   flex: none;
   justify-content: center;
   cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fold-button:enabled:active:not(:focus-visible, :has(.fold-hands)) {
+    transform: scale(0.97);
+  }
 }
 .fold-button[data-variant="quiet"] {
   background: transparent;

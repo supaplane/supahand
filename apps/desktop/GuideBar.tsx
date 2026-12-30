@@ -1,8 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Button, Field, Hands, ThemeButton } from "../../design";
+import { Button, clapHands, Field, Hands, ThemeButton } from "../../design";
+import { playClap } from "./clap";
 
 const example = "Circle Save";
 const introKey = "supahand.practice.intro";
+const soundKey = "supahand.clap.muted";
+function soundEnabled() {
+  try {
+    return localStorage.getItem(soundKey) !== "yes";
+  } catch {
+    return true;
+  }
+}
+
 function firstVisit() {
   try {
     return localStorage.getItem(introKey) !== "done";
@@ -30,6 +40,7 @@ export function GuideBar({
   clear,
   undo,
 }: GuideBarProps) {
+  const [sound, setSound] = useState(soundEnabled);
   const [intro, setIntro] = useState(firstVisit);
   const [value, setValue] = useState("");
   const [error, setError] = useState("");
@@ -106,90 +117,80 @@ export function GuideBar({
   }
 
   const first = intro && !active && !value;
-  const grip = (
-    <span className="grip" title="Drag to move" aria-hidden="true" />
-  );
-  if (small)
-    return (
-      <header className="mini">
-        {grip}
-        <Button
-          variant="quiet"
-          className="symbol"
-          ref={compact}
-          aria-label="Open Guide"
-          title="Open Guide"
-          aria-keyshortcuts="Control+k Meta+k"
-          onClick={toggleSize}
-        >
-          <Hands />
-        </Button>
-      </header>
-    );
-
+  const toggleLabel = small ? "Open Guide" : "Minimise Guide";
   return (
     <header className="guide" aria-label="Supahand Guide">
       <form
-        className="bar"
+        className={small ? "mini" : "bar"}
         onSubmit={(event) => {
           event.preventDefault();
           run(first ? example : value);
         }}
       >
-        {grip}
+        <span className="grip" title="Drag to move" aria-hidden="true" />
         <Button
           variant="quiet"
           className="symbol"
-          title="Minimise Guide"
-          aria-label="Minimise Guide"
+          ref={compact}
+          title={toggleLabel}
+          aria-label={toggleLabel}
           aria-keyshortcuts="Control+k Meta+k"
-          onClick={toggleSize}
+          onClick={(event) => {
+            toggleSize();
+            if (!event.detail) return;
+            const contact = clapHands(event.currentTarget);
+            if (sound && contact !== undefined) playClap(contact);
+          }}
         >
           <Hands />
         </Button>
-        <Field
-          ref={field}
-          label="Guide command"
-          id="command"
-          value={value}
-          maxLength={64}
-          spellCheck={false}
-          autoComplete="off"
-          placeholder={first ? example : "Try Circle Save"}
-          onChange={(event) => {
-            setValue(event.target.value);
-            setError("");
-            setOptions(false);
-          }}
-          onClick={() => setOptions(false)}
-          aria-describedby={first ? "intro" : undefined}
-          error={error}
-          action={
-            <Button
-              type="submit"
-              variant="primary"
-              title={
-                first
-                  ? "Circle Save in the offline practice note (Enter)"
-                  : "Draw (Enter)"
+        {!small && (
+          <>
+            <Field
+              ref={field}
+              label="Guide command"
+              id="command"
+              value={value}
+              maxLength={64}
+              spellCheck={false}
+              autoComplete="off"
+              placeholder={first ? example : "Try Circle Save"}
+              onChange={(event) => {
+                setValue(event.target.value);
+                setError("");
+                setOptions(false);
+              }}
+              onClick={() => setOptions(false)}
+              aria-describedby={first ? "intro" : undefined}
+              error={error}
+              action={
+                <Button
+                  type="submit"
+                  variant="primary"
+                  title={
+                    first
+                      ? "Circle Save in the offline practice note (Enter)"
+                      : "Draw (Enter)"
+                  }
+                  disabled={!first && !value.trim()}
+                >
+                  {first ? "Try it" : "Draw"}
+                  <span aria-hidden="true">↵</span>
+                </Button>
               }
-              disabled={!first && !value.trim()}
-            >
-              {first ? "Try it" : "Draw"}
-              <span aria-hidden="true">↵</span>
-            </Button>
-          }
-        />
-        <Button
-          className="options-button"
-          aria-expanded={options}
-          aria-controls="guide-options"
-          aria-label="Guide options"
-          title="Guide options"
-          variant="quiet"
-          icon="options"
-          onClick={() => setOptions(!options)}
-        />
+            />
+            <Button
+              className="options-button"
+              aria-expanded={options}
+              aria-controls="guide-options"
+              aria-label="Guide options"
+              title="Guide options"
+              variant="quiet"
+              icon="options"
+              onClick={() => setOptions(!options)}
+            />
+          </>
+        )}
       </form>
       {first && (
         <span id="intro" className="hidden-label">
@@ -208,11 +209,26 @@ export function GuideBar({
         <Button variant="quiet" onClick={toggleIntro}>
           {intro ? "Skip" : "Replay introduction"}
         </Button>
+        <Button
+          variant="quiet"
+          icon={sound ? "sound" : "muted"}
+          aria-pressed={sound}
+          onClick={() => {
+            setSound(!sound);
+            try {
+              localStorage.setItem(soundKey, sound ? "yes" : "no");
+            } catch {
+              /* Keep the preference for this session. */
+            }
+          }}
+        >
+          Clap sound
+        </Button>
         <Button variant="quiet" className="quit" onClick={() => window.close()}>
           Quit Supahand
         </Button>
       </div>
-      <div className="feedback" hidden={!active || options}>
+      <div className="feedback" hidden={small || !active || options}>
         <output>{status}</output>
         {canUndo && (
           <Button variant="quiet" onClick={undo}>

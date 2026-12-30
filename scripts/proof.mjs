@@ -5,11 +5,35 @@ import { resolve } from "node:path";
 await mkdir(".tmp", { recursive: true });
 const profile = await mkdtemp(resolve(".tmp/proof-profile-"));
 const app = await _electron.launch({
-  args: ["apps/desktop/main.cjs", "--user-data-dir=" + profile],
+  args: ["apps/desktop/main.cjs", "--mute-audio", "--user-data-dir=" + profile],
 });
 try {
   const page = await app.firstWindow();
   page.setDefaultTimeout(4500);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  // Inspect the real animation and buffer before Chromium plays them. The
+  // proof window is muted so tests never make sound on the host.
+  await page.addInitScript(() => {
+    window.claps = [];
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (when) {
+      const samples = this.buffer.getChannelData(0);
+      window.claps.push({
+        peak: Math.max(...samples.map(Math.abs)),
+        delay: when - this.context.currentTime,
+        latency: this.context.outputLatency,
+      });
+      return start.apply(this, arguments);
+    };
+    document.addEventListener("click", (event) => {
+      if (event.target.closest(".symbol")) {
+        window.palms = Array.from(
+          document.querySelectorAll("[data-palm]"),
+          (palm) => palm.getAnimations()[0]?.effect.getTiming().duration ?? 0,
+        );
+      }
+    });
+  });
   const input = page.getByLabel("Guide command");
   const button = (name) => page.getByRole("button", { name, exact: true });
   const options = button("Guide options");
@@ -122,6 +146,11 @@ try {
   await waitForInk("Circle Save");
   await options.click();
   await fit(360, 239);
+  const finishMotion = () =>
+    page.evaluate(() =>
+      Promise.all(document.getAnimations().map((a) => a.finished)),
+    );
+  await finishMotion();
   await screenshot("options");
   await button("Light theme").click();
   await button("Arrow Search").click();
@@ -132,16 +161,23 @@ try {
   await page.getByText("Search opened").waitFor();
   await button("Undo").click();
   await waitForInk("Circle Save");
+  assert.deepEqual(await page.evaluate(() => window.claps), []);
   await button("Minimise Guide").click();
   await button("Open Guide").waitFor();
+  assert.deepEqual(await page.evaluate(() => window.palms), [220, 220, 220]);
+  const [clap] = await page.evaluate(() => window.claps);
+  assert.ok(clap.peak > 0 && clap.peak < 1);
+  assert.ok(Math.abs(clap.delay - Math.max(0, 0.11 - clap.latency)) < 0.02);
   const folded = await fit(66, 54);
-  assert.equal(folded.x + folded.width / 2, initial.x + initial.width / 2);
+  assert.equal(folded.x, initial.x);
   assert.equal(await page.locator("section").isVisible(), false);
+  await finishMotion();
   await screenshot("minimised");
   await page.keyboard.press("Control+k");
   await input.waitFor();
   await fit(360, 221);
   await page.locator("svg ellipse").waitFor();
+  assert.equal(await page.evaluate(() => window.claps.length), 1);
   await input.fill("Box Search");
   await input.press("Enter");
   await input.press("Escape");
@@ -150,6 +186,23 @@ try {
   assert.equal(await page.locator("[data-mark-kind]").count(), 0);
   await fit(360, 54);
   await screenshot("compact");
+  await options.click();
+  const sound = button("Clap sound");
+  assert.equal(await sound.getAttribute("aria-pressed"), "true");
+  await sound.click();
+  await page.reload();
+  await options.click();
+  assert.equal(await sound.getAttribute("aria-pressed"), "false");
+  await button("Minimise Guide").click();
+  await fit(66, 54);
+  assert.deepEqual(await page.evaluate(() => window.palms), [220, 220, 220]);
+  await finishMotion();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await button("Open Guide").click();
+  await fit(360, 54);
+  assert.deepEqual(await page.evaluate(() => window.palms), [0, 0, 0]);
+  assert.deepEqual(await page.evaluate(() => window.claps), []);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await input.fill("Invalid");
   await input.press("Enter");
   await page.getByRole("alert").waitFor();
@@ -226,7 +279,7 @@ try {
     button("Quit Supahand").click(),
   ]);
   console.log(
-    "Passed native 360x54, 66x54, 360x221 and 360x239 bounds, all 16 practice commands, first use, return, replay, skip, keyboard, validation, expiry, themes, focus, click-through, undo, cancellation and quit",
+    "Passed native 360x54, 66x54, 360x221 and 360x239 bounds, clap timing and mute, reduced motion, all 16 practice commands, first use, return, replay, skip, keyboard, validation, expiry, themes, focus, click-through, undo, cancellation and quit",
   );
 } finally {
   await app.close();
