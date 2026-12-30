@@ -3,9 +3,13 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Credits & licences — Supahand</title>
-    <meta name="description" content="Supahand credits and attributions for Fold, runtime dependencies, fonts and the planned local speech pack.">
+    <title>Credits and licences - Supahand</title>
+    <meta name="description" content="Supahand uses Electron, React and other open-source dependencies.">
     <meta name="theme-color" content="#121212">
+    <meta property="og:title" content="Credits and licences - Supahand">
+    <meta property="og:description" content="Supahand uses Electron, React and other open-source dependencies.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://supaplane.github.io/supahand/credits/">
     <link rel="canonical" href="https://supaplane.github.io/supahand/credits/">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/fold.css">
@@ -27,10 +31,11 @@
         </symbol>
       </defs>
     </svg>
+
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="nav-inner">
+      <div class="wrap header-inner">
         <a class="brand" href="../index.html" aria-label="Supahand home">
           <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
             <use href="#hands-mark" />
@@ -40,9 +45,7 @@
         <nav aria-label="Main">
           <ul class="nav-links">
             <li><a href="../docs/index.html">Docs</a></li>
-            <li><a href="../index.html">Home</a></li>
             <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
-            <li><a class="nav-cta" href="../index.html#install">Install</a></li>
             <li>
               <button class="icon-button" type="button" data-theme-toggle aria-label="Switch to light theme">
                 <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -61,155 +64,74 @@
     <main id="main">
       <div class="docs-hero">
         <div class="wrap">
-          <div class="docs-hero-copy">
-            <p class="eyebrow">Trust &amp; policies · Last updated 30 December 2026</p>
-            <h1>Credits &amp; licences</h1>
-            <p class="lead">The design system, runtime dependencies and planned model attribution behind Supahand and this site.</p>
-          </div>
-          <div class="docs-emblem" aria-hidden="true">
-            <svg viewBox="0 0 46 40"><use href="#hands-mark" /></svg>
-          </div>
+          <p class="doc-meta">Last updated 30 December 2026</p>
+          <h1>Credits and licences</h1>
+          <p class="lead">Supahand uses Electron, React and other open-source dependencies.</p>
         </div>
       </div>
 
       <div class="wrap docs-layout">
-        <aside class="docs-sidebar">
-          <div class="sidebar-brand">
-            <svg viewBox="0 0 46 40" aria-hidden="true"><use href="#hands-mark" /></svg>
-            <span>Trust pages</span>
-          </div>
-          <nav aria-label="Trust and policies">
-            <p class="sidebar-label">Policies</p>
-            <ul>
-              <li><a href="../privacy/index.html">Privacy policy</a></li>
-              <li><a href="../security/index.html">Security</a></li>
-              <li><a href="../terms/index.html">Terms of use</a></li>
-              <li><a href="../accessibility/index.html">Accessibility</a></li>
-              <li><a href="../credits/index.html" aria-current="page">Credits & licences</a></li>
-            </ul>
-          </nav>
+        <aside class="docs-sidebar" aria-label="Policies">
+          <p class="sidebar-label">Policies</p>
+          <ul>
+            <li><a href="../privacy/index.html">Privacy</a></li>
+            <li><a href="../terms/index.html">Terms</a></li>
+            <li><a href="../security/index.html">Security</a></li>
+            <li><a href="../accessibility/index.html">Accessibility</a></li>
+            <li><a href="../credits/index.html" aria-current="page">Credits and licences</a></li>
+          </ul>
         </aside>
 
-        <article class="docs-content policy-content">
-          <section class="doc-section">
-            
-            <div class="doc-callout">
-              <strong>Project licence</strong>
-              <p>
-                No licence file is currently included in the repository snapshot, so no licence
-                for Supahand’s own code is asserted here. The project should publish its licence
-                before wider distribution.
-              </p>
-            </div>
-
-            <h2>Design system</h2>
-            <p>
-              Fold tokens, controls, the overlapping-hands mark and the SVG ink renderer are part of
-              this project; see <a href="../docs/index.html#design">Fold design</a>,
-              <a href="https://github.com/supaplane/supahand/blob/main/docs/design.md">docs/design.md</a> and
-              <a href="https://github.com/supaplane/supahand/blob/main/design/fold.css">design/fold.css</a>. The interface glyphs
-              and hand mark on this site are part of the Fold component set.
-            </p>
-            <p>
-              Typography names Inter for product UI and JetBrains Mono for logs, code and
-              annotations. The renderer and this site bundle no third-party font files and use
-              local font stacks with system fallbacks.
-            </p>
-
-            <h2>Runtime and build tools</h2>
-            <p>
-              Bun 1.3.14 and Node.js 22 or newer run the preview; Electron provides the desktop
-              shell. The dependency manifest (<code>package.json</code>) is the authoritative list
-              of packages and versions, including React and React DOM at runtime and Playwright,
-              Prettier and TypeScript for development checks. Their licences apply to those
-              packages and are documented upstream; they are not reproduced here. Required
-              dependency attribution must be preserved when code or packs are redistributed.
-            </p>
-
-            <h2>Planned model pack (not shipped in this preview)</h2>
-            <p>
-              A pinned Parakeet TDT 0.6B v3 int8 pack for sherpa-onnx is planned as a separate,
-              verified download showing size, provenance and <strong>CC BY 4.0 attribution</strong>,
-              with pause, retry and removal. Model weights are not in Git and are not bundled with
-              the practice preview.
-            </p>
-
-            <h2>Media</h2>
-            <p>
-              The landing-page GIF, light/dark stills and social card are illustrative synthetic
-              renders of the practice interaction created from the website’s SVG scene; they are
-              not captures of the Electron app. Actual Electron proof captures of the synthetic
-              practice window appear in the docs. None of these renders uses a microphone,
-              screen-recording or accessibility permission, and the site uses no third-party
-              logos, screenshots or brand assets.
-            </p>
+        <div class="docs-content policy-content">
+          <section class="doc-section" id="credits-1" aria-labelledby="credits-1-title">
+            <h2 id="credits-1-title">Project</h2>
+            <p>The interface copy, Fold design tokens and overlapping-hands mark are part of the Supahand project. The site uses local font stacks for Inter and JetBrains Mono; no web fonts are downloaded.</p>
           </section>
-
-          <div class="colophon">
-            <svg viewBox="0 0 46 40" aria-hidden="true"><use href="#hands-mark" /></svg>
-            <span>Guide draws · You decide</span>
-          </div>
-
-          <div class="doc-footer-nav">
-            <a href="../index.html">← Back to landing</a>
-            <a href="../docs/index.html">Read the docs →</a>
-          </div>
-        </article>
+          <section class="doc-section" id="credits-2" aria-labelledby="credits-2-title">
+            <h2 id="credits-2-title">Dependencies</h2>
+            <p>Electron, React and other dependencies keep their own licences. See the <a href="https://github.com/supaplane/supahand/blob/feat/fold-system/package.json">package manifest</a> and <a href="https://github.com/supaplane/supahand/blob/feat/fold-system/bun.lock">lockfile</a> on the preview branch for the current list.</p>
+          </section>
+          <section class="doc-section" id="credits-3" aria-labelledby="credits-3-title">
+            <h2 id="credits-3-title">Media</h2>
+            <p>Practice window captures come from the Electron app using synthetic notes. No third-party screenshots, product names or research artefacts are used on this site.</p>
+          </section>
+          <section class="doc-section" id="credits-4" aria-labelledby="credits-4-title">
+            <h2 id="credits-4-title">Planned models</h2>
+            <p>Parakeet is planned for later speech transcription under CC BY 4.0. No speech model or weights are included in this preview.</p>
+          </section>
+          <section class="doc-section" id="credits-5" aria-labelledby="credits-5-title">
+            <h2 id="credits-5-title">Licence status</h2>
+            <p>This repository does not currently include a licence file.</p>
+          </section>
+        </div>
       </div>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <div class="footer-grid">
-          <div class="footer-brand-col">
-            <a class="footer-brand" href="../index.html">
-              <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
-                <use href="#hands-mark" />
-              </svg>
-              Supahand
-            </a>
-            <p class="footer-note">
-              Local-first desktop guide. Guide draws; your keyboard and mouse stay yours.
-            </p>
-            <span class="footer-status">Preview build · offline practice window</span>
-          </div>
-          <nav class="footer-col" aria-label="Product">
-            <p class="footer-heading">Product</p>
-            <ul class="footer-links">
-              <li><a href="../index.html#practice">Practice window</a></li>
-              <li><a href="../index.html#install">Install preview</a></li>
-              <li><a href="../docs/index.html#design">Fold design</a></li>
-              <li><a href="../index.html#faq">FAQ</a></li>
-            </ul>
-          </nav>
-          <nav class="footer-col" aria-label="Docs and source">
-            <p class="footer-heading">Docs &amp; source</p>
-            <ul class="footer-links">
-              <li><a href="../docs/index.html#start">Quickstart</a></li>
-              <li><a href="../docs/index.html#guide">Using Guide</a></li>
-              <li><a href="../docs/index.html#architecture">Architecture</a></li>
-              <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
-              <li><a href="https://github.com/supaplane/supahand/issues" rel="noopener">Issue board</a></li>
-            </ul>
-          </nav>
-          <nav class="footer-col" aria-label="Trust and policies">
-            <p class="footer-heading">Trust &amp; policies</p>
-            <ul class="footer-links">
-              <li><a href="../privacy/index.html">Privacy policy</a></li>
-              <li><a href="../security/index.html">Security</a></li>
-              <li><a href="../terms/index.html">Terms of use</a></li>
-              <li><a href="../accessibility/index.html">Accessibility</a></li>
-              <li><a href="../credits/index.html" aria-current="page">Credits & licences</a></li>
-            </ul>
-          </nav>
-          <div class="footer-mark" aria-hidden="true">
-            <svg viewBox="0 0 46 40"><use href="#hands-mark" /></svg>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span>Supahand preview · Not a signed release</span>
-          <span>No analytics cookies on this site · <a href="#main">Back to top</a></span>
-        </div>
+    <footer class="site-footer footer-simple">
+      <div class="wrap footer-simple-inner">
+        <a class="footer-brand" href="../index.html">
+          <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
+            <use href="#hands-mark" />
+          </svg>
+          Supahand
+        </a>
+        <nav aria-label="Footer">
+          <ul class="footer-links footer-links-inline">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../docs/index.html">Docs</a></li>
+            <li><a href="../index.html#install">Run locally</a></li>
+            <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
+            <li><a href="../privacy/index.html">Privacy</a></li>
+            <li><a href="../terms/index.html">Terms</a></li>
+            <li><a href="../security/index.html">Security</a></li>
+            <li><a href="../accessibility/index.html">Accessibility</a></li>
+            <li><a href="../credits/index.html">Credits</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>Preview build. Not signed or released.</span>
+        <span>No analytics cookies.</span>
       </div>
     </footer>
   </body>

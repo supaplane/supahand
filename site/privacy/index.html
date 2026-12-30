@@ -3,9 +3,13 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Privacy policy — Supahand</title>
-    <meta name="description" content="Supahand privacy policy for the local-first offline practice preview, the static site and planned permissions.">
+    <title>Privacy - Supahand</title>
+    <meta name="description" content="The practice window runs offline. Supahand saves whether you completed the introduction. This website saves your theme choice in your browser.">
     <meta name="theme-color" content="#121212">
+    <meta property="og:title" content="Privacy - Supahand">
+    <meta property="og:description" content="The practice window runs offline. Supahand saves whether you completed the introduction. This website saves your theme choice in your browser.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://supaplane.github.io/supahand/privacy/">
     <link rel="canonical" href="https://supaplane.github.io/supahand/privacy/">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/fold.css">
@@ -27,10 +31,11 @@
         </symbol>
       </defs>
     </svg>
+
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="nav-inner">
+      <div class="wrap header-inner">
         <a class="brand" href="../index.html" aria-label="Supahand home">
           <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
             <use href="#hands-mark" />
@@ -40,9 +45,7 @@
         <nav aria-label="Main">
           <ul class="nav-links">
             <li><a href="../docs/index.html">Docs</a></li>
-            <li><a href="../index.html">Home</a></li>
             <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
-            <li><a class="nav-cta" href="../index.html#install">Install</a></li>
             <li>
               <button class="icon-button" type="button" data-theme-toggle aria-label="Switch to light theme">
                 <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -61,154 +64,74 @@
     <main id="main">
       <div class="docs-hero">
         <div class="wrap">
-          <div class="docs-hero-copy">
-            <p class="eyebrow">Trust &amp; policies · Last updated 30 December 2026</p>
-            <h1>Privacy policy</h1>
-            <p class="lead">What the offline practice preview does with your information today, and what is planned for later capabilities.</p>
-          </div>
-          <div class="docs-emblem" aria-hidden="true">
-            <svg viewBox="0 0 46 40"><use href="#hands-mark" /></svg>
-          </div>
+          <p class="doc-meta">Last updated 30 December 2026</p>
+          <h1>Privacy</h1>
+          <p class="lead">The practice window runs offline. Supahand saves whether you completed the introduction. This website saves your theme choice in your browser.</p>
         </div>
       </div>
 
       <div class="wrap docs-layout">
-        <aside class="docs-sidebar">
-          <div class="sidebar-brand">
-            <svg viewBox="0 0 46 40" aria-hidden="true"><use href="#hands-mark" /></svg>
-            <span>Trust pages</span>
-          </div>
-          <nav aria-label="Trust and policies">
-            <p class="sidebar-label">Policies</p>
-            <ul>
-              <li><a href="../privacy/index.html" aria-current="page">Privacy policy</a></li>
-              <li><a href="../security/index.html">Security</a></li>
-              <li><a href="../terms/index.html">Terms of use</a></li>
-              <li><a href="../accessibility/index.html">Accessibility</a></li>
-              <li><a href="../credits/index.html">Credits & licences</a></li>
-            </ul>
-          </nav>
+        <aside class="docs-sidebar" aria-label="Policies">
+          <p class="sidebar-label">Policies</p>
+          <ul>
+            <li><a href="../privacy/index.html" aria-current="page">Privacy</a></li>
+            <li><a href="../terms/index.html">Terms</a></li>
+            <li><a href="../security/index.html">Security</a></li>
+            <li><a href="../accessibility/index.html">Accessibility</a></li>
+            <li><a href="../credits/index.html">Credits and licences</a></li>
+          </ul>
         </aside>
 
-        <article class="docs-content policy-content">
-          <section class="doc-section">
-            
-            <div class="doc-callout">
-              <strong>Early local-first preview</strong>
-              <p>
-                Last updated 30 December 2026. Contact: <a href="https://github.com/supaplane/supahand/issues">GitHub repository issues</a>
-                — the only contact path currently stated by the project.
-              </p>
-            </div>
-
-            <h2>The offline practice window (current build)</h2>
-            <p>
-              Supahand’s practice window runs on your own machine, offline, with no account and
-              no model. It does not request a microphone, screen-recording or accessibility
-              permission, and it does not send telemetry. The only local preference Guide saves in
-              this build is whether you have completed the introduction; commands and observed
-              content are not stored with that preference. Ink expires after 30 seconds.
-            </p>
-
-            <h2>This website</h2>
-            <p>
-              These pages are static files hosted with GitHub Pages. The site scripts store one
-              thing in your browser: your light/dark theme choice
-              (<code>supahand.site.theme</code>, in <code>localStorage</code>). The pages contain
-              no analytics script, no advertising cookies and no tracking pixels. This policy does
-              not describe GitHub’s own handling of requests to GitHub Pages.
-            </p>
-
-            <h2>What is planned, separately</h2>
-            <p>
-              Selected-window observation, local speech and hosted models are planned future
-              capabilities, not part of the practice preview. The design treats accessibility,
-              capture, microphone, network and input (“acting”) as separate grants: each would
-              need its own explicit, visible opt-in before use. History is planned to be off by
-              default. Under the current design rules, hosted requests would receive only an
-              approved selected region after the destination is shown to you.
-            </p>
-
-            <h2>What you post</h2>
-            <p>
-              Issues on the public repository are visible to anyone. Do not post credentials, raw
-              observations, speech, screenshots of private content or model weights in an issue or
-              diagnostic. No raw observations, credentials, speech or model weights belong in Git.
-            </p>
-
-            <h2>Changes</h2>
-            <p>
-              As capabilities move from planned to shipped, this page is expected to change. The
-              repository history records changes; no separate notification list is offered for the
-              preview.
-            </p>
+        <div class="docs-content policy-content">
+          <section class="doc-section" id="privacy-1" aria-labelledby="privacy-1-title">
+            <h2 id="privacy-1-title">What the practice window stores</h2>
+            <p>The practice window runs offline. It saves whether you completed the introduction in its local application data. It does not send observations, speech, screenshots or usage data anywhere.</p>
           </section>
-
-          <div class="colophon">
-            <svg viewBox="0 0 46 40" aria-hidden="true"><use href="#hands-mark" /></svg>
-            <span>Guide draws · You decide</span>
-          </div>
-
-          <div class="doc-footer-nav">
-            <a href="../index.html">← Back to landing</a>
-            <a href="../docs/index.html">Read the docs →</a>
-          </div>
-        </article>
+          <section class="doc-section" id="privacy-2" aria-labelledby="privacy-2-title">
+            <h2 id="privacy-2-title">What this website uses</h2>
+            <p>This site is served by GitHub Pages and has no analytics, advertising or tracking scripts. Your browser stores your selected theme in localStorage under <code>supahand.site.theme</code>. GitHub may process request logs under its own privacy statement.</p>
+          </section>
+          <section class="doc-section" id="privacy-3" aria-labelledby="privacy-3-title">
+            <h2 id="privacy-3-title">What is planned</h2>
+            <p>Microphone access, screen capture, selected-window observation and model providers are planned for later. They are not part of this preview. Each will be a separate opt-in step before it can be used.</p>
+          </section>
+          <section class="doc-section" id="privacy-4" aria-labelledby="privacy-4-title">
+            <h2 id="privacy-4-title">Reporting a problem</h2>
+            <p>GitHub issues are public. Do not include credentials, private screenshots, recordings, personal data or raw observations in an issue. See the <a href="../security/index.html">security page</a> for safe reporting.</p>
+          </section>
+          <section class="doc-section" id="privacy-5" aria-labelledby="privacy-5-title">
+            <h2 id="privacy-5-title">Changes</h2>
+            <p>This policy will be updated before any new data collection ships.</p>
+          </section>
+        </div>
       </div>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <div class="footer-grid">
-          <div class="footer-brand-col">
-            <a class="footer-brand" href="../index.html">
-              <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
-                <use href="#hands-mark" />
-              </svg>
-              Supahand
-            </a>
-            <p class="footer-note">
-              Local-first desktop guide. Guide draws; your keyboard and mouse stay yours.
-            </p>
-            <span class="footer-status">Preview build · offline practice window</span>
-          </div>
-          <nav class="footer-col" aria-label="Product">
-            <p class="footer-heading">Product</p>
-            <ul class="footer-links">
-              <li><a href="../index.html#practice">Practice window</a></li>
-              <li><a href="../index.html#install">Install preview</a></li>
-              <li><a href="../docs/index.html#design">Fold design</a></li>
-              <li><a href="../index.html#faq">FAQ</a></li>
-            </ul>
-          </nav>
-          <nav class="footer-col" aria-label="Docs and source">
-            <p class="footer-heading">Docs &amp; source</p>
-            <ul class="footer-links">
-              <li><a href="../docs/index.html#start">Quickstart</a></li>
-              <li><a href="../docs/index.html#guide">Using Guide</a></li>
-              <li><a href="../docs/index.html#architecture">Architecture</a></li>
-              <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
-              <li><a href="https://github.com/supaplane/supahand/issues" rel="noopener">Issue board</a></li>
-            </ul>
-          </nav>
-          <nav class="footer-col" aria-label="Trust and policies">
-            <p class="footer-heading">Trust &amp; policies</p>
-            <ul class="footer-links">
-              <li><a href="../privacy/index.html" aria-current="page">Privacy policy</a></li>
-              <li><a href="../security/index.html">Security</a></li>
-              <li><a href="../terms/index.html">Terms of use</a></li>
-              <li><a href="../accessibility/index.html">Accessibility</a></li>
-              <li><a href="../credits/index.html">Credits & licences</a></li>
-            </ul>
-          </nav>
-          <div class="footer-mark" aria-hidden="true">
-            <svg viewBox="0 0 46 40"><use href="#hands-mark" /></svg>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span>Supahand preview · Not a signed release</span>
-          <span>No analytics cookies on this site · <a href="#main">Back to top</a></span>
-        </div>
+    <footer class="site-footer footer-simple">
+      <div class="wrap footer-simple-inner">
+        <a class="footer-brand" href="../index.html">
+          <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
+            <use href="#hands-mark" />
+          </svg>
+          Supahand
+        </a>
+        <nav aria-label="Footer">
+          <ul class="footer-links footer-links-inline">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../docs/index.html">Docs</a></li>
+            <li><a href="../index.html#install">Run locally</a></li>
+            <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
+            <li><a href="../privacy/index.html">Privacy</a></li>
+            <li><a href="../terms/index.html">Terms</a></li>
+            <li><a href="../security/index.html">Security</a></li>
+            <li><a href="../accessibility/index.html">Accessibility</a></li>
+            <li><a href="../credits/index.html">Credits</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>Preview build. Not signed or released.</span>
+        <span>No analytics cookies.</span>
       </div>
     </footer>
   </body>

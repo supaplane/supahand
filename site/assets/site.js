@@ -1,346 +1,189 @@
 (() => {
   const root = document.documentElement;
-  root.classList.add("js");
   const themeKey = "supahand.site.theme";
-  const themeButton = document.querySelector("[data-theme-toggle]");
+  const themeToggle = document.querySelector("[data-theme-toggle]");
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const prefersLight = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
 
-  function applyTheme(theme, persist = true) {
-    const next = theme === "light" ? "light" : "dark";
-    root.dataset.theme = next;
-    if (persist) {
-      try {
-        localStorage.setItem(themeKey, next);
-      } catch {
-        /* The theme still applies for this page. */
-      }
-    }
-    if (themeButton) {
-      const nextLabel =
-        next === "light" ? "Switch to dark theme" : "Switch to light theme";
-      themeButton.setAttribute("aria-label", nextLabel);
-    }
-    if (themeMeta) {
-      themeMeta.setAttribute("content", next === "light" ? "#f5f0e8" : "#121212");
-    }
-  }
+  const live = document.createElement("div");
+  live.className = "sr-only";
+  live.setAttribute("role", "status");
+  live.setAttribute("aria-live", "polite");
+  document.body.append(live);
 
-  try {
-    const saved = localStorage.getItem(themeKey);
-    if (saved === "light" || saved === "dark") applyTheme(saved, false);
-    else applyTheme("dark", false);
-  } catch {
-    applyTheme("dark", false);
-  }
+  const announce = (message) => {
+    live.textContent = message;
+  };
 
-  themeButton?.addEventListener("click", () => {
-    applyTheme(root.dataset.theme === "light" ? "dark" : "light");
-  });
-
-  const header = document.querySelector(".site-header");
-  if (header) {
-    const syncHeader = () => {
-      header.dataset.scrolled = window.scrollY > 8 ? "true" : "false";
-    };
-    syncHeader();
-    window.addEventListener("scroll", syncHeader, { passive: true });
-  }
-
-  const demo = document.querySelector("[data-demo]");
-  const replayButton = document.querySelector("[data-replay-demo]");
-  const demoStatus = document.querySelector("[data-demo-status]");
-  const commandButtons = [...document.querySelectorAll("[data-demo-command]")];
-  const actionButtons = [...document.querySelectorAll("[data-demo-action]")];
-  const guideCommand = demo?.querySelector(".demo-guide-command");
-  const demoDesc = document.querySelector("#demo-desc");
-  const ring = demo?.querySelector(".ink-ring");
-  const box = demo?.querySelector(".ink-box");
-  const arrow = demo?.querySelector(".ink-arrow");
-  const arrowhead = demo?.querySelector(".ink-arrowhead");
-  const label = demo?.querySelector(".ink-label");
-  const labelRect = label?.querySelector("rect");
-  const labelText = label?.querySelector("text");
-
-  const paths = {
-    save: {
-      shaft: "M474 200C550 196 606 152 614 92",
-      head: "M602 104L614 88L628 102",
-      labelRectX: 574,
-      labelTextX: 614,
+  const commands = {
+    circle: {
+      alt: "Actual Electron capture of Circle Save drawing a ring around Save and a label in the practice window.",
+      caption: "Actual Electron capture. Circle Save draws a ring around Save.",
     },
-    search: {
-      shaft: "M474 200C530 196 560 152 512 92",
-      head: "M500 104L512 88L526 102",
-      labelRectX: 472,
-      labelTextX: 512,
+    arrow: {
+      alt: "Actual Electron capture of Arrow Search drawing an arrow and label toward Search.",
+      caption: "Actual Electron capture. Arrow Search points to Search.",
+    },
+    box: {
+      alt: "Actual Electron capture of Box Search drawing a box around Search.",
+      caption: "Actual Electron capture. Box Search draws a box around Search.",
     },
   };
 
-  let currentCommand = "circle";
-  let initialTimer = 0;
+  const commandButtons = [...document.querySelectorAll("[data-command]")];
+  const commandImage = document.querySelector("[data-command-image]");
+  const commandCaption = document.querySelector("[data-command-caption]");
+  let currentCommand = commandButtons.find((button) => button.getAttribute("aria-pressed") === "true")?.dataset.command || "arrow";
+  let currentTheme = root.dataset.theme === "light" ? "light" : "dark";
 
-  function stopInitialTimer() {
-    window.clearTimeout(initialTimer);
-    initialTimer = 0;
-  }
-
-  function describe(command) {
-    if (command === "clear") {
-      return "A synthetic practice note with Search and Save buttons. The ink is cleared. A floating Guide bar below reads Clear.";
+  const applyCommandImage = () => {
+    if (!commandImage) return;
+    const activeButton = commandButtons.find((button) => button.dataset.command === currentCommand);
+    const source = currentTheme === "light" ? activeButton?.dataset.light : activeButton?.dataset.dark;
+    if (source) commandImage.src = source;
+    const command = commands[currentCommand];
+    if (command) {
+      commandImage.alt = command.alt;
+      if (commandCaption) commandCaption.textContent = command.caption;
     }
-    if (command === "box") {
-      return "A synthetic practice note with Search and Save buttons. A box is drawn around Search. A floating Guide bar below reads Box Search.";
-    }
-    if (command === "arrow") {
-      return "A synthetic practice note with Search and Save buttons. An arrow and Search label point at Search. A floating Guide bar below reads Arrow Search.";
-    }
-    return "A synthetic practice note with Search and Save buttons. A ring, arrow and Save label appear around Save. A floating Guide bar below reads Circle Save.";
-  }
+  };
 
-  function playInk() {
-    if (!demo || currentCommand === "clear") return;
-    if (reducedMotion.matches) {
-      demo.classList.add("is-playing");
-      return;
-    }
-    demo.classList.remove("is-playing");
-    void demo.getBoundingClientRect();
-    demo.classList.add("is-playing");
-  }
-
-  function setDemoCommand(command, { animate = true } = {}) {
-    if (!demo) return;
-    currentCommand =
-      command === "clear"
-        ? "clear"
-        : ["circle", "arrow", "box"].includes(command)
-          ? command
-          : "circle";
-
-    commandButtons.forEach((button) => {
-      button.setAttribute(
-        "aria-pressed",
-        String(button.dataset.demoCommand === currentCommand),
-      );
+  const applyTheme = (theme) => {
+    currentTheme = theme === "light" ? "light" : "dark";
+    root.dataset.theme = currentTheme;
+    document.querySelectorAll("[data-theme-image]").forEach((image) => {
+      const source = currentTheme === "light" ? image.dataset.light : image.dataset.dark;
+      if (source) image.src = source;
     });
+    applyCommandImage();
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-label", currentTheme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    }
+    if (themeMeta) {
+      const background = window.getComputedStyle(document.body).backgroundColor;
+      if (background && background !== "rgba(0, 0, 0, 0)") themeMeta.setAttribute("content", background);
+    }
+  };
 
-    demo.classList.remove("is-cleared");
-    if (demoDesc) demoDesc.textContent = describe(currentCommand);
-
-    if (currentCommand === "clear") {
-      demo.classList.remove("is-playing");
-      demo.classList.add("is-cleared");
-      if (guideCommand) guideCommand.textContent = "Clear";
-      if (demoStatus) demoStatus.textContent = "Ink cleared.";
-      return;
-    }
-
-    const isCircle = currentCommand === "circle";
-    const isBox = currentCommand === "box";
-    const target = isCircle ? "Save" : "Search";
-    const route = isCircle ? paths.save : paths.search;
-
-    if (guideCommand) {
-      guideCommand.textContent = `${isBox ? "Box" : isCircle ? "Circle" : "Arrow"} ${target}`;
-    }
-    if (ring) ring.style.display = isCircle ? "" : "none";
-    if (box) box.style.display = isBox ? "inline" : "none";
-    if (arrow) {
-      arrow.style.display = isBox ? "none" : "";
-      arrow.setAttribute("d", route.shaft);
-    }
-    if (arrowhead) {
-      arrowhead.style.display = isBox ? "none" : "";
-      arrowhead.setAttribute("d", route.head);
-    }
-    if (label) label.style.display = isBox ? "none" : "";
-    if (labelRect) labelRect.setAttribute("x", String(route.labelRectX));
-    if (labelText) {
-      labelText.textContent = target;
-      labelText.setAttribute("x", String(route.labelTextX));
-    }
-    if (demoStatus) {
-      demoStatus.textContent = isCircle
-        ? "Try Save through the ring."
-        : isBox
-          ? "Boxed Search."
-          : "The arrow points to Search.";
-    }
-    if (animate) playInk();
-    else demo.classList.add("is-playing");
+  let savedTheme = null;
+  try {
+    savedTheme = window.localStorage.getItem(themeKey);
+  } catch {
+    savedTheme = null;
   }
+  if (savedTheme !== "dark" && savedTheme !== "light") {
+    savedTheme = prefersLight?.matches ? "light" : "dark";
+  }
+  applyTheme(savedTheme);
+
+  themeToggle?.addEventListener("click", () => {
+    const next = currentTheme === "dark" ? "light" : "dark";
+    try {
+      window.localStorage.setItem(themeKey, next);
+    } catch {
+      /* Theme still applies for this page view when storage is unavailable. */
+    }
+    applyTheme(next);
+    announce(next === "dark" ? "Dark theme applied." : "Light theme applied.");
+  });
+
+  prefersLight?.addEventListener?.("change", (event) => {
+    try {
+      if (window.localStorage.getItem(themeKey)) return;
+    } catch {
+      /* Fall through and follow the system theme. */
+    }
+    applyTheme(event.matches ? "light" : "dark");
+  });
 
   commandButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      stopInitialTimer();
-      setDemoCommand(button.dataset.demoCommand);
+      currentCommand = button.dataset.command;
+      commandButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      applyCommandImage();
     });
   });
-
-  actionButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      stopInitialTimer();
-      if (button.dataset.demoAction === "save") {
-        if (demoStatus) demoStatus.textContent = "Notes saved.";
-      } else if (button.dataset.demoAction === "search") {
-        if (demoStatus) demoStatus.textContent = "Search opened.";
-      }
-    });
-  });
-
-  replayButton?.addEventListener("click", () => {
-    stopInitialTimer();
-    setDemoCommand(currentCommand === "clear" ? "circle" : currentCommand);
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !demo) return;
-    const rect = demo.getBoundingClientRect();
-    if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
-    event.preventDefault();
-    stopInitialTimer();
-    setDemoCommand("clear");
-  });
-
-  if (demo) {
-    if (reducedMotion.matches) setDemoCommand("circle", { animate: false });
-    else initialTimer = window.setTimeout(() => setDemoCommand("circle"), 320);
-  }
-
-  const previewImage = document.querySelector("[data-preview-image]");
-  const previewToggle = document.querySelector("[data-preview-toggle]");
-  let previewPaused = false;
-
-  function setPreviewPaused(paused) {
-    previewPaused = paused;
-    if (!previewImage) return;
-    previewImage.src = paused
-      ? previewImage.dataset.still
-      : previewImage.dataset.animated;
-    if (previewToggle) {
-      previewToggle.setAttribute("aria-pressed", String(paused));
-      previewToggle.textContent = paused ? "Play preview" : "Pause preview";
-    }
-  }
-
-  previewToggle?.addEventListener("click", () => {
-    setPreviewPaused(!previewPaused);
-  });
-
-  if (previewImage && reducedMotion.matches) {
-    setPreviewPaused(true);
-    if (previewToggle) previewToggle.hidden = true;
-  }
-
-  const revealNodes = [...document.querySelectorAll("[data-reveal]")];
-  if (revealNodes.length) {
-    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
-      revealNodes.forEach((node) => node.classList.add("is-visible"));
-    } else {
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
-          });
-        },
-        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
-      );
-      revealNodes.forEach((node) => revealObserver.observe(node));
-    }
-  }
-
-  document.addEventListener("focusin", (event) => {
-    const reveal = event.target.closest?.("[data-reveal]");
-    if (reveal) reveal.classList.add("is-visible");
-  });
-
-  const liveRegion = document.createElement("span");
-  liveRegion.className = "sr-only";
-  liveRegion.setAttribute("role", "status");
-  liveRegion.setAttribute("aria-live", "polite");
-  document.body.append(liveRegion);
 
   document.querySelectorAll("[data-copy]").forEach((button) => {
-    const originalText = button.textContent.trim();
-    const originalLabel =
-      button.getAttribute("aria-label") || `Copy ${originalText.toLowerCase()}`;
-    let resetTimer = 0;
+    let resetTimer;
     button.addEventListener("click", async () => {
-      const wrap = button.closest(".code-wrap");
-      const code = wrap?.querySelector("code");
-      const text = code?.textContent?.trim() ?? "";
-      if (!text) return;
-      let copied = false;
-      try {
-        if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(text);
-          copied = true;
-        }
-      } catch {
-        copied = false;
-      }
-      if (!copied) {
-        try {
-          const range = document.createRange();
-          range.selectNodeContents(code);
-          const selection = window.getSelection();
-          selection?.removeAllRanges();
-          selection?.addRange(range);
-          copied = document.execCommand("copy");
-        } catch {
-          copied = false;
-        }
-      }
-      button.textContent = copied ? "Copied" : "Select";
-      button.classList.toggle("copied", copied);
-      button.setAttribute(
-        "aria-label",
-        copied
-          ? `${originalLabel} — copied`
-          : "Copy failed. Select the command and copy it manually.",
-      );
-      liveRegion.textContent = copied
-        ? "Copied to clipboard."
-        : "Copy failed. Select the command and copy it manually.";
+      const codeElement = button.closest(".code-wrap")?.querySelector("code");
+      const code = codeElement?.textContent || "";
       window.clearTimeout(resetTimer);
-      resetTimer = window.setTimeout(() => {
-        button.textContent = originalText;
-        button.setAttribute("aria-label", originalLabel);
+      try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = "Copied";
+        button.classList.remove("failed");
+        button.classList.add("copied");
+        announce("Setup commands copied.");
+        resetTimer = window.setTimeout(() => {
+          button.textContent = "Copy";
+          button.classList.remove("copied");
+        }, 2000);
+      } catch {
+        button.textContent = "Selected";
         button.classList.remove("copied");
-      }, 1800);
+        button.classList.add("failed");
+        if (codeElement && window.getSelection) {
+          const range = document.createRange();
+          range.selectNodeContents(codeElement);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+        announce("Copy failed. The commands are selected. Press Ctrl+C or Cmd+C to copy.");
+        resetTimer = window.setTimeout(() => {
+          button.textContent = "Copy";
+          button.classList.remove("failed");
+        }, 4000);
+      }
     });
   });
 
-  const docNav = document.querySelector("[data-doc-nav]");
-  const docSections = [...document.querySelectorAll("[data-doc-section]")];
-  if (docNav && docSections.length) {
-    const links = new Map(
-      [...docNav.querySelectorAll('a[href^="#"]')].map((link) => [
-        link.getAttribute("href").slice(1),
-        link,
-      ]),
+  const sidebarLinks = [...document.querySelectorAll('.docs-sidebar a[href^="#"]')];
+  const sections = sidebarLinks
+    .map((link) => document.getElementById(link.getAttribute("href").slice(1)))
+    .filter(Boolean);
+
+  if (sidebarLinks.length && sections.length && "IntersectionObserver" in window) {
+    const labelBySection = new Map(
+      sidebarLinks.map((link) => [document.getElementById(link.getAttribute("href").slice(1)), link]),
     );
-    const setActive = (id) => {
-      links.forEach((link, key) => {
-        if (key === id) link.setAttribute("aria-current", "location");
+    const setActive = (activeLink) => {
+      sidebarLinks.forEach((link) => {
+        if (link === activeLink) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       });
     };
-    setActive(docSections[0].id);
-    if ("IntersectionObserver" in window) {
-      const sectionObserver = new IntersectionObserver(
+    const sectionOffset = () => parseFloat(window.getComputedStyle(document.documentElement).scrollPaddingTop) || 88;
+    const activateHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const link = sidebarLinks.find((item) => item.getAttribute("href") === `#${id}`);
+      if (link) setActive(link);
+    };
+    let observer;
+    const observeSections = () => {
+      observer?.disconnect();
+      const offset = Math.round(sectionOffset());
+      const bottom = Math.max(0, Math.round(window.innerHeight - offset - 1));
+      observer = new IntersectionObserver(
         (entries) => {
-          const visible = entries
-            .filter((entry) => entry.isIntersecting)
-            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-          if (visible[0]) setActive(visible[0].target.id);
+          const atBottom = Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 2;
+          if (atBottom) {
+            setActive(sidebarLinks[sidebarLinks.length - 1]);
+            return;
+          }
+          const visible = entries.find((entry) => entry.isIntersecting);
+          if (visible) setActive(labelBySection.get(visible.target));
+          else if (window.scrollY < 4) setActive(sidebarLinks[0]);
         },
-        { rootMargin: "-18% 0px -68% 0px", threshold: 0 },
+        { rootMargin: `-${offset}px 0px -${bottom}px 0px`, threshold: 0 },
       );
-      docSections.forEach((section) => sectionObserver.observe(section));
-    }
+      sections.forEach((section) => observer.observe(section));
+    };
+    observeSections();
+    window.addEventListener("resize", observeSections);
+    if (window.location.hash) activateHash();
+    window.addEventListener("hashchange", activateHash);
   }
 })();
