@@ -5,7 +5,11 @@ Ask a question about the window in front of you. Supahand draws the answer over 
 [Landing page](https://supaplane.github.io/supahand/) · [Docs](https://supaplane.github.io/supahand/docs/) · [Source](https://github.com/supaplane/supahand) · [Issues](https://github.com/supaplane/supahand/issues)
 
 <p align="center">
-  <img src="site/assets/practice.gif" width="800" alt="Animated synthetic practice window: Guide draws a ring, arrow and Save label for Circle Save, then clears the ink.">
+  <img src="site/assets/practice.gif" width="800" alt="Illustrative animated reconstruction of Guide drawing a ring, arrow and Save label for Circle Save, then clearing the ink.">
+</p>
+
+<p align="center">
+  <img src="site/assets/app-preview-dark.png" width="360" alt="Actual Electron proof capture of the offline practice window in dark theme.">
 </p>
 
 ## Run the offline practice window
@@ -30,7 +34,7 @@ The static landing page and documentation site live in [`site/`](site/). They us
 - Preview locally: open `site/index.html` or run `python3 -m http.server --directory site`
 - Verify local links, assets and Fold token sync: `node scripts/check-site.mjs`
 
-The site uses one shared overlapping-hands mark across every page, a live/clickable synthetic practice-window demo, a looping GIF with a pause control and reduced-motion still fallback, and no analytics cookies. The practice GIF, light/dark screenshots and social card are synthetic captures of the offline practice window. No microphone, screen recording or accessibility permission is used to produce them.
+The site uses one shared overlapping-hands mark across every page, an interactive illustrative practice scene, a looping GIF with a pause control and reduced-motion still fallback, and no analytics cookies. The landing GIF, light/dark stills and social card are illustrative renders of the practice interaction, not Electron captures. `site/assets/app-preview-dark.png` and `site/assets/app-preview-light.png` are actual Electron proof captures of the synthetic practice window. No microphone, screen recording or accessibility permission is used to produce them.
 
 ## Fold design system
 

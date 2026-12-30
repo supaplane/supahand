@@ -81,16 +81,7 @@
         <div class="wrap hero-grid">
           <div class="hero-copy">
             <p class="eyebrow">Local-first desktop guide</p>
-            <h1 class="hero-title" id="hero-title">
-              Ask the
-              <span class="ink-word">
-                window
-                <svg class="scribble" viewBox="0 0 200 16" aria-hidden="true" focusable="false">
-                  <path pathLength="1" d="M3 11c38-9 84-9 126-4 24 3 42 2 68-2" />
-                </svg>
-              </span>
-              in front of you.
-            </h1>
+            <h1 class="hero-title" id="hero-title">Ask the window in front of you.</h1>
             <p class="hero-lead">
               In the offline practice window, Supahand draws the answer over the app — a ring
               around the button, an arrow to the next step — while your keyboard and mouse stay
@@ -143,7 +134,7 @@
                       <rect x="470" y="38" width="84" height="32" rx="10" />
                       <text x="512" y="54" text-anchor="middle" dominant-baseline="central">Search</text>
                     </g>
-                    <g class="demo-button demo-save-button" role="button" tabindex="0" aria-label="Save in the synthetic practice note">
+                    <g class="demo-button">
                       <rect x="572" y="38" width="88" height="32" rx="10" />
                       <text x="616" y="54" text-anchor="middle" dominant-baseline="central">Save</text>
                     </g>
@@ -193,7 +184,7 @@
                 </svg>
               </div>
               <div class="demo-meta">
-                <span>Synthetic practice window</span>
+                <span>Illustrative practice scene</span>
                 <span class="demo-mobile-hint">Circle Save draws a ring and arrow around Save.</span>
                 <span class="demo-status" data-demo-status aria-live="polite"></span>
                 <button class="replay-button" type="button" data-replay-demo>
@@ -208,6 +199,8 @@
                 <button class="chip" type="button" data-demo-command="arrow" aria-pressed="false">Arrow Search</button>
                 <button class="chip" type="button" data-demo-command="box" aria-pressed="false">Box Search</button>
                 <button class="chip" type="button" data-demo-command="clear" aria-pressed="false">Clear · Esc</button>
+                <button class="chip" type="button" data-demo-action="save">Try Save</button>
+                <button class="chip" type="button" data-demo-action="search">Try Search</button>
               </div>
             </div>
           </div>
@@ -249,12 +242,12 @@
                 data-still="assets/practice-dark.png"
                 width="800"
                 height="512"
-                alt="Animated practice window: Guide draws a ring, arrow and Save label for Circle Save, then clears the ink. Pause the preview below."
+                alt="Illustrative animated reconstruction of Guide drawing a ring, arrow and Save label for Circle Save, then clearing the ink. Pause the preview below."
                 loading="lazy"
               >
             </picture>
             <figcaption>
-              <span>Synthetic capture. No microphone, screen recording or accessibility permission is used.</span>
+              <span>Illustrative synthetic reconstruction — not an Electron capture. Actual Electron proof captures are in the docs. No microphone, screen recording or accessibility permission is used.</span>
               <button class="replay-button" type="button" data-preview-toggle aria-pressed="false">Pause preview</button>
             </figcaption>
           </figure>
@@ -431,7 +424,7 @@ bun install --frozen-lockfile</code></pre>
             <a class="doc-card" href="docs/index.html#design" data-reveal>
               <span class="doc-index">03 · FOLD</span>
               <h3>Design system</h3>
-              <p>Paper, charcoal, one hand and amber as a functional signal.</p>
+              <p>Paper, charcoal, overlapping hands and amber as a functional signal.</p>
               <svg class="doc-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14m-6-6 6 6-6 6" />
               </svg>

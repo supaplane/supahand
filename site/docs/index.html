@@ -152,16 +152,34 @@ bun start</code></pre>
             <figure class="media-frame doc-figure">
               <div class="media-bar">
                 <span class="media-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span>Practice window · light</span>
+                <span>Electron preview · actual proof capture</span>
+              </div>
+              <img
+                src="../assets/app-preview-dark.png"
+                width="360"
+                height="221"
+                alt="Actual Electron practice window from the proof run in the dark theme: compact Guide bar and synthetic practice surface."
+                loading="lazy"
+              >
+              <figcaption>
+                Actual Electron proof capture of the offline practice window (synthetic fixture,
+                360 × 221 CSS px). The landing GIF is an illustrative reconstruction.
+              </figcaption>
+            </figure>
+
+            <figure class="media-frame doc-figure">
+              <div class="media-bar">
+                <span class="media-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>Illustration · Fold light theme</span>
               </div>
               <img
                 src="../assets/practice-light.png"
                 width="960"
                 height="614"
-                alt="Supahand practice window in the Fold light theme, with a ring, arrow and Save label over a synthetic note."
+                alt="Illustrative reconstruction of the Supahand practice interaction in the Fold light theme, with a ring, arrow and Save label over a synthetic note."
                 loading="lazy"
               >
-              <figcaption>Synthetic practice window in the Fold light theme.</figcaption>
+              <figcaption>Illustrative synthetic scene in the Fold light theme — not an Electron capture.</figcaption>
             </figure>
 
             <h3>Other local checks</h3>
@@ -274,8 +292,9 @@ bun run proof:design</code></pre>
             <p class="kicker">04 · Fold</p>
             <h2>Fold design</h2>
             <p>
-              Fold is Supahand’s visual system: paper and charcoal, one open hand, and ink that
-              stays live while you think. Amber is a functional UI signal, never the brand colour.
+              Fold is Supahand’s visual system: paper and charcoal, the overlapping hands mark,
+              and ink that stays live while you think. Amber is a functional UI signal, never the
+              brand colour.
             </p>
 
             <div class="swatches">
@@ -423,9 +442,10 @@ bun run proof:design</code></pre>
 
             <h3>Current coverage</h3>
             <p>
-              The offline practice window is exercised on macOS, Windows and Linux CI with
-              synthetic fixtures. Native observation, capture, speech and per-platform overlay
-              behaviour remain planned until demonstrated on each target platform.
+              All three platforms run the build and unit checks in CI; the Electron
+              practice-window and Fold proofs run on Linux CI with synthetic fixtures. Native
+              observation, capture, speech and per-platform overlay behaviour remain planned until
+              demonstrated on each target platform.
             </p>
             <p>
               Read the full <a href="https://github.com/supaplane/supahand/blob/main/docs/validation.md">validation plan</a>

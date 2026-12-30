@@ -29,6 +29,8 @@ for (const asset of [
   "assets/practice.gif",
   "assets/practice-dark.png",
   "assets/practice-light.png",
+  "assets/app-preview-dark.png",
+  "assets/app-preview-light.png",
   "assets/og-card.png",
   ".nojekyll",
 ]) {
@@ -60,7 +62,10 @@ for (const file of files) {
     const fragment = hashIndex >= 0 ? beforeQuery.slice(hashIndex + 1) : "";
     if (!target) continue;
     checkedLinks += 1;
-    const targetPath = resolve(dirname(file), target);
+    const projectBase = "/supahand/";
+    const targetPath = target.startsWith(projectBase)
+      ? resolve(site, target.slice(projectBase.length))
+      : resolve(dirname(file), target);
     if (!existsSync(targetPath)) {
       errors.push(`${file.replace(`${site}/`, "")}: missing local target ${raw}`);
       continue;

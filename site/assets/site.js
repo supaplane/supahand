@@ -51,29 +51,52 @@
   const replayButton = document.querySelector("[data-replay-demo]");
   const demoStatus = document.querySelector("[data-demo-status]");
   const commandButtons = [...document.querySelectorAll("[data-demo-command]")];
+  const actionButtons = [...document.querySelectorAll("[data-demo-action]")];
   const guideCommand = demo?.querySelector(".demo-guide-command");
+  const demoDesc = document.querySelector("#demo-desc");
   const ring = demo?.querySelector(".ink-ring");
   const box = demo?.querySelector(".ink-box");
   const arrow = demo?.querySelector(".ink-arrow");
   const arrowhead = demo?.querySelector(".ink-arrowhead");
   const label = demo?.querySelector(".ink-label");
+  const labelRect = label?.querySelector("rect");
   const labelText = label?.querySelector("text");
-  const saveButton = demo?.querySelector(".demo-save-button");
 
   const paths = {
     save: {
       shaft: "M474 200C550 196 606 152 614 92",
       head: "M602 104L614 88L628 102",
-      labelX: 0,
+      labelRectX: 574,
+      labelTextX: 614,
     },
     search: {
       shaft: "M474 200C530 196 560 152 512 92",
       head: "M500 104L512 88L526 102",
-      labelX: -102,
+      labelRectX: 472,
+      labelTextX: 512,
     },
   };
 
   let currentCommand = "circle";
+  let initialTimer = 0;
+
+  function stopInitialTimer() {
+    window.clearTimeout(initialTimer);
+    initialTimer = 0;
+  }
+
+  function describe(command) {
+    if (command === "clear") {
+      return "A synthetic practice note with Search and Save buttons. The ink is cleared. A floating Guide bar below reads Clear.";
+    }
+    if (command === "box") {
+      return "A synthetic practice note with Search and Save buttons. A box is drawn around Search. A floating Guide bar below reads Box Search.";
+    }
+    if (command === "arrow") {
+      return "A synthetic practice note with Search and Save buttons. An arrow and Search label point at Search. A floating Guide bar below reads Arrow Search.";
+    }
+    return "A synthetic practice note with Search and Save buttons. A ring, arrow and Save label appear around Save. A floating Guide bar below reads Circle Save.";
+  }
 
   function playInk() {
     if (!demo || currentCommand === "clear") return;
@@ -103,6 +126,7 @@
     });
 
     demo.classList.remove("is-cleared");
+    if (demoDesc) demoDesc.textContent = describe(currentCommand);
 
     if (currentCommand === "clear") {
       demo.classList.remove("is-playing");
@@ -122,13 +146,23 @@
     }
     if (ring) ring.style.display = isCircle ? "" : "none";
     if (box) box.style.display = isBox ? "inline" : "none";
-    if (arrow) arrow.setAttribute("d", route.shaft);
-    if (arrowhead) arrowhead.setAttribute("d", route.head);
-    if (labelText) labelText.textContent = target;
-    if (label) label.setAttribute("transform", `translate(${route.labelX} 0)`);
+    if (arrow) {
+      arrow.style.display = isBox ? "none" : "";
+      arrow.setAttribute("d", route.shaft);
+    }
+    if (arrowhead) {
+      arrowhead.style.display = isBox ? "none" : "";
+      arrowhead.setAttribute("d", route.head);
+    }
+    if (label) label.style.display = isBox ? "none" : "";
+    if (labelRect) labelRect.setAttribute("x", String(route.labelRectX));
+    if (labelText) {
+      labelText.textContent = target;
+      labelText.setAttribute("x", String(route.labelTextX));
+    }
     if (demoStatus) {
       demoStatus.textContent = isCircle
-        ? "Click Save through the ring."
+        ? "Try Save through the ring."
         : isBox
           ? "Boxed Search."
           : "The arrow points to Search.";
@@ -139,11 +173,24 @@
 
   commandButtons.forEach((button) => {
     button.addEventListener("click", () => {
+      stopInitialTimer();
       setDemoCommand(button.dataset.demoCommand);
     });
   });
 
+  actionButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      stopInitialTimer();
+      if (button.dataset.demoAction === "save") {
+        if (demoStatus) demoStatus.textContent = "Notes saved.";
+      } else if (button.dataset.demoAction === "search") {
+        if (demoStatus) demoStatus.textContent = "Search opened.";
+      }
+    });
+  });
+
   replayButton?.addEventListener("click", () => {
+    stopInitialTimer();
     setDemoCommand(currentCommand === "clear" ? "circle" : currentCommand);
   });
 
@@ -152,24 +199,13 @@
     const rect = demo.getBoundingClientRect();
     if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
     event.preventDefault();
+    stopInitialTimer();
     setDemoCommand("clear");
-  });
-
-  function saveThroughInk() {
-    if (!demo || currentCommand === "clear") return;
-    if (demoStatus) demoStatus.textContent = "Notes saved.";
-  }
-
-  saveButton?.addEventListener("click", saveThroughInk);
-  saveButton?.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    event.preventDefault();
-    saveThroughInk();
   });
 
   if (demo) {
     if (reducedMotion.matches) setDemoCommand("circle", { animate: false });
-    else window.setTimeout(() => setDemoCommand("circle"), 320);
+    else initialTimer = window.setTimeout(() => setDemoCommand("circle"), 320);
   }
 
   const previewImage = document.querySelector("[data-preview-image]");
