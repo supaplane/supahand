@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en-AU" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Docs — Supahand</title>
+    <meta
+      name="description"
+      content="Supahand documentation: run the offline Guide practice window, learn the commands, and read the Fold design, architecture, privacy boundaries and validation plan."
+    >
+    <meta name="theme-color" content="#121212">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="../assets/fold.css">
+    <link rel="stylesheet" href="../assets/site.css">
+    <script src="../assets/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap nav-inner">
+        <a class="brand" href="../index.html" aria-label="Supahand home">
+          <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
+            <defs>
+              <mask id="hand-seam-docs-nav" maskUnits="userSpaceOnUse" x="-16" y="-16" width="78" height="72">
+                <rect x="-16" y="-16" width="78" height="72" fill="white" />
+                <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" stroke="black" stroke-width="4" fill="black" />
+              </mask>
+            </defs>
+            <g mask="url(#hand-seam-docs-nav)">
+              <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)" />
+            </g>
+            <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" />
+          </svg>
+          <span>Supahand</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav-links">
+            <li><a href="index.html" aria-current="page">Docs</a></li>
+            <li class="hide-sm"><a href="../index.html">Home</a></li>
+            <li class="hide-sm"><a href="#design">Fold</a></li>
+            <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
+            <li><a class="nav-cta" href="../index.html#install">Install</a></li>
+            <li>
+              <button class="icon-button" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z" />
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z" />
+                </svg>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="docs-hero">
+        <div class="wrap">
+          <p class="eyebrow">Documentation · December 2026 preview</p>
+          <h1>Supahand docs</h1>
+          <p class="lead">
+            Run the offline practice window, learn what each command draws, and read the
+            boundaries before observation, speech and acting arrive.
+          </p>
+        </div>
+      </div>
+
+      <div class="wrap docs-layout">
+        <aside class="docs-sidebar">
+          <nav aria-label="On this page" data-doc-nav>
+            <p class="sidebar-label">On this page</p>
+            <ul>
+              <li><a href="#start">Quickstart</a></li>
+              <li><a href="#guide">Using Guide</a></li>
+              <li><a href="#privacy">Privacy &amp; permissions</a></li>
+              <li><a href="#design">Fold design</a></li>
+              <li><a href="#architecture">Architecture</a></li>
+              <li><a href="#validation">Validation</a></li>
+            </ul>
+          </nav>
+        </aside>
+
+        <article class="docs-content">
+          <section class="doc-section" id="start" data-doc-section>
+            <p class="kicker">01 · Start</p>
+            <h2>Quickstart</h2>
+            <p>
+              Supahand is in early preview. The offline practice window and the Fold catalogue are
+              runnable today; selected-window observation, local speech and hosted models are on
+              the roadmap.
+            </p>
+
+            <div class="doc-callout warn">
+              <strong>Preview branch</strong>
+              <p>
+                Remote <code>main</code> still describes the design backlog. Until Guide lands on
+                <code>main</code>, clone the public <code>feat/fold-system</code> branch for the
+                runnable practice window.
+              </p>
+            </div>
+
+            <h3>What you need</h3>
+            <ul>
+              <li><a href="https://bun.sh/">Bun 1.3.14</a> for building the desktop UI.</li>
+              <li>Node.js 22 or newer for the Electron launcher and Playwright proof.</li>
+            </ul>
+
+            <h3>Install and start</h3>
+            <div class="code-wrap">
+              <pre class="code-block"><code>git clone --branch feat/fold-system --single-branch https://github.com/supaplane/supahand.git
+cd supahand
+bun install --frozen-lockfile
+bun start</code></pre>
+              <button class="copy-button" type="button" data-copy aria-label="Copy quickstart commands">Copy</button>
+            </div>
+
+            <h3>First annotation</h3>
+            <ol>
+              <li>Press Enter or choose <strong>Try it</strong> in the Guide bar.</li>
+              <li>The practice window draws a ring around Save, with an arrow and a label.</li>
+              <li>Type <code>Arrow Search</code> and press Enter to replace the ink.</li>
+              <li>Press Escape to clear the ink and return to the compact bar.</li>
+            </ol>
+            <p>
+              The practice window is deterministic and offline. It needs no account, microphone,
+              screen recording or accessibility permission.
+            </p>
+
+            <figure class="media-frame doc-figure">
+              <div class="media-bar">
+                <span class="media-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>Practice window · light</span>
+              </div>
+              <img
+                src="../assets/practice-light.png"
+                width="960"
+                height="614"
+                alt="Supahand practice window in the Fold light theme, with a ring, arrow and Save label over a synthetic note."
+                loading="lazy"
+              >
+              <figcaption>Synthetic practice window in the Fold light theme.</figcaption>
+            </figure>
+
+            <h3>Other local checks</h3>
+            <div class="code-wrap">
+              <pre class="code-block"><code>bun run check
+bun test
+bun run build
+bun run proof
+bun run design
+bun run proof:design</code></pre>
+              <button class="copy-button" type="button" data-copy aria-label="Copy local check commands">Copy</button>
+            </div>
+            <p>
+              <code>bun run proof</code> exercises the synthetic practice window and writes both
+              themes under <code>.tmp/</code>. <code>bun run design</code> builds the interactive
+              Fold catalogue.
+            </p>
+          </section>
+
+          <section class="doc-section" id="guide" data-doc-section>
+            <p class="kicker">02 · Guide</p>
+            <h2>Using Guide</h2>
+            <p>
+              Guide is the default mode: it explains and annotates while you keep typing and
+              pointing. The current preview opens as a compact floating bar above your other
+              windows.
+            </p>
+
+            <h3>The bar</h3>
+            <ul>
+              <li>Drag the dotted grip to move the bar.</li>
+              <li>Press <kbd>Enter</kbd> or choose <strong>Try it</strong> to run the example.</li>
+              <li>Select the overlapping hands to fold the bar to a small button; select again to restore it and any unexpired ink.</li>
+              <li>Open <strong>Guide options</strong> for examples, themes, the introduction and Quit.</li>
+              <li>Use <kbd>Cmd</kbd>+<kbd>K</kbd> on macOS or <kbd>Ctrl</kbd>+<kbd>K</kbd> on Windows and Linux while the app has focus to fold or restore the bar.</li>
+            </ul>
+
+            <h3>Commands</h3>
+            <p>
+              Each command combines a drawing verb with a target in the practice window, either
+              <code>Save</code> or <code>Search</code>.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Command</th>
+                    <th scope="col">What appears</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>Circle Save</code></td><td>A ring around the target, an arrow and a label.</td></tr>
+                  <tr><td><code>Box Search</code></td><td>A rounded box around the target, an arrow and a label.</td></tr>
+                  <tr><td><code>Arrow Search</code></td><td>A curved arrow and a label pointing at the target.</td></tr>
+                  <tr><td><code>Highlight Save</code></td><td>A wide, translucent highlight stroke.</td></tr>
+                  <tr><td><code>Label Search</code></td><td>A label beside the target.</td></tr>
+                  <tr><td><code>Step Save</code></td><td>A numbered step marker.</td></tr>
+                  <tr><td><code>Path Search</code></td><td>A curved path and a label.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>State and recovery</h3>
+            <ul>
+              <li>Ink expires after 30 seconds, even while the bar is folded.</li>
+              <li><code>Undo</code> restores the previous unexpired command.</li>
+              <li><kbd>Esc</kbd> stops the pending work, clears visible ink and clears history.</li>
+              <li>A resize clears the overlay rather than leaving marks at stale coordinates.</li>
+              <li>Guide has no synthetic input channel: it never clicks, types or moves the pointer.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section" id="privacy" data-doc-section>
+            <p class="kicker">03 · Boundaries</p>
+            <h2>Privacy &amp; permissions</h2>
+            <p>
+              Observation, explanation and acting are separate capabilities. The practice window
+              is deliberately permission-free; every later capability adds a visible, independent
+              grant.
+            </p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Capability</th>
+                    <th scope="col">Practice preview</th>
+                    <th scope="col">Planned behaviour</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Accessibility</td><td>Not requested</td><td>Separate grant; isolated worker queues with deadlines.</td></tr>
+                  <tr><td>Screen capture</td><td>Not requested</td><td>Separate grant; selected region and destination shown before any image leaves the machine.</td></tr>
+                  <tr><td>Microphone</td><td>Not requested</td><td>Separate local Parakeet pack and push-to-talk grant; silence does nothing.</td></tr>
+                  <tr><td>Network &amp; providers</td><td>Not used</td><td>Local controls first; hosted requests are opt-in and bounded by allowance.</td></tr>
+                  <tr><td>Input / acting</td><td>None — Guide cannot inject</td><td>Separate Act grant; target, proposed change and grant re-checked before execution.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ul>
+              <li>Guide has no injection channel and never treats text in a window as an instruction.</li>
+              <li>History is off by default; optional SQLite history keeps summaries and aggregate usage only.</li>
+              <li>No raw observations, credentials, speech or model weights belong in Git or diagnostics.</li>
+              <li>Model packs require provenance, size and attribution before download; the Parakeet TDT 0.6B v3 int8 pack is planned as a separate, verified download.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section" id="design" data-doc-section>
+            <p class="kicker">04 · Fold</p>
+            <h2>Fold design</h2>
+            <p>
+              Fold is Supahand’s visual system: paper and charcoal, one open hand, and ink that
+              stays live while you think. Amber is a functional UI signal, never the brand colour.
+            </p>
+
+            <div class="swatches">
+              <div class="swatch">
+                <div class="swatch-color" style="background: #f5f0e8"></div>
+                <div class="swatch-meta"><strong>Paper 100</strong><code>#F5F0E8</code></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background: #121212"></div>
+                <div class="swatch-meta"><strong>Charcoal 950</strong><code>#121212</code></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background: #242424"></div>
+                <div class="swatch-meta"><strong>Charcoal 800</strong><code>#242424</code></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background: #e8b33d"></div>
+                <div class="swatch-meta"><strong>Signal</strong><code>#E8B33D</code></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background: #3d9b6e"></div>
+                <div class="swatch-meta"><strong>Landed</strong><code>#3D9B6E</code></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background: #c45c5c"></div>
+                <div class="swatch-meta"><strong>Crash</strong><code>#C45C5C</code></div>
+              </div>
+            </div>
+
+            <h3>Type and motion</h3>
+            <ul>
+              <li>Inter for product UI, wordmark and headings; JetBrains Mono for commands, logs and timestamps.</li>
+              <li>Motion is small and paper-like: reach, lift, settle and land. Nothing spins or pulses on its own.</li>
+              <li>Reduced motion removes decorative transitions and freezes all non-essential motion. Real-time ink drawing is never animated away — it is the user’s own movement.</li>
+              <li>Focus rings, high-contrast tokens and forced-colour mappings are part of the design system, not an afterthought.</li>
+            </ul>
+
+            <p>
+              The source of truth is <a href="https://github.com/supaplane/supahand/blob/main/docs/design.md">docs/design.md</a>
+              and <a href="https://github.com/supaplane/supahand/blob/main/design/fold.css">design/fold.css</a>.
+              The interactive catalogue is available locally with <code>bun run design</code>.
+            </p>
+          </section>
+
+          <section class="doc-section" id="architecture" data-doc-section>
+            <p class="kicker">05 · Build</p>
+            <h2>Architecture</h2>
+            <p>
+              Supahand starts with Electron, React, TypeScript and Bun workspaces for the desktop
+              interface. Native operations and local speech move into isolated workers behind a
+              versioned protocol.
+            </p>
+
+            <div class="doc-grid">
+              <div class="doc-card-small">
+                <p class="kicker">Shell</p>
+                <h3>apps/desktop</h3>
+                <p>Tray, command bar, settings and non-activating overlay. Sandboxed renderers have no Node access.</p>
+              </div>
+              <div class="doc-card-small">
+                <p class="kicker">Core</p>
+                <h3>protocol, session, ink</h3>
+                <p>Bounded messages, session state and cancellation, and independent label/path layout.</p>
+              </div>
+              <div class="doc-card-small">
+                <p class="kicker">Native</p>
+                <h3>workers/platform</h3>
+                <p>OS calls on dedicated queues with strict deadlines so a hung target never freezes the desktop shell.</p>
+              </div>
+              <div class="doc-card-small">
+                <p class="kicker">Speech</p>
+                <h3>workers/speech</h3>
+                <p>Mono 16 kHz PCM through a bounded pipe; parent owns child lifetime, deadlines and restart backoff.</p>
+              </div>
+            </div>
+
+            <h3>Platform contract</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Platform</th>
+                    <th scope="col">Observation</th>
+                    <th scope="col">Presentation and control</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>macOS</td><td>AX with messaging timeouts; ScreenCaptureKit excluding ink</td><td>AppKit non-activating panels; separate event authority</td></tr>
+                  <tr><td>Windows</td><td>UI Automation on an MTA worker; Windows Graphics Capture</td><td>Per-monitor DPI-aware transparent windows; refuse elevated targets</td></tr>
+                  <tr><td>Linux X11</td><td>AT-SPI and XComposite</td><td>XFixes empty input region; separate XTest capability</td></tr>
+                  <tr><td>Linux Wayland</td><td>AT-SPI where available; ScreenCast portal and PipeWire</td><td>Probe layer-shell positioning; otherwise an annotated in-app viewer</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Failure behaviour</h3>
+            <ul>
+              <li>Advance the session epoch synchronously on stop, mode change or revocation.</li>
+              <li>Remove visible ink and reject previous replies immediately; clean up off the UI thread with a deadline.</li>
+              <li>Kill and replace an unresponsive worker without granting it previous authority.</li>
+              <li>Never replay a pending click on reconnect or against a stale target.</li>
+            </ul>
+            <p>
+              Read the full <a href="https://github.com/supaplane/supahand/blob/main/docs/architecture.md">architecture decision</a>
+              for the platform matrix and failure contract.
+            </p>
+          </section>
+
+          <section class="doc-section" id="validation" data-doc-section>
+            <p class="kicker">06 · Proof</p>
+            <h2>Validation</h2>
+            <p>
+              Deterministic fixtures gate every pull request; real-OS runs on physical hardware
+              gate every release candidate. A successful model response alone does not pass an
+              acceptance gate.
+            </p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Area</th>
+                    <th scope="col">PR / fixture gate</th>
+                    <th scope="col">Real-OS gate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Voice-to-ink</td><td>Synthetic PCM, canned trees, mock adapters, ink layout tests</td><td>Practice window plus real target windows on each OS</td></tr>
+                  <tr><td>Speech noise</td><td>Seeded WAV corpus; WER and zero-phantom-submit checks</td><td>Live room/headset capture; device hot-swap and sleep/wake</td></tr>
+                  <tr><td>Cancellation</td><td>Epoch bumps at every boundary; stale-reply rejection</td><td>Live Escape and mid-speech aborts; zero late marks</td></tr>
+                  <tr><td>OS access</td><td>Mocked timeouts, denied/elevated errors, hung IPC</td><td>AX/UIA/AT-SPI and compositor checks on real hardware</td></tr>
+                  <tr><td>Resources</td><td>Headless worker benchmarks and synthetic soak</td><td>30-minute desktop soak with RSS/CPU/handle checks</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="doc-callout">
+              <strong>Automatic no-go conditions</strong>
+              <p>
+                Any stale mark after Escape, any synthetic input in Guide mode, phantom ink on
+                non-speech fixtures, a UI freeze over 1.2 seconds on a suspended target, an
+                unapproved image share, or an unbounded memory/handle leak in the soak.
+              </p>
+            </div>
+
+            <h3>Current coverage</h3>
+            <p>
+              The offline practice window is verified locally with synthetic fixtures on macOS,
+              Windows and Linux CI. Native observation, capture, speech and per-platform overlay
+              behaviour remain planned until demonstrated on each target platform.
+            </p>
+            <p>
+              Read the full <a href="https://github.com/supaplane/supahand/blob/main/docs/validation.md">validation plan</a>
+              for latency budgets, coordinate accuracy, permission tests and evidence hygiene.
+            </p>
+          </section>
+
+          <div class="doc-footer-nav">
+            <a href="../index.html">← Back to landing</a>
+            <a href="../index.html#install">Install the preview →</a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <a class="footer-brand" href="../index.html">
+            <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
+              <defs>
+                <mask id="hand-seam-docs-footer" maskUnits="userSpaceOnUse" x="-16" y="-16" width="78" height="72">
+                  <rect x="-16" y="-16" width="78" height="72" fill="white" />
+                  <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" stroke="black" stroke-width="4" fill="black" />
+                </mask>
+              </defs>
+              <g mask="url(#hand-seam-docs-footer)">
+                <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)" />
+              </g>
+              <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" />
+            </svg>
+            Supahand
+          </a>
+          <p class="footer-note">
+            A local-first desktop guide. Built in the open with the Fold design system; Guide
+            draws, you decide.
+          </p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="../index.html#practice">Practice</a></li>
+          <li><a href="../index.html#install">Install</a></li>
+          <li><a href="#design">Fold</a></li>
+          <li><a href="../index.html#faq">FAQ</a></li>
+          <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/supaplane/supahand/issues" rel="noopener">Issues</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

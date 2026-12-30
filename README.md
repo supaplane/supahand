@@ -1,10 +1,18 @@
 # Supahand
 
-Ask a question about the window in front of you. Supahand should draw the answer over the application, leave your keyboard and mouse alone and clear the ink when you press Escape.
+Ask a question about the window in front of you. Supahand draws the answer over the application, leaves your keyboard and mouse alone and clears the ink when you press Escape.
+
+[Landing page](https://supaplane.github.io/supahand/) · [Docs](https://supaplane.github.io/supahand/docs/) · [Source](https://github.com/supaplane/supahand) · [Issues](https://github.com/supaplane/supahand/issues)
+
+<p align="center">
+  <img src="site/assets/practice.gif" width="800" alt="Animated synthetic practice window: Guide draws a ring, arrow and Save label for Circle Save, then clears the ink.">
+</p>
 
 ## Run the offline practice window
 
-Install Bun 1.3.14 and Node.js 22 or later. Run `bun install --frozen-lockfile` and `bun start`. Initial setup downloads dependencies and the desktop runtime. Guide runs locally without permissions.
+Install Bun 1.3.14 and Node.js 22 or later. From the repository root, run `bun install --frozen-lockfile` and `bun start`. Initial setup downloads dependencies and the desktop runtime. Guide runs locally without permissions.
+
+> **Preview branch:** until Guide lands on `main`, the runnable practice window lives on `feat/fold-system`.
 
 Guide opens as a 360 × 54 floating bar above your other windows. Drag the dotted grip to move it. Press Enter or choose **Try it** to circle Save in a small offline practice panel. Click Save through the ink, then type `Arrow Search`. Press Escape to clear the ink and return to the bar. No account or model is required.
 
@@ -12,11 +20,26 @@ Guide opens as a 360 × 54 floating bar above your other windows. Drag the dotte
 - Type straight away or open **Guide options** for examples, themes, **Skip** or **Replay introduction**, and **Quit Supahand**. Only the introduction preference is saved.
 - Try circle, show, box, arrow, path, highlight, label or step with Save or Search. Undo restores the previous unexpired command. Ink expires after 30 seconds, even when the bar is folded.
 
-Run `bun run check`, `bun test` and `bun run build` for the CI checks. On a graphical desktop, `bun run proof` exercises the synthetic window and saves both themes under `.tmp/`. The renderer acknowledges a frame after two animation callbacks. This checks rendering in the practice window only.
+## Landing page and docs
+
+The static landing page and documentation site live in [`site/`](site/). They use the Fold tokens from [`design/fold.css`](design/fold.css) and are published with GitHub Pages through [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+
+- Landing page: [supaplane.github.io/supahand](https://supaplane.github.io/supahand/)
+- Docs: [supaplane.github.io/supahand/docs](https://supaplane.github.io/supahand/docs/)
+- Preview locally: open `site/index.html` or run `python3 -m http.server --directory site`
+- Verify local links, assets and Fold token sync: `node scripts/check-site.mjs`
+
+The practice GIF, light/dark screenshots and social card are synthetic captures of the offline practice window. No microphone, screen recording or accessibility permission is used to produce them.
 
 ## Fold design system
 
 Run `bun run design` and open [design/index.html](design/index.html) locally. Try the same buttons, command field, themes and ink renderer used by Guide. See the [component guide](docs/design.md) for the API and accessibility checks. Run `bun run proof:design` for the Electron checks and screenshots.
+
+## Checks
+
+Run `bun run check`, `bun test` and `bun run build` for the CI checks. On a graphical desktop, `bun run proof` exercises the synthetic window and saves both themes under `.tmp/`. The renderer acknowledges a frame after two animation callbacks. This checks rendering in the practice window only.
+
+Run `node scripts/check-site.mjs` after editing the landing page or docs site.
 
 ## Planned experience
 
