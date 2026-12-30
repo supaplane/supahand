@@ -17,7 +17,18 @@ Deterministic fixtures gate every pull request; real-OS runs on physical hardwar
 | **Resource tracking** | Headless worker memory/CPU microbenchmarks and 10-minute synthetic utterance soak | 30-minute desktop soak measuring OS-reported RSS across Electron + Rust workers, CPU %, wakeups, GPU/VRAM, and handle counts |
 | **Allowance & usage** | Mocked provider responses, deterministic clock, cancel/retry idempotency, and hard-cap routing tests | Opt-in live staging run reconciled against provider usage logs; SQLite summary retention and deletion check |
 
-**Evidence hygiene**: Store local verification outputs under `.tmp/` (never committed). Diagnostic bundles and optional SQLite history must contain summaries and aggregate telemetry only—**no raw observations, screenshots, credentials, speech audio, or model weights**.
+### Evidence hygiene and PR publication
+
+Store local verification outputs under `.tmp/` (never committed). Diagnostic bundles and optional SQLite history must contain summaries and aggregate telemetry only—**no raw observations, screenshots, credentials, speech audio, or model weights**.
+
+Publish PR evidence through the GitHub CLI. Keep the report and captures under `.tmp/`, upload captures to the PR body with `gh pr edit <PR> --attach` (or `gh pr comment <PR> --attach`), and publish the full report with:
+
+```sh
+gh pr-artifact publish <PR> --name verification-report --commit <full-head-sha> \
+  --body-file verification-report.md --attach ./capture.png
+```
+
+Read the artifact back and verify its author, tested commit, content and every uploaded file before linking it from the PR body. Refresh the report after a new push. Reuse verified attachment URLs; never commit proof or create a release to host it.
 
 ---
 
