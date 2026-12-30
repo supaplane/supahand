@@ -1,0 +1,175 @@
+.fold-brand,
+.fold-status,
+.fold-button,
+.fold-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fold-space-4);
+  font-family: var(--fold-font-ui);
+}
+.fold-brand {
+  gap: var(--fold-space-6);
+  font-size: var(--fold-font-size-heading);
+  font-weight: var(--fold-font-weight-semibold);
+  letter-spacing: var(--fold-letter-spacing-tight);
+  color: var(--fold-text-primary);
+}
+.fold-brand svg {
+  width: 24px;
+  height: 24px;
+  color: var(--hand-mark-color);
+}
+.fold-icon {
+  width: var(--fold-icon-size);
+  height: var(--fold-icon-size);
+  flex: none;
+}
+.fold-button,
+.fold-entry input {
+  box-sizing: border-box;
+  min-height: var(--fold-control-min-height);
+  padding: var(--fold-space-4) var(--fold-space-7);
+  border-radius: var(--fold-radius-md);
+  border: var(--fold-stroke-hairline) solid var(--fold-border-control);
+  background: var(--fold-bg-control);
+  color: var(--fold-text-control);
+  font: var(--fold-font-weight-medium)
+    var(--fold-font-size-control)/var(--fold-line-height-control)
+    var(--fold-font-ui);
+  transition:
+    background-color var(--fold-motion-control) var(--fold-ease-out),
+    border-color var(--fold-motion-control) var(--fold-ease-out);
+}
+.fold-button {
+  flex: none;
+  justify-content: center;
+  cursor: pointer;
+}
+.fold-button[data-variant="quiet"] {
+  background: transparent;
+  border-color: transparent;
+  padding-inline: var(--fold-space-6);
+}
+.fold-button:enabled:hover {
+  background: var(--fold-bg-hover);
+  border-color: var(--fold-border-control-hover);
+}
+.fold-button[data-variant="primary"] {
+  background: var(--fold-accent);
+  border-color: transparent;
+  color: var(--fold-text-on-accent);
+}
+.fold-button[data-variant="primary"]:enabled:hover {
+  background: var(--fold-accent-hover);
+}
+.fold-button[data-variant="danger"],
+.fold-entry input[aria-invalid="true"] {
+  border-color: var(--fold-text-error);
+}
+.fold-button[data-variant="danger"],
+.fold-field [role="alert"] {
+  color: var(--fold-text-error);
+}
+.fold-button[data-variant="danger"]:enabled:hover,
+.fold-entry input[aria-invalid="true"] {
+  background: var(--fold-bg-error);
+}
+.fold-button[aria-pressed="true"] {
+  background: var(--fold-bg-selected);
+  color: var(--fold-text-on-selected);
+  border-color: var(--fold-accent);
+  text-decoration: underline;
+  text-underline-offset: var(--fold-space-2);
+}
+.fold-button:disabled {
+  background: var(--fold-bg-disabled);
+  border-color: var(--fold-border-disabled);
+  color: var(--fold-text-disabled);
+  cursor: default;
+}
+.fold-button[aria-busy="true"] {
+  cursor: progress;
+}
+.fold-button:focus-visible,
+.fold-entry input:focus-visible {
+  outline: var(--fold-outline-focus);
+  outline-offset: var(--fold-focus-offset);
+}
+.fold-field {
+  display: grid;
+  gap: var(--fold-space-4);
+  min-width: 0;
+  font: var(--fold-font-size-control)/var(--fold-line-height-body)
+    var(--fold-font-ui);
+  color: var(--fold-text-primary);
+}
+.fold-field label {
+  font-weight: var(--fold-font-weight-semibold);
+}
+.fold-entry {
+  gap: var(--fold-space-6);
+  min-width: 0;
+}
+.fold-entry input {
+  flex: 1;
+  min-width: 0;
+  color: var(--fold-text-field);
+  background: var(--fold-bg-field);
+  font-size: var(--fold-font-size-body);
+  font-weight: var(--fold-font-weight-regular);
+}
+.fold-entry input::placeholder {
+  color: var(--fold-text-subtle);
+  opacity: 1;
+}
+.fold-field small,
+.fold-status {
+  font-size: var(--fold-font-size-label);
+  color: var(--fold-text-secondary);
+}
+.fold-status::before {
+  content: "";
+  flex: none;
+  width: var(--fold-space-4);
+  height: var(--fold-space-4);
+  background: var(--fold-text-muted);
+  border-radius: 50%;
+}
+.fold-status[data-tone="live"]::before {
+  background: var(--fold-state-live);
+}
+.fold-status[data-tone="success"]::before {
+  background: var(--fold-state-landed);
+}
+.fold-status[data-tone="error"]::before {
+  background: var(--fold-state-error);
+}
+.fold-key {
+  font: var(--fold-font-size-caption)/var(--fold-line-height-body)
+    var(--fold-font-mono);
+  color: var(--fold-text-secondary);
+  padding: 0 var(--fold-space-2);
+  border: var(--fold-stroke-hairline) solid var(--fold-border-control);
+  border-radius: var(--fold-space-2);
+}
+@media (forced-colors: active) {
+  .fold-button {
+    border-color: ButtonText;
+  }
+  .fold-button:disabled {
+    border-color: GrayText;
+  }
+  .fold-status::before {
+    border: 1px solid CanvasText;
+  }
+  [data-mark-kind] [stroke]:not([stroke="none"]) {
+    stroke: CanvasText;
+  }
+  [data-mark-kind] text {
+    fill: CanvasText;
+  }
+  [data-mark-kind="step"] circle,
+  [data-mark-kind="label"] rect {
+    fill: Canvas;
+  }
+}

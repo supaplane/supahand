@@ -35,6 +35,27 @@ try {
   await page.waitForTimeout(300);
   assert.equal(await status.textContent(), "Ink cleared.");
   assert.equal(await page.locator("svg text").count(), 0);
+  await app.evaluate(({ BrowserWindow }) =>
+    BrowserWindow.getAllWindows()[0].setSize(660, 610),
+  );
+  await page.waitForFunction(() => window.innerWidth <= 660);
+  await input.fill("Invalid");
+  await input.press("Enter");
+  await page.getByRole("alert").waitFor();
+  assert.equal(await input.getAttribute("aria-invalid"), "true");
+  await presented("Circle Search");
+  assert.equal(await input.getAttribute("aria-invalid"), null);
+  assert.ok(
+    await page.evaluate(() => {
+      const page = document.documentElement;
+      return (
+        page.scrollWidth <= page.clientWidth &&
+        page.scrollHeight <= page.clientHeight
+      );
+    }),
+    "The smallest Guide window must contain the full keyboard controls",
+  );
+  await page.screenshot({ path: ".tmp/compact.png", scale: "css" });
   await page.clock.install();
   await presented("Box Save");
   await page.clock.fastForward(31000);
