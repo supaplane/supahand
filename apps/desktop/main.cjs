@@ -36,7 +36,7 @@ app.whenReady().then(() => {
   win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   win.webContents.on("will-navigate", (event) => event.preventDefault());
 
-  // Resize the native hit area too. Keep the bar centred where the user put it.
+  // Resize the native hit area too. Keep the logo under the pointer while folding.
   win.webContents.ipc.on("guide:fit", (event, width, height) => {
     if (
       event.senderFrame !== win.webContents.mainFrame ||
@@ -52,8 +52,7 @@ app.whenReady().then(() => {
     const old = win.getBounds();
     if (old.width === width && old.height === height) return;
     const work = screen.getDisplayMatching(old).workArea;
-    const centre = Math.round(old.x + (old.width - width) / 2);
-    const x = Math.max(work.x, Math.min(centre, work.x + work.width - width));
+    const x = Math.max(work.x, Math.min(old.x, work.x + work.width - width));
     const y = Math.max(work.y, Math.min(old.y, work.y + work.height - height));
     win.setBounds({ x, y, width, height });
   });

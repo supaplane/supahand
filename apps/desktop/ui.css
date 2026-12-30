@@ -137,6 +137,19 @@ main .fold-button[data-variant="primary"]:focus-visible {
   border-top: 1px solid var(--fold-border-control);
   background: var(--fold-bg-panel);
 }
+@media (prefers-reduced-motion: no-preference) {
+  .guide:has(.options-button:focus:not(:focus-visible))
+    #guide-options:not([hidden]) {
+    transform-origin: calc(100% - 26px) top;
+    transition:
+      opacity var(--fold-motion-control) var(--fold-ease-out),
+      transform var(--fold-motion-settle) var(--fold-ease-out);
+    @starting-style {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+}
 #guide-options .fold-button,
 .feedback .fold-button,
 nav .fold-button {
@@ -144,7 +157,6 @@ nav .fold-button {
   padding-inline: var(--fold-space-4);
 }
 #guide-options .quit {
-  grid-column: 1/-1;
   color: var(--fold-text-secondary);
 }
 .feedback[hidden],

@@ -1,8 +1,11 @@
 import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import "./fold.css";
 import "./components.css";
+export { clapHands } from "./clap";
 
 const glyphs = {
+  sound: "M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12",
+  muted: "M3 9h4l5-4v14l-5-4H3z M16 10l5 5m0-5-5 5",
   options: "M4 12h.1M12 12h.1M20 12h.1",
   sun: "M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0",
   moon: "M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z",
@@ -55,25 +58,40 @@ export function Hands() {
         <mask
           id={seam}
           maskUnits="userSpaceOnUse"
-          x="0"
-          y="0"
-          width="46"
-          height="40"
+          x="-16"
+          y="-16"
+          width="78"
+          height="72"
         >
-          <rect width="46" height="40" fill="white" />
-          <path
-            d={palm}
-            transform="translate(17 8)"
-            stroke="black"
-            strokeWidth="4"
-            fill="black"
-          />
+          <rect x="-16" y="-16" width="78" height="72" fill="white" />
+          <g data-palm="front">
+            <path
+              d={palm}
+              transform="translate(17 8)"
+              stroke="black"
+              strokeWidth="4"
+              fill="black"
+            />
+          </g>
         </mask>
       </defs>
       <g mask={`url(#${seam})`}>
-        <path d={palm} transform="translate(29 0) scale(-1 1)" />
+        <g data-palm="back">
+          <path d={palm} transform="translate(29 0) scale(-1 1)" />
+        </g>
       </g>
-      <path d={palm} transform="translate(17 8)" />
+      <g data-palm="front">
+        <path d={palm} transform="translate(17 8)" />
+      </g>
+      <path
+        className="fold-impact"
+        d="M17 -5l-3 -4 M24 -6v-5 M31 -4l4 -4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        opacity="0"
+      />
     </svg>
   );
 }

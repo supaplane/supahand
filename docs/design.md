@@ -70,7 +70,11 @@ Use the [Hands component](../design/index.tsx) everywhere the Supahand symbol ap
 | App tile | Keep the overlapping silhouette and paper facets on a charcoal background. |
 | Large illustrations | Use the same silhouette, a soft shadow and paper shades. |
 
-Keep the mark still and retain the gap between the palms. Put status beside the mark. The wordmark reads “Supahand” in sentence case.
+Keep the wordmark and idle logo still. Tapping the Guide logo makes the two palms clap around their wrists. The cut-out follows the front palm through contact. Anchor the logo under the pointer as the window folds, subject to the display bounds.
+
+The clap takes 220 ms. Schedule a quiet local sound at contact halfway through, allowing for reported audio output latency. Rapid taps can toggle the bar without stacking claps. Reduced motion removes the movement and impact lines. The **Clap sound** setting is separate and persists locally. Launch, hovering and keyboard shortcuts stay silent.
+
+Put status beside the mark. The wordmark reads “Supahand” in sentence case.
 
 ## Palette
 
