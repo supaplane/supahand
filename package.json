@@ -9,7 +9,9 @@
     "build": "bun build apps/desktop/ui.tsx --outdir dist --target browser --production",
     "check": "tsc --noEmit",
     "start": "bun run build && electron apps/desktop/main.cjs",
-    "proof": "bun run build && node scripts/proof.mjs"
+    "proof": "bun run build && node scripts/proof.mjs",
+    "design": "bun build design/catalogue.tsx --outdir dist --target browser --production",
+    "proof:design": "bun run build && bun run design && node scripts/proof-design.mjs"
   },
   "trustedDependencies": [
     "electron"

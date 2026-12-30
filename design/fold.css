@@ -1,6 +1,8 @@
 /* Fold tokens for Supahand. Spec: ../docs/design.md. Import once at the app root. */
-:root,
-[data-theme="dark"] {
+
+/* Theme-invariant primitives: palette, typography, scale, layout, and motion defaults. */
+:root {
+  /* Core Fold palette */
   --fold-ink: #0a0a0a;
   --fold-charcoal-950: #121212;
   --fold-charcoal-900: #1a1a1a;
@@ -15,9 +17,11 @@
   --fold-signal-deep: #9a6b12;
   --fold-fly: #3d9b6e;
   --fold-crash: #c45c5c;
+
+  /* Theme contrast ramps */
   --fold-border-subtle-dark: #2b2b2b;
   --fold-text-secondary-dark: #cfc9c1;
-  --fold-text-subtle-dark: #928c86;
+  --fold-text-subtle-dark: #97918b;
   --fold-accent-hover-dark: #f2c25c;
   --fold-text-secondary-light: #3f3b37;
   --fold-text-muted-light: #57524c;
@@ -30,33 +34,35 @@
   --fold-control-border-dark: #827d77;
   --fold-control-border-light: #81776c;
   --fold-signal-accessible-light: #8c6110;
-  --fold-bg-app: #121212;
-  --fold-bg-panel: #1a1a1a;
-  --fold-bg-elevated: #242424;
-  --fold-bg-inset: #0a0a0a;
-  --fold-border-hairline: #333333;
-  --fold-border-subtle: #2b2b2b;
-  --fold-text-primary: #f5f0e8;
-  --fold-text-secondary: #cfc9c1;
-  --fold-text-muted: #a8a29e;
-  --fold-text-subtle: var(--fold-text-subtle-dark);
-  --fold-text-inverse: #0a0a0a;
-  --fold-text-on-accent: #0a0a0a;
-  --fold-accent: #e8b33d;
-  --fold-accent-hover: #f2c25c;
-  --fold-state-live: #e8b33d;
-  --fold-state-landed: #3d9b6e;
-  --fold-state-error: #c45c5c;
-  --fold-chassis-paper: #f5f0e8;
-  --fold-chassis-shade: #e8e0d4;
-  --fold-chassis-deep: #d4c9b8;
-  --fold-mark-color: #fafaf8;
-  --fold-text-success: #69c69b;
-  --fold-text-error: #f09090;
-  --fold-border-control: #827d77;
-  --fold-border-focus: #e8b33d;
-  --fold-bg-disabled: #242424;
-  --fold-text-disabled: #a8a29e;
+
+  /* Chassis paper facets (brand mark / app tile) */
+  --fold-chassis-paper: var(--fold-paper-100);
+  --fold-chassis-shade: var(--fold-paper-200);
+  --fold-chassis-deep: var(--fold-paper-300);
+
+  /* Typography: stacks and desktop control/label scale */
+  --fold-font-ui:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+    sans-serif;
+  --fold-font-mono:
+    "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas,
+    "Liberation Mono", monospace;
+  --fold-font-size-caption: 0.75rem;
+  --fold-font-size-label: 0.8125rem;
+  --fold-font-size-control: 0.875rem;
+  --fold-font-size-body: 0.9375rem;
+  --fold-font-size-heading: 1.125rem;
+  --fold-line-height-tight: 1.25;
+  --fold-line-height-control: 1.35;
+  --fold-line-height-body: 1.5;
+  --fold-font-weight-regular: 400;
+  --fold-font-weight-medium: 500;
+  --fold-font-weight-semibold: 600;
+  --fold-letter-spacing-tight: -0.01em;
+  --fold-letter-spacing-normal: 0em;
+  --fold-letter-spacing-label: 0.01em;
+
+  /* Spacing */
   --fold-space-0: 0px;
   --fold-space-1: 2px;
   --fold-space-2: 4px;
@@ -71,11 +77,15 @@
   --fold-space-11: 40px;
   --fold-space-12: 56px;
   --fold-space-13: 80px;
+
+  /* Radii */
   --fold-radius-sm: 6px;
   --fold-radius-md: 8px;
   --fold-radius-lg: 12px;
   --fold-radius-xl: 16px;
   --fold-radius-pill: 999px;
+
+  /* Layout & desktop control geometry */
   --fold-layout-sidebar-w: 288px;
   --fold-layout-inspect-w: 360px;
   --fold-layout-inspect-max-w: 430px;
@@ -86,8 +96,11 @@
   --fold-control-compact-height: 36px;
   --fold-stroke-hairline: 1px;
   --fold-stroke-focus: 2px;
+  --fold-focus-offset: 2px;
   --fold-target-touch: 44px;
   --fold-icon-size: 16px;
+
+  /* Motion */
   --fold-motion-control: 120ms;
   --fold-motion-reach: 120ms;
   --fold-motion-lift: 140ms;
@@ -97,11 +110,7 @@
   --fold-motion-clear: 160ms;
   --fold-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Live ink (dark: ink on charcoal) */
-  --ink-color: var(--fold-paper-100);
-  --ink-color-signal: var(--fold-signal);
-  --ink-color-settled: var(--fold-fly);
-  --ink-color-strike: var(--fold-crash);
+  /* Live ink geometry & hand physics */
   --ink-canvas-bg: transparent;
   --ink-width-min: 1px;
   --ink-width-mouse: 3px;
@@ -110,62 +119,163 @@
   --ink-wet-opacity: 1;
   --ink-dry-opacity: 0.92;
   --ink-tip-size: 6px;
-  --ink-tip-color: var(--fold-signal);
   --ink-latency-frame: 16ms;
-  --hand-mark-color: var(--fold-paper-white);
   --hand-lift-offset: 2px;
-  --hand-lift-shadow: 0 6px 18px rgb(0 0 0 / 28%);
 }
 
+/* Each colour resolves at the point of use, including inside a nested theme. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+}
 [data-theme="light"] {
-  --fold-bg-app: #f5f0e8;
-  --fold-bg-panel: #fafaf8;
-  --fold-bg-elevated: #fafaf8;
-  --fold-bg-inset: #e8e0d4;
-  --fold-border-hairline: #d4c9b8;
-  --fold-border-subtle: #e8e0d4;
-  --fold-text-primary: #1a1a1a;
-  --fold-text-secondary: #3f3b37;
-  --fold-text-muted: #57524c;
-  --fold-text-subtle: var(--fold-text-subtle-light);
-  --fold-text-inverse: #fafaf8;
-  --fold-text-on-accent: #fafaf8;
-  --fold-accent: #8c6110;
-  --fold-accent-hover: #7c5509;
-  --fold-state-live: #9a6b12;
-  --fold-state-landed: #3d9b6e;
-  --fold-state-error: #c45c5c;
-  --fold-chassis-paper: #f5f0e8;
-  --fold-chassis-shade: #e8e0d4;
-  --fold-chassis-deep: #d4c9b8;
-  --fold-mark-color: #0a0a0a;
-  --fold-text-success: #276e4b;
-  --fold-text-error: #a23838;
-  --fold-border-control: #81776c;
-  --fold-border-focus: #9a6b12;
-  --fold-bg-disabled: #e8e0d4;
-  --fold-text-disabled: #57524c;
-
-  /* Live ink (light: ink on paper) */
-  --ink-color: var(--fold-ink);
-  --ink-color-signal: var(--fold-signal-accessible-light);
-  --ink-color-settled: var(--fold-fly);
-  --ink-color-strike: var(--fold-crash);
-  --hand-mark-color: var(--fold-ink);
-  --hand-lift-shadow: 0 6px 18px rgb(10 10 10 / 16%);
+  color-scheme: light;
+}
+[data-theme="system"] {
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  [data-theme="system"] {
+    color-scheme: light;
+  }
 }
 
+/* Re-evaluate theme aliases here as the bundler lowers light-dark() to variables. */
 :root,
 [data-theme] {
-  --fold-bg-hover: color-mix(in srgb, var(--fold-text-primary) 6%, var(--fold-bg-panel));
-  --fold-bg-selected: color-mix(in srgb, var(--fold-accent) 9%, var(--fold-bg-panel));
-  --fold-bg-error: color-mix(in srgb, var(--fold-state-error) 8%, var(--fold-bg-panel));
+  --fold-bg-app: light-dark(var(--fold-paper-100), var(--fold-charcoal-950));
+  --fold-bg-panel: light-dark(
+    var(--fold-paper-white),
+    var(--fold-charcoal-900)
+  );
+  --fold-bg-elevated: light-dark(
+    var(--fold-paper-white),
+    var(--fold-charcoal-800)
+  );
+  --fold-bg-inset: light-dark(var(--fold-paper-200), var(--fold-ink));
+  --fold-border-hairline: light-dark(
+    var(--fold-paper-300),
+    var(--fold-charcoal-700)
+  );
+  --fold-border-subtle: light-dark(
+    var(--fold-paper-200),
+    var(--fold-border-subtle-dark)
+  );
+  --fold-text-primary: light-dark(
+    var(--fold-charcoal-900),
+    var(--fold-paper-100)
+  );
+  --fold-text-secondary: light-dark(
+    var(--fold-text-secondary-light),
+    var(--fold-text-secondary-dark)
+  );
+  --fold-text-muted: light-dark(var(--fold-text-muted-light), var(--fold-fog));
+  --fold-text-subtle: light-dark(
+    var(--fold-text-subtle-light),
+    var(--fold-text-subtle-dark)
+  );
+  --fold-text-inverse: light-dark(var(--fold-paper-white), var(--fold-ink));
+  --fold-text-on-accent: light-dark(var(--fold-paper-white), var(--fold-ink));
+  --fold-accent: light-dark(
+    var(--fold-signal-accessible-light),
+    var(--fold-signal)
+  );
+  --fold-accent-hover: light-dark(
+    var(--fold-accent-hover-light),
+    var(--fold-accent-hover-dark)
+  );
+  --fold-state-live: light-dark(
+    var(--fold-signal-accessible-light),
+    var(--fold-signal)
+  );
+  --fold-state-landed: var(--fold-fly);
+  --fold-state-error: var(--fold-crash);
+  --fold-mark-color: light-dark(var(--fold-ink), var(--fold-paper-white));
+  --fold-text-success: light-dark(
+    var(--fold-success-text-light),
+    var(--fold-success-text-dark)
+  );
+  --fold-text-error: light-dark(
+    var(--fold-error-text-light),
+    var(--fold-error-text-dark)
+  );
+  --fold-border-control: light-dark(
+    var(--fold-control-border-light),
+    var(--fold-control-border-dark)
+  );
+  --fold-border-control-hover: light-dark(
+    var(--fold-text-muted-light),
+    var(--fold-fog)
+  );
+  --fold-border-focus: light-dark(
+    var(--fold-signal-accessible-light),
+    var(--fold-signal)
+  );
+  --fold-border-focus-on-accent: light-dark(
+    var(--fold-paper-white),
+    var(--fold-ink)
+  );
+  --fold-focus-halo: light-dark(var(--fold-paper-white), var(--fold-ink));
+  --fold-bg-disabled: light-dark(
+    var(--fold-paper-200),
+    var(--fold-charcoal-800)
+  );
+  --fold-text-disabled: light-dark(
+    var(--fold-text-muted-light),
+    var(--fold-fog)
+  );
+  --fold-shadow-floating: 0 8px 24px
+    light-dark(rgb(10 10 10 / 14%), rgb(0 0 0 / 20%));
+  --ink-color: light-dark(var(--fold-ink), var(--fold-paper-100));
+  --ink-color-signal: light-dark(
+    var(--fold-signal-accessible-light),
+    var(--fold-signal)
+  );
+  --ink-color-settled: var(--fold-fly);
+  --ink-color-strike: var(--fold-crash);
+  --ink-tip-color: light-dark(
+    var(--fold-signal-accessible-light),
+    var(--fold-signal)
+  );
+  --hand-mark-color: light-dark(var(--fold-ink), var(--fold-paper-white));
+  --hand-lift-shadow: 0 6px 18px
+    light-dark(rgb(10 10 10 / 16%), rgb(0 0 0 / 28%));
+
+  --fold-bg-control: var(--fold-bg-elevated);
+  --fold-text-control: var(--fold-text-primary);
+  --fold-bg-field: var(--fold-bg-inset);
+  --fold-text-field: var(--fold-text-primary);
+  --fold-text-on-selected: var(--fold-text-primary);
+  --fold-border-disabled: var(--fold-border-hairline);
+  --fold-bg-hover: color-mix(
+    in srgb,
+    var(--fold-text-primary) 6%,
+    var(--fold-bg-panel)
+  );
+  --fold-bg-selected: color-mix(
+    in srgb,
+    var(--fold-accent) 9%,
+    var(--fold-bg-panel)
+  );
+  --fold-bg-error: color-mix(
+    in srgb,
+    var(--fold-state-error) 8%,
+    var(--fold-bg-panel)
+  );
   --fold-bg-overlay: color-mix(in srgb, var(--fold-ink) 48%, transparent);
-  --fold-shadow-floating: 0 8px 24px rgb(0 0 0 / 20%);
+  --fold-outline-focus: var(--fold-stroke-focus) solid var(--fold-border-focus);
+  --fold-focus-ring:
+    0 0 0 var(--fold-focus-offset) var(--fold-focus-halo),
+    0 0 0 calc(var(--fold-focus-offset) + var(--fold-stroke-focus))
+      var(--fold-border-focus);
 }
 
+/* Reduced-motion semantic overrides (preserved across nested themes) */
 @media (prefers-reduced-motion: reduce) {
-  :root {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"],
+  [data-theme="system"] {
     --fold-motion-control: 0ms;
     --fold-motion-reach: 0ms;
     --fold-motion-lift: 0ms;
@@ -173,5 +283,62 @@
     --fold-motion-land: 0ms;
     --fold-motion-dry: 0ms;
     --fold-motion-clear: 0ms;
+    --hand-lift-offset: 0px;
+  }
+}
+
+/* Forced-colour semantic tokens (system colours for Windows High Contrast / forced-colors) */
+@media (forced-colors: active) {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"],
+  [data-theme="system"] {
+    --fold-bg-app: Canvas;
+    --fold-bg-panel: Canvas;
+    --fold-bg-elevated: Canvas;
+    --fold-bg-inset: Field;
+    --fold-bg-control: ButtonFace;
+    --fold-bg-field: Field;
+    --fold-bg-hover: Canvas;
+    --fold-bg-selected: Highlight;
+    --fold-bg-error: Canvas;
+    --fold-bg-overlay: Canvas;
+    --fold-bg-disabled: Canvas;
+    --fold-border-hairline: CanvasText;
+    --fold-border-subtle: CanvasText;
+    --fold-border-control: ButtonBorder;
+    --fold-border-control-hover: Highlight;
+    --fold-border-focus: Highlight;
+    --fold-border-focus-on-accent: HighlightText;
+    --fold-border-disabled: GrayText;
+    --fold-focus-halo: Canvas;
+    --fold-outline-focus: var(--fold-stroke-focus) solid Highlight;
+    --fold-focus-ring: none;
+    --fold-text-primary: CanvasText;
+    --fold-text-secondary: CanvasText;
+    --fold-text-muted: CanvasText;
+    --fold-text-subtle: CanvasText;
+    --fold-text-inverse: Canvas;
+    --fold-text-control: ButtonText;
+    --fold-text-field: FieldText;
+    --fold-text-on-accent: HighlightText;
+    --fold-text-on-selected: HighlightText;
+    --fold-text-success: CanvasText;
+    --fold-text-error: CanvasText;
+    --fold-text-disabled: GrayText;
+    --fold-accent: Highlight;
+    --fold-accent-hover: Highlight;
+    --fold-state-live: Highlight;
+    --fold-state-landed: CanvasText;
+    --fold-state-error: CanvasText;
+    --fold-mark-color: CanvasText;
+    --fold-shadow-floating: none;
+    --ink-color: CanvasText;
+    --ink-color-signal: Highlight;
+    --ink-color-settled: CanvasText;
+    --ink-color-strike: CanvasText;
+    --ink-tip-color: Highlight;
+    --hand-mark-color: CanvasText;
+    --hand-lift-shadow: none;
   }
 }

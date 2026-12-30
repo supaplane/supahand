@@ -1,8 +1,43 @@
-# Design
+# Fold design system
 
-Supahand's visual system is the **Fold** system, shared in theme with its sibling projects and voiced for a hand at work. Paper and charcoal. One open hand. Ink that stays live while you think. No recolouring the hand.
+Guide and the [component catalogue](../design/catalogue.tsx) use the same React controls, theme tokens and SVG ink renderer. The catalogue runs locally with a synthetic sketch. It never opens the microphone, reads another window or contacts a provider.
 
-This document is the spec. Tokens live in [`../design/fold.css`](../design/fold.css); this page is the meaning.
+## Try the controls
+
+After `bun install --frozen-lockfile`, run `bun run design` and open [design/index.html](../design/index.html) in a current browser. Rebuild after editing. Press the theme button to switch between paper and charcoal. Toggle the circle, arrow, label and sample path over the bridge. Edit the label and press Enter to apply it. Submitting an empty label exercises the error state. Escape clears the ink.
+
+Run `bun run proof:design` on a graphical desktop to exercise the catalogue in Electron. The check measures resolved text and border contrast in both themes, switches a nested system theme, emulates reduced motion and forced colours, and saves screenshots under `.tmp/`. Run `bun run proof` for the actual Guide window, including the compact layout and click-through checks.
+
+## Use Fold in a renderer
+
+Import from [design/index.tsx](../design/index.tsx). The entry point loads [tokens](../design/fold.css) followed by [control styles](../design/components.css). Keep application layout in the consuming screen. The renderer uses local font stacks with system fallbacks. It bundles no font files.
+
+```tsx
+import { Button, Field } from "../../design";
+
+<Field
+  id="command"
+  label="Guide command"
+  hint="Try Circle Save."
+  action={<Button type="submit" variant="primary" icon="draw">Draw</Button>}
+/>
+```
+
+| Component | Contract |
+| --- | --- |
+| `Button` | Defaults to a secondary, non-submit button. Use `primary`, `quiet` or `danger` for other roles. `busy` disables the action and preserves its label. Use `aria-pressed` for toggles. |
+| `Field` | Requires a unique id and visible label. A supplied error replaces the hint, sets the invalid state and announces the message. |
+| `Status` | Pairs visible text with a neutral, live, success or error dot. Use an enclosing live region for changes that need announcing. |
+| `Keycap` | Shows a shortcut. The host owns the key handler. |
+| `Icon`, `Wordmark` | Decorative SVGs inherit colour. Keep a visible action name beside each icon. |
+| `ThemeButton` | Switches the document between explicit light and dark themes. A separate subtree can follow the system with `data-theme="system"`. |
+| [`Ink`](../packages/ink/index.tsx) | The SVG ignores pointer input. Guide uses measured CSS pixels. The catalogue supplies a view box to scale ink and the sketch together. |
+
+Set `data-theme="dark"` or `data-theme="light"` on the root or on a local preview. Dark is the default. Use semantic properties such as `--fold-bg-panel`, `--fold-text-primary` and `--fold-border-focus` in product styles. Choose `--fold-font-ui` for controls and `--fold-font-mono` for annotations and keys. Keep actionable targets at least 44 px high. Text needs 4.5:1 contrast, control boundaries and focus need 3:1. Use the motion tokens so reduced motion can remove transitions.
+
+## Scope
+
+The specifications below describe the visual language and planned interactions. Guide currently draws temporary marks in the practice window. The path in the catalogue uses fixed points. Manual pressure input, external window tracking, additional modes and gestures are future work. The timing values below are design targets.
 
 ## Thesis
 
@@ -195,7 +230,7 @@ Motion is small and paper-like. The hand's motion is reaching, lifting, and sett
 | Control hover / mode switch | Shared control timing, `ease-out` | 120 ms, `--fold-motion-control` |
 | Reach (mode arm) | Pointer posture cross-fades, tip ring scales 0.9 → 1.0 | 120 ms |
 | Lift (grab start) | Object rises 2 px, shadow softens in | 140 ms |
-| Settle (release / set down) | Object eases down, shadow tightens, 1° tilt returns to level | 180 ms, `--fold-motion-cast-settle` |
+| Settle (release / set down) | Object eases down, shadow tightens, 1° tilt returns to level | 180 ms, `--fold-motion-settle` |
 | Land (flick / drop success) | Object travels its arc, then settles | 220 ms |
 | Dry (stroke lift) | Wet edge firms up; width relaxes to resting width | 180 ms |
 | Clear ink | Strokes fade in stroke order, last-drawn first | 160 ms per stroke, capped at 400 ms total |
@@ -209,7 +244,7 @@ The system inverts cleanly.
 - **Dark (default).** `charcoal-*` background, `paper-*` mark, text, and default ink.
 - **Light.** `paper-100` background, `ink` mark and default ink, `charcoal-900` text.
 
-In dark, accent amber is `signal` (`#E8B33D`). In light, use the deeper amber (`#8C6110`) so label and ink contrast stay at least 4.5:1. Ink colours swap per the table above; ink already on a canvas keeps the colour it was drawn with when the theme flips, and new ink uses the new theme's colour.
+Guide redraws temporary marks in the current theme. For saved freehand ink, retain the original colour when changing themes. Use the current theme for new strokes.
 
 ## Components
 
@@ -249,15 +284,3 @@ Components are minimal and rely on token, hand, and ink primitives.
 - Spinning logos, shimmer on the mark, pulsing pointers, or gesture feedback that moves on its own.
 - Drop shadows under the brand mark in product chrome (shadows belong to lifted objects and premium stills).
 - Tailwind palette defaults. Use the tokens in [`fold.css`](../design/fold.css), exported as CSS custom properties and theme keys.
-
-## Implementation
-
-Tokens: [`../design/fold.css`](../design/fold.css) is the source. Import it once at the app root and map the `--fold-*` and `--ink-*` custom properties into the framework theme; components consume tokens by role, never raw hex.
-
-- Choose tokens by role so the same component renders in light and dark.
-- Store ink as vector stroke data (points, pressure, timestamp, anchor, colour token) beside the surface it annotates, never flattened into the surface's own content.
-- Honour `prefers-reduced-motion`, keep pointer-to-pixel latency under one frame, and give every gesture a labelled non-gesture equivalent.
-
-## Cross-references
-
-- [`../design/fold.css`](../design/fold.css) — Fold + live-ink tokens (hex, spacing, radii, motion).

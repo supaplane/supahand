@@ -1,5 +1,8 @@
 name: Offline Guide
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -17,3 +20,7 @@ jobs:
       - run: bun run check
       - run: bun test
       - run: bun run build
+      - run: bun run design
+      - name: Check Fold in Electron
+        if: runner.os == 'Linux'
+        run: xvfb-run -a node scripts/proof-design.mjs

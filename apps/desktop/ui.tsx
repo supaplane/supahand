@@ -3,7 +3,15 @@ import { createRoot } from "react-dom/client";
 import { GuideSession } from "../../packages/session";
 import type { Mark } from "../../packages/protocol";
 import { Ink } from "../../packages/ink";
-import "../../design/fold.css";
+import {
+  Button,
+  Field,
+  Keycap,
+  Status,
+  ThemeButton,
+  Wordmark,
+} from "../../design";
+import { Sketch } from "../../design/Sketch";
 import "./ui.css";
 
 const commands =
@@ -67,7 +75,7 @@ function draw(command: string, surface: HTMLElement): Mark[] {
   }
 }
 function App() {
-  const [light, setLight] = useState(false);
+  const [error, setError] = useState("");
   const [command, setCommand] = useState("Circle Save");
   const [marks, setMarks] = useState<Mark[]>([]);
   const [status, setStatus] = useState("Ready to guide.");
@@ -77,6 +85,7 @@ function App() {
   const [history, setHistory] = useState<Turn[]>([]);
   const turn = history.at(-1);
   function clear() {
+    setError("");
     guide.cancel();
     setMarks([]);
     setHistory([]);
@@ -159,11 +168,12 @@ function App() {
     else clear();
   }
   function submit() {
+    setError("");
     const value = command.trim();
     if (/^clear$/i.test(value)) return clear();
     if (/^undo$/i.test(value)) return undo();
     if (!commands.test(value)) {
-      setStatus("Try “Circle Save” or “Box Search”.");
+      setError("Try “Circle Save” or “Box Search”.");
       return;
     }
     setHistory([
@@ -174,62 +184,73 @@ function App() {
   return (
     <main>
       <header>
-        <strong>Supahand</strong>
-        <span>Guide · Offline</span>
-        <button
-          onClick={() => {
-            document.documentElement.dataset.theme = light ? "dark" : "light";
-            setLight(!light);
-          }}
-        >
-          {light ? "Dark" : "Light"} theme
-        </button>
+        <Wordmark />
+        <span className="mode">Guide</span>
+        <Status tone="success">Offline</Status>
+        <ThemeButton />
       </header>
       <section ref={surface} aria-label="Practice window">
-        <nav>
-          <button id="search" onClick={() => setFixture("Search opened")}>
+        <nav aria-label="Practice controls">
+          <Button
+            icon="search"
+            id="search"
+            onClick={() => setFixture("Search opened")}
+          >
             Search
-          </button>
+          </Button>
           <span aria-live="polite">{fixture}</span>
-          <button id="save" onClick={() => setFixture("Notes saved")}>
+          <Button
+            icon="save"
+            id="save"
+            onClick={() => setFixture("Notes saved")}
+          >
             Save
-          </button>
+          </Button>
         </nav>
         <article>
-          <small>FIELD NOTES &nbsp; / &nbsp; 01</small>
-          <h1>Morning walk</h1>
-          <p>Follow the creek to the old footbridge.</p>
-          <p>Look for wattle along the path.</p>
+          <div>
+            <small>Field notes &nbsp; / &nbsp; 01</small>
+            <h1>Morning walk</h1>
+            <p>Follow the creek to the old footbridge.</p>
+            <p>Look for wattle along the path.</p>
+          </div>
+          <Sketch />
         </article>
         <Ink marks={marks} />
       </section>
       <form
-        onSubmit={(e) => {
-          e.preventDefault();
+        onSubmit={(event) => {
+          event.preventDefault();
           submit();
         }}
       >
-        <label htmlFor="command">Guide command</label>
-        <div>
-          <input
-            autoFocus
-            id="command"
-            maxLength={64}
-            value={command}
-            onChange={(e) => setCommand(e.target.value)}
-          />
-          <button className="primary">Draw</button>
-        </div>
-        <small>
-          Try Circle Save, Arrow Search or Box Save. Ink lasts 30 seconds.
-        </small>
+        <Field
+          id="command"
+          label="Guide command"
+          autoFocus
+          maxLength={64}
+          value={command}
+          onChange={(event) => {
+            setError("");
+            setCommand(event.target.value);
+          }}
+          error={error}
+          hint="Try Circle Save, Arrow Search or Box Save. Ink lasts 30 seconds."
+          action={
+            <Button type="submit" variant="primary" icon="draw">
+              Draw
+            </Button>
+          }
+        />
       </form>
       <footer>
         <output>{status}</output>
-        <button disabled={!turn} onClick={undo}>
+        <Button variant="quiet" icon="undo" disabled={!turn} onClick={undo}>
           Undo
-        </button>
-        <button onClick={clear}>Clear ink &nbsp; Esc</button>
+        </Button>
+        <Button icon="clear" onClick={clear}>
+          Clear ink <Keycap>Esc</Keycap>
+        </Button>
       </footer>
     </main>
   );

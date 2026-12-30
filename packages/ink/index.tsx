@@ -5,14 +5,14 @@ type Point = { x: number; y: number };
 
 export interface InkProps {
   marks: readonly Mark[];
+  viewBox?: string;
 }
 
 const ACCENT = "var(--fold-accent, #e8b33d)";
 const TEXT_ON_ACCENT = "var(--fold-text-on-accent, #0a0a0a)";
 const LABEL_BG = "var(--fold-bg-elevated, #242424)";
 const LABEL_TEXT = "var(--fold-text-primary, #f5f0e8)";
-const FONT_FAMILY =
-  "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif";
+const FONT_FAMILY = "var(--fold-font-mono, monospace)";
 
 const STROKE_WIDTH = 3;
 const HIGHLIGHTER_WIDTH = 18;
@@ -283,9 +283,10 @@ function renderMark(mark: Mark) {
   }
 }
 
-export function Ink({ marks }: InkProps) {
+export function Ink({ marks, viewBox }: InkProps) {
   return (
     <svg
+      viewBox={viewBox}
       aria-hidden="true"
       focusable="false"
       width="100%"

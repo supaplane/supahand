@@ -5,132 +5,100 @@ body {
   margin: 0;
   background: var(--fold-bg-app);
   color: var(--fold-text-primary);
-  font:
-    16px/1.5 Inter,
-    system-ui,
-    sans-serif;
+  font: var(--fold-font-size-body)/var(--fold-line-height-body)
+    var(--fold-font-ui);
 }
 main {
-  max-width: 980px;
+  max-width: 1024px;
   margin: auto;
-  padding: 0 5vw 24px;
+  padding: 0 5vw var(--fold-space-8);
 }
 header,
 footer,
 nav,
-form div {
+article {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--fold-space-6);
 }
 header {
-  height: 80px;
+  height: clamp(68px, 11vh, 88px);
 }
-strong {
-  font-size: 22px;
-  letter-spacing: -0.01em;
-  font-weight: 500;
-}
-header span,
-small,
-nav span,
-p {
+.mode {
+  border-left: 1px solid var(--fold-border-control);
+  padding-inline-start: var(--fold-space-7);
+  margin-inline-start: var(--fold-space-2);
   color: var(--fold-text-secondary);
 }
-header button,
+header .fold-status,
 footer button:first-of-type {
   margin-left: auto;
-}
-button,
-input {
-  font: inherit;
-  color: inherit;
-  border: 1px solid var(--fold-border-control);
-  background: var(--fold-bg-panel);
-  border-radius: 8px;
-  min-height: 44px;
-  padding: 8px 16px;
-}
-button {
-  cursor: pointer;
-  font-weight: 500;
-}
-button:hover {
-  background: var(--fold-bg-elevated);
-}
-button:disabled {
-  color: var(--fold-text-muted);
-  cursor: default;
-}
-:focus-visible {
-  outline: 2px solid var(--fold-border-focus);
-  outline-offset: 3px;
-}
-.primary {
-  background: var(--fold-accent);
-  color: var(--fold-text-on-accent);
-  border-color: transparent;
-  padding-inline: 30px;
-}
-.primary:hover {
-  background: var(--fold-accent-hover);
 }
 section,
 form {
   border: 1px solid var(--fold-border-hairline);
-  border-radius: 12px;
+  border-radius: var(--fold-radius-lg);
 }
 section {
   position: relative;
   background: var(--fold-bg-panel);
-  height: clamp(315px, 49vh, 490px);
+  height: clamp(304px, 49vh, 490px);
   overflow: hidden;
 }
 nav {
   justify-content: space-between;
-  padding: 20px 28px;
+  padding: var(--fold-space-8) var(--fold-space-9);
+  color: var(--fold-text-secondary);
   border-bottom: 1px solid var(--fold-border-hairline);
 }
 nav button {
-  width: 104px;
+  width: 108px;
 }
 article {
-  padding: 62px 7%;
+  justify-content: space-between;
+  height: calc(100% - 85px);
+  padding: var(--fold-space-12) 6% var(--fold-space-7);
+}
+article svg {
+  width: 42%;
+  flex-shrink: 1;
+  color: var(--fold-text-secondary);
+}
+article div {
+  flex: none;
 }
 article small {
-  font: 13px monospace;
-  letter-spacing: 0.09em;
+  color: var(--fold-text-muted);
+  font: var(--fold-font-size-caption) var(--fold-font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 h1 {
-  font-size: 32px;
+  font-size: clamp(1.75rem, 3.6vw, 2.25rem);
   letter-spacing: -0.035em;
-  font-weight: 500;
-  margin: 8px 0 14px;
+  font-weight: var(--fold-font-weight-medium);
+  line-height: var(--fold-line-height-tight);
+  margin: var(--fold-space-4) 0 var(--fold-space-6);
 }
 p {
-  margin: 4px 0;
+  margin: var(--fold-space-2) 0;
+  color: var(--fold-text-secondary);
 }
 form {
   background: var(--fold-bg-elevated);
-  padding: 16px 20px;
-  margin: 20px 0 14px;
-}
-form div {
-  margin: 8px 0;
-}
-input {
-  flex: 1;
-  min-width: 0;
-  background: var(--fold-bg-inset);
+  padding: var(--fold-space-7) var(--fold-space-8);
+  margin: var(--fold-space-8) 0 var(--fold-space-6);
 }
 output {
   overflow-wrap: anywhere;
+  font-size: var(--fold-font-size-control);
 }
-@media (forced-colors: active) {
-  svg {
-    color: CanvasText;
+@media (max-height: 660px) {
+  form {
+    margin: var(--fold-space-6) 0;
+    padding-block: var(--fold-space-6);
   }
-  svg [stroke]:not([stroke="none"]) {
-    stroke: CanvasText;
+  main {
+    padding-bottom: var(--fold-space-6);
   }
 }
