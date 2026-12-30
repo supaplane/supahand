@@ -23,3 +23,5 @@ Move to a selected window when ready. Download Parakeet for local speech, hold a
 See the [architecture](docs/architecture.md), [product brief](docs/product.md) and [task board](https://github.com/echohello-dev/supahand/issues).
 
 See the [Fold design](docs/design.md) and [validation plan](docs/validation.md).
+
+See [calendar versions and the release process](docs/releases.md).
