@@ -1,0 +1,22 @@
+name: Calendar version checks
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/*release*"
+      - ".github/workflows/calver-check.yml"
+      - "scripts/calver*.mjs"
+      - "scripts/release-pr.sh"
+      - "version.txt"
+permissions:
+  contents: read
+jobs:
+  calver:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: node --test scripts/calver.test.mjs
+      - run: bash -n scripts/release-pr.sh
+      - name: Validate the proposed date
+        run: node scripts/calver.mjs "$(cat version.txt)"
