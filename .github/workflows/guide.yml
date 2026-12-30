@@ -8,6 +8,7 @@ permissions:
 jobs:
   fixture:
     strategy:
+      fail-fast: false
       matrix:
         os: [macos-latest, windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
@@ -26,3 +27,6 @@ jobs:
         run: |
           xvfb-run -a node scripts/proof.mjs
           xvfb-run -a node scripts/proof-design.mjs
+      - name: Build Fold stories
+        if: runner.os == 'Linux'
+        run: bun run build:storybook
