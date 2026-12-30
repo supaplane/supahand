@@ -2,7 +2,7 @@ name: Pages
 
 on:
   push:
-    branches: [main, feat/landing-refresh]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
