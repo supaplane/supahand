@@ -26,3 +26,6 @@ jobs:
         run: |
           xvfb-run -a node scripts/proof.mjs
           xvfb-run -a node scripts/proof-design.mjs
+      - name: Build Fold stories
+        if: runner.os == 'Linux'
+        run: bun run build:storybook
