@@ -1,21 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import {
-  Button,
-  clapHands,
-  Field,
-  Hands,
-  Icon,
-  ThemeButton,
-} from "../../design";
+import { Button, clapHands, Field, Hands, Icon } from "../../design";
 import { playClap } from "./clap";
+import { parseCommand } from "./commands";
+import { useVoice, type PackState } from "./useVoice";
 
-const examples = [
-  ["Circle Save", "ring"],
-  ["Arrow Search", "arrow"],
-  ["Box Save", "box"],
-  ["Label Search", "label"],
-] as const;
-const example = examples[0][0];
 const phaseIcons = {
   idle: "ring",
   drawing: "draw",
@@ -24,7 +12,14 @@ const phaseIcons = {
   error: "warning",
 } as const;
 export type GuideStatus = { phase: keyof typeof phaseIcons; text: string };
-const introKey = "supahand.practice.intro";
+type GuideBarProps = {
+  active: boolean;
+  canUndo: boolean;
+  status: GuideStatus;
+  submit: (command: string) => boolean;
+  clear: () => void;
+  undo: () => void;
+};
 const soundKey = "supahand.clap.muted";
 function soundEnabled() {
   try {
@@ -33,119 +28,250 @@ function soundEnabled() {
     return true;
   }
 }
-
-function firstVisit() {
-  try {
-    return localStorage.getItem(introKey) !== "done";
-  } catch {
-    return true;
-  }
+function VoiceSettings({ pack, device }: { pack: PackState; device: string }) {
+  const { phase, percent } = pack;
+  const ready = phase === "ready";
+  const downloading = phase === "downloading";
+  return (
+    <div className="voice-panel">
+      <strong>On-device voice</strong>
+      <p role="status">
+        {phase === "checking"
+          ? "Checking voice files…"
+          : phase === "unavailable"
+            ? "Voice isn’t available on this build. Typing still works."
+            : ready
+              ? "Tap the mic to start and stop, or hold Ctrl Shift Space. Up arrow edits the last command."
+              : downloading
+                ? `Downloading · ${percent}%`
+                : (pack.message ??
+                  "Download once to speak offline. Your audio stays on this device.")}
+      </p>
+      {ready && (
+        <p className="credit">
+          {device || "System default microphone"} · 15s limit
+        </p>
+      )}
+      <p className="credit">
+        NVIDIA Parakeet v3 · CC BY 4.0
+        <br />
+        sherpa-onnx int8 · Hugging Face
+      </p>
+      {downloading && <progress max={100} value={percent} />}
+      {phase !== "checking" && phase !== "unavailable" && (
+        <div className="pack-actions">
+          {ready ? (
+            <Button
+              variant="quiet"
+              onClick={() => void window.voice.manage("remove")}
+            >
+              Remove model
+            </Button>
+          ) : (
+            <Button
+              variant="quiet"
+              onClick={() =>
+                void window.voice.manage(downloading ? "pause" : "install")
+              }
+            >
+              {downloading
+                ? "Pause"
+                : phase === "paused"
+                  ? "Resume"
+                  : phase === "error"
+                    ? "Retry"
+                    : "Download · 672 MB"}
+            </Button>
+          )}
+          {(phase === "paused" || phase === "error") && (
+            <Button
+              variant="quiet"
+              onClick={() => void window.voice.manage("remove")}
+            >
+              Discard
+            </Button>
+          )}
+        </div>
+      )}
+    </div>
+  );
 }
-
-type GuideBarProps = {
-  active: boolean;
-  canUndo: boolean;
-  presented: string | undefined;
-  status: GuideStatus;
-  submit: (command: string) => boolean;
-  clear: () => void;
-  undo: () => void;
-};
-
+const examples = [
+  "Switch to light mode",
+  "Switch to dark mode",
+  "Mute clap",
+  "Minimise Guide",
+];
+type Panel = "options" | "voice" | "help" | null;
 export function GuideBar({
   active,
   canUndo,
-  presented,
   status,
   submit,
   clear,
   undo,
 }: GuideBarProps) {
   const [sound, setSound] = useState(soundEnabled);
-  const [intro, setIntro] = useState(firstVisit);
+  const [light, setLight] = useState(
+    () => document.documentElement.dataset.theme === "light",
+  );
   const [value, setValue] = useState("");
-  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
   const [small, setSmall] = useState(false);
-  const [options, setOptions] = useState(false);
+  const [panel, setPanel] = useState<Panel>(null);
   const field = useRef<HTMLInputElement>(null);
   const compact = useRef<HTMLButtonElement>(null);
-
-  function finishIntro() {
-    setIntro(false);
-    try {
-      localStorage.setItem(introKey, "done");
-    } catch {
-      /* The session still works without persistent storage. */
-    }
-  }
-
-  useEffect(() => {
-    if (presented && intro) finishIntro();
-  }, [presented, intro]);
+  const last = useRef("");
+  const held = useRef(false);
+  const voice = useVoice(run, setMessage);
+  const busy = voice.mode !== "idle";
+  const listening = voice.mode === "listening";
 
   useLayoutEffect(() => {
     if (small) compact.current?.focus();
     else field.current?.focus();
   }, [small]);
-
   function toggleSize() {
-    setOptions(false);
+    voice.cancel();
+    setPanel(null);
+    setMessage("");
     setSmall((current) => !current);
   }
-
+  function switchSound(enabled: boolean) {
+    setSound(enabled);
+    try {
+      localStorage.setItem(soundKey, enabled ? "no" : "yes");
+    } catch {
+      /* Session only. */
+    }
+  }
+  function theme(isLight: boolean) {
+    document.documentElement.dataset.theme = isLight ? "light" : "dark";
+    setLight(isLight);
+  }
+  function run(raw: string) {
+    if (!raw.trim()) return;
+    const command = parseCommand(raw);
+    last.current = raw;
+    setMessage("");
+    setPanel(null);
+    if (!command) {
+      setValue(raw);
+      setMessage("Unknown command. Type “help” for examples.");
+      field.current?.focus();
+      return;
+    }
+    setValue("");
+    switch (command.kind) {
+      case "fold":
+        toggleSize();
+        return;
+      case "light":
+      case "dark":
+        theme(command.kind === "light");
+        break;
+      case "mute":
+      case "unmute":
+        switchSound(command.kind === "unmute");
+        setMessage(
+          command.kind === "mute" ? "Clap sound off." : "Clap sound on.",
+        );
+        break;
+      case "options":
+      case "voice":
+      case "help":
+        setPanel(command.kind);
+        break;
+      case "ink":
+        submit(command.text);
+        break;
+    }
+    field.current?.focus();
+  }
+  function microphone() {
+    setMessage("");
+    if (busy) {
+      voice.stop();
+      return;
+    }
+    if (voice.pack.phase !== "ready") {
+      setPanel("voice");
+      return;
+    }
+    setPanel(null);
+    void voice.start();
+  }
   useEffect(() => {
-    function handleKey(event: KeyboardEvent) {
+    function keydown(event: KeyboardEvent) {
       if (event.isComposing || event.repeat) return;
       if (event.key === "Escape") {
-        setOptions(false);
-        setError("");
+        setValue("");
+        held.current = false;
+        voice.cancel();
+        setPanel(null);
+        setMessage("");
         clear();
         field.current?.focus();
       } else if (
-        (event.metaKey || event.ctrlKey) &&
+        (event.ctrlKey || event.metaKey) &&
         event.key.toLowerCase() === "k"
       ) {
         event.preventDefault();
         toggleSize();
+      } else if (
+        !small &&
+        !value.trim() &&
+        event.ctrlKey &&
+        event.shiftKey &&
+        event.code === "Space" &&
+        !busy
+      ) {
+        event.preventDefault();
+        held.current = true;
+        microphone();
       }
     }
-    const dismiss = () => setOptions(false);
-    window.addEventListener("keydown", handleKey);
+    function keyup(event: KeyboardEvent) {
+      if (event.code === "Space" && held.current) {
+        held.current = false;
+        voice.stop();
+      }
+    }
+    function dismiss() {
+      setPanel(null);
+      held.current = false;
+      if (voice.mode === "listening" || voice.mode === "opening")
+        voice.cancel();
+    }
+    window.addEventListener("keydown", keydown);
+    window.addEventListener("keyup", keyup);
     window.addEventListener("blur", dismiss);
     return () => {
-      window.removeEventListener("keydown", handleKey);
+      window.removeEventListener("keydown", keydown);
+      window.removeEventListener("keyup", keyup);
       window.removeEventListener("blur", dismiss);
     };
-  }, [clear]);
-
-  function run(command: string) {
-    setOptions(false);
-    const accepted = submit(command.trim());
-    setError(accepted ? "" : "Try “Circle Save” or “Arrow Search”.");
-    if (accepted) setValue("");
-    field.current?.focus();
-    if (!accepted) field.current?.select();
-  }
-
-  function toggleIntro() {
-    setOptions(false);
-    clear();
-    setError("");
-    if (intro) finishIntro();
-    else setIntro(true);
-    setValue("");
-    field.current?.focus();
-  }
-
-  const first = intro && !active && !value;
+  });
   const toggleLabel = small ? "Open Guide" : "Minimise Guide";
+  const micLabel = {
+    idle: "Voice command",
+    opening: "Cancel microphone",
+    listening: "Stop listening",
+    processing: "Cancel transcription",
+  }[voice.mode];
+  const voiceMessage = {
+    idle: "",
+    opening: "Starting mic…",
+    listening: "Listening…",
+    processing: "Transcribing…",
+  }[voice.mode];
   return (
     <header className="guide" aria-label="Supahand Guide">
       <form
         className={small ? "mini" : "bar"}
-        onSubmit={(event) => {
-          event.preventDefault();
-          run(first ? example : value);
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!busy) run(value);
         }}
       >
         <span className="grip" title="Drag to move" aria-hidden="true" />
@@ -167,49 +293,83 @@ export function GuideBar({
         </Button>
         {!small && (
           <>
+            {busy && (
+              <div className="voice-status" role="status">
+                {listening && (
+                  <span aria-hidden="true" className="wave">
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                )}
+                {voiceMessage}
+              </div>
+            )}
             <Field
               ref={field}
-              label="Guide command"
+              label="Type a command"
               id="command"
               value={value}
-              maxLength={64}
+              maxLength={256}
               spellCheck={false}
               autoComplete="off"
-              placeholder={first ? example : "Try Circle Save"}
-              onChange={(event) => {
-                setValue(event.target.value);
-                setError("");
-                setOptions(false);
+              placeholder={busy ? "" : "Type a command"}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowUp" && !value && last.current) {
+                  e.preventDefault();
+                  setValue(last.current);
+                  setMessage("");
+                }
               }}
-              onClick={() => setOptions(false)}
-              aria-describedby={first ? "intro" : undefined}
-              error={error}
+              onChange={(event) => {
+                if (busy) voice.cancel();
+                setValue(event.target.value);
+                setMessage("");
+                setPanel(null);
+              }}
+              onClick={() => setPanel(null)}
               action={
-                <Button
-                  type="submit"
-                  variant="primary"
-                  title={
-                    first
-                      ? "Circle Save in the offline practice note (Enter)"
-                      : "Draw (Enter)"
-                  }
-                  disabled={!first && !value.trim()}
-                >
-                  <span key={first ? "try" : "draw"}>
-                    {first ? "Try it" : "Draw"}
-                  </span>
-                  <Icon name="enter" />
-                </Button>
+                value.trim() && !busy ? (
+                  <Button
+                    key="submit"
+                    type="submit"
+                    variant="primary"
+                    aria-label="Send command"
+                    title="Send command (Enter)"
+                    className="send"
+                    icon="send"
+                  />
+                ) : (
+                  <Button
+                    key="mic"
+                    variant="primary"
+                    aria-label={micLabel}
+                    title={micLabel + " · Hold Ctrl Shift Space"}
+                    aria-keyshortcuts="Control+Shift+Space"
+                    className="microphone"
+                    data-mode={voice.mode}
+                    data-pack={voice.pack.phase}
+                    onClick={microphone}
+                  >
+                    <Icon name={busy ? "stop" : "mic"} />
+                  </Button>
+                )
               }
             />
             <Button
               className="options-button"
-              aria-expanded={options}
+              aria-expanded={!!panel}
               aria-controls="guide-options"
               aria-label="Guide options"
               title="Guide options"
               variant="quiet"
-              onClick={() => setOptions(!options)}
+              onClick={() => {
+                voice.cancel();
+                setMessage("");
+                setPanel(panel ? null : "options");
+              }}
             >
               <span className="more" aria-hidden="true">
                 <i />
@@ -220,47 +380,72 @@ export function GuideBar({
           </>
         )}
       </form>
-      {first && (
-        <span id="intro" className="hidden-label">
-          Press Enter to circle Save in an offline practice note.
-        </span>
-      )}
-      <div id="guide-options" hidden={!options}>
-        {examples.map(([command, icon]) => (
-          <Button
-            icon={icon}
-            key={command}
-            variant="quiet"
-            onClick={() => run(command)}
-          >
-            {command}
-          </Button>
-        ))}
-        <ThemeButton />
-        <Button
-          variant="quiet"
-          icon={sound ? "sound" : "muted"}
-          aria-pressed={sound}
-          onClick={() => {
-            setSound(!sound);
-            try {
-              localStorage.setItem(soundKey, sound ? "yes" : "no");
-            } catch {
-              /* Keep the preference for this session. */
-            }
-          }}
-        >
-          Clap sound
-          <span aria-hidden="true" className="switch" />
-        </Button>
-        <Button variant="quiet" icon="retry" onClick={toggleIntro}>
-          {intro ? "Skip" : "Replay introduction"}
-        </Button>
-        <Button variant="quiet" icon="quit" onClick={() => window.close()}>
-          Quit Supahand
-        </Button>
+      <div id="guide-options" hidden={!panel}>
+        {panel === "options" && (
+          <>
+            <Button
+              icon="help"
+              variant="quiet"
+              onClick={() => setPanel("help")}
+            >
+              Commands
+            </Button>
+            <Button
+              icon="mic"
+              variant="quiet"
+              onClick={() => setPanel("voice")}
+            >
+              Voice settings
+            </Button>
+            <Button
+              variant="quiet"
+              icon={light ? "moon" : "sun"}
+              onClick={() => theme(!light)}
+            >
+              {light ? "Dark" : "Light"} theme
+            </Button>
+            <Button
+              variant="quiet"
+              icon={sound ? "sound" : "muted"}
+              aria-pressed={sound}
+              onClick={() => switchSound(!sound)}
+            >
+              Clap sound
+              <span aria-hidden="true" className="switch" />
+            </Button>
+            <Button variant="quiet" icon="fold" onClick={toggleSize}>
+              Minimise
+            </Button>
+            <Button variant="quiet" icon="quit" onClick={() => window.close()}>
+              Quit Supahand
+            </Button>
+          </>
+        )}
+        {panel === "voice" && (
+          <VoiceSettings pack={voice.pack} device={voice.device} />
+        )}
+        {panel === "help" && (
+          <div className="command-list">
+            <strong>Say or type a command</strong>
+            {examples.map((text) => (
+              <Button
+                key={text}
+                variant="quiet"
+                icon="enter"
+                onClick={() => run(text)}
+              >
+                {text}
+              </Button>
+            ))}
+          </div>
+        )}
       </div>
-      <div className="feedback" hidden={small || !active || options}>
+      {!panel && !small && message && (
+        <div className="voice-status" role="status">
+          {message}
+        </div>
+      )}
+      <div className="feedback" hidden={small || !active || !!panel}>
         <output>
           <span className="phase-icon" key={status.phase}>
             <Icon name={phaseIcons[status.phase]} />
@@ -278,7 +463,7 @@ export function GuideBar({
           aria-label="Clear ink"
           aria-keyshortcuts="Escape"
           onClick={() => {
-            setError("");
+            setMessage("");
             clear();
             field.current?.focus();
           }}

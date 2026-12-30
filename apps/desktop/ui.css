@@ -72,7 +72,6 @@ input,
 .bar .fold-field {
   flex: 1;
 }
-.hidden-label,
 .bar label {
   position: absolute;
   width: 1px;
@@ -82,7 +81,7 @@ input,
   white-space: nowrap;
 }
 .bar .fold-entry {
-  gap: var(--fold-space-2);
+  gap: 0;
 }
 .bar .fold-entry input {
   padding-inline: 3px;
@@ -97,15 +96,12 @@ input,
 .bar .fold-entry input::placeholder {
   color: var(--fold-text-secondary);
 }
-.bar input[aria-describedby="intro"]::placeholder {
-  color: var(--fold-text-primary);
-}
 .bar .fold-entry::after {
   content: "";
   position: absolute;
   height: 2px;
   left: 60px;
-  right: 122px;
+  right: 96px;
   top: 38px;
   pointer-events: none;
   background: var(--fold-accent);
@@ -124,21 +120,9 @@ input,
   opacity: 0.7;
   transform: scaleX(1);
 }
-.bar:has([role="alert"]) {
-  padding-bottom: 28px;
+.bar:has(.microphone[data-mode="listening"]) .fold-entry::after {
+  background: var(--fold-state-error);
 }
-.bar:has([role="alert"]) .fold-entry::after {
-  background: var(--fold-text-error);
-  opacity: 1;
-}
-.bar [role="alert"] {
-  position: absolute;
-  left: var(--fold-space-7);
-  bottom: var(--fold-space-4);
-  font-size: var(--fold-font-size-caption);
-  color: var(--fold-text-error);
-}
-
 /* Each control keeps its 44px target. Only the face contracts to 30px. */
 main .fold-button[data-variant] {
   isolation: isolate;
@@ -180,7 +164,7 @@ main .options-button::before {
   inset: 6px;
 }
 main .bar .fold-button[data-variant="primary"] {
-  width: 70px;
+  width: 44px;
   padding-inline: 5px;
   gap: var(--fold-space-2);
   font-weight: var(--fold-font-weight-semibold);
@@ -190,6 +174,7 @@ main .bar .fold-button[data-variant="primary"]:enabled {
   background: transparent;
 }
 main .bar .fold-button[data-variant="primary"]:enabled::before {
+  inset: 6px;
   background:
     linear-gradient(to bottom, var(--fold-glass-glint), transparent 65%),
     var(--fold-accent);
@@ -198,15 +183,21 @@ main .bar .fold-button[data-variant="primary"]:enabled::before {
     inset 0 -1px 1px var(--fold-glass-edge),
     0 1px 3px rgb(0 0 0 / 0.13);
 }
-main .bar .fold-button:disabled {
-  color: var(--fold-text-secondary);
-}
-main .bar .fold-button:disabled::before,
+
 main .options-button[aria-expanded="true"]::before {
   background: var(--fold-glass-control);
 }
 main .bar .fold-button[data-variant="primary"] .fold-icon {
-  width: 14px;
+  width: 18px;
+  height: 18px;
+}
+main
+  .bar
+  .microphone[data-variant="primary"][data-mode="listening"]:enabled::before {
+  background: var(--fold-state-error);
+}
+main .bar .microphone:not([data-mode="idle"]) .fold-icon {
+  fill: currentColor;
 }
 .more {
   display: grid;
@@ -258,17 +249,8 @@ main .bar .fold-button[data-variant="primary"] .fold-icon {
 #guide-options .fold-icon {
   color: var(--fold-text-secondary);
 }
-#guide-options .fold-button:nth-child(-n + 4) .fold-icon {
+#guide-options .fold-button:nth-child(-n + 2) .fold-icon {
   color: var(--fold-accent);
-}
-#guide-options::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  inset-inline: 14px;
-  pointer-events: none;
-  height: 1px;
-  background: var(--fold-glass-edge);
 }
 .switch {
   display: flex;
@@ -363,8 +345,8 @@ nav .fold-button::before {
     }
   }
   .phase-icon,
-  .bar [role="alert"],
-  .bar .fold-button[data-variant="primary"] span,
+  .voice-status,
+  .bar .send .fold-icon,
   nav span span {
     display: inline-flex;
     transition:
@@ -407,5 +389,98 @@ nav .fold-button::before {
   .switch::after,
   .more i {
     background: ButtonText;
+  }
+}
+
+.voice-status,
+.voice-panel,
+.command-list {
+  font-size: var(--fold-font-size-caption);
+  line-height: var(--fold-line-height-body);
+}
+.voice-panel,
+.command-list {
+  grid-column: 1 / -1;
+  padding: 8px 10px 2px;
+}
+.voice-panel strong,
+.command-list strong {
+  display: block;
+  font-size: var(--fold-font-size-label);
+}
+.voice-panel p {
+  margin: 5px 0;
+  color: var(--fold-text-secondary);
+  overflow-wrap: anywhere;
+}
+.voice-panel .credit {
+  font-size: 11px;
+}
+.voice-panel progress {
+  width: 100%;
+  accent-color: var(--fold-accent);
+}
+.pack-actions {
+  display: flex;
+  gap: 6px;
+}
+#guide-options .pack-actions .fold-button {
+  padding: 0 14px;
+}
+.pack-actions .fold-button::before {
+  background: var(--fold-glass-control);
+}
+#guide-options .command-list .fold-button {
+  width: 100%;
+}
+.voice-status {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px 10px;
+  color: var(--fold-text-secondary);
+  gap: 8px;
+}
+.bar .voice-status {
+  position: absolute;
+  inset: 0 96px 0 60px;
+  padding: 0;
+  pointer-events: none;
+  font-size: var(--fold-font-size-control);
+  color: var(--fold-text-primary);
+}
+.bar:has(.voice-status) .fold-entry input {
+  caret-color: transparent;
+}
+.wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 14px;
+}
+.wave i {
+  width: 2px;
+  height: 8px;
+  background: var(--fold-accent);
+  border-radius: 2px;
+}
+.wave i:nth-child(even) {
+  height: 14px;
+  animation-delay: -0.24s;
+}
+.wave i:nth-child(3) {
+  height: 10px;
+  animation-delay: -0.12s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wave i {
+    animation: listen 0.6s ease-in-out infinite alternate;
+  }
+}
+@keyframes listen {
+  from {
+    transform: scaleY(0.42);
+  }
+  to {
+    transform: scaleY(1);
   }
 }

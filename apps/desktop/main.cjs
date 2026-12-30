@@ -8,6 +8,8 @@ const {
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 
+const { attachVoice } = require("./voice.cjs");
+
 const entry = path.join(__dirname, "index.html");
 const guideURL = pathToFileURL(entry).href;
 
@@ -42,10 +44,6 @@ function installGlass(win) {
 }
 
 app.whenReady().then(() => {
-  session.defaultSession.setPermissionRequestHandler(
-    (_wc, _permission, reply) => reply(false),
-  );
-  session.defaultSession.setPermissionCheckHandler(() => false);
   session.defaultSession.webRequest.onBeforeRequest(({ url }, reply) =>
     reply({ cancel: !url.startsWith("file:") }),
   );
@@ -92,6 +90,7 @@ app.whenReady().then(() => {
     const y = Math.max(work.y, Math.min(old.y, work.y + work.height - height));
     win.setBounds({ x, y, width, height });
   });
+  attachVoice(win, guideURL);
   installGlass(win);
   win.once("ready-to-show", () => win.show());
   win.loadFile(entry);

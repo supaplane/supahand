@@ -191,7 +191,6 @@ function App() {
       <GuideBar
         active={Boolean(turn)}
         canUndo={history.length > 1}
-        presented={presented}
         status={status}
         submit={submit}
         undo={undo}
