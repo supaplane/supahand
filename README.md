@@ -27,6 +27,12 @@ For an optional offline voice check, run `node scripts/proof-voice.mjs <parakeet
 
 Run `bun run design` and open [design/index.html](design/index.html) locally. Try the same buttons, command field, themes and ink renderer used by Guide. See the [component guide](docs/design.md) for the API and accessibility checks. Run `bun run proof:design` for the Electron checks and screenshots.
 
+## Fold stories
+
+Run `bun run storybook` and open http://127.0.0.1:6006. Use the toolbar to switch themes and the Controls panel to change button states. Run `bun run build:storybook` for a static copy under `.tmp/storybook/`. The desktop app runs independently.
+
+After building the stories, run `bunx playwright install chromium` once and `node scripts/proof-storybook.mjs` to check both themes and capture the practice story.
+
 ## Planned experience
 
 Move from local Guide commands to a selected window. Use accessibility controls first. If a question needs an image, show the selected region and destination before sharing. Act requires a separate grant.

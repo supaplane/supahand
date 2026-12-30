@@ -361,10 +361,27 @@ try {
   await fit(320, 48);
   assert.equal(await page.locator("[data-mark-kind]").count(), 0);
   await options.click();
+  let crashed = false;
+  page.once("crash", () => {
+    crashed = true;
+  });
   await Promise.all([
     page.waitForEvent("close"),
-    button("Quit Supahand").click(),
+    // Electron can destroy the renderer before Playwright receives click completion.
+    // Require a non-crashing page close before detaching the debugger.
+    button("Quit Supahand")
+      .click()
+      .catch((error) => {
+        if (
+          !error.message.includes(
+            "Target page, context or browser has been closed",
+          )
+        )
+          throw error;
+      }),
   ]);
+
+  assert.equal(crashed, false);
   console.log(
     "Passed native 320x48, 60x48, 320x209 and 320x189 bounds, 44px targets, 32px microphone, feedback states, clap timing and mute, reduced motion and transparency, all 16 practice commands, voice setup, typed commands, keyboard, validation, expiry, themes, focus, click-through, undo, cancellation and quit",
   );
