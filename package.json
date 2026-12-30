@@ -1,0 +1,30 @@
+{
+  "name": "supahand",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "bun build apps/desktop/ui.tsx --outdir dist --target browser --production",
+    "check": "tsc --noEmit",
+    "start": "bun run build && electron apps/desktop/main.cjs",
+    "proof": "bun run build && node scripts/proof.mjs"
+  },
+  "trustedDependencies": [
+    "electron"
+  ],
+  "dependencies": {
+    "react": "19",
+    "react-dom": "19"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "electron": "45",
+    "playwright": "1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "5"
+  }
+}
