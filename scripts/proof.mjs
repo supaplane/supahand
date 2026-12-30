@@ -15,13 +15,33 @@ try {
   // proof window is muted so tests never make sound on the host.
   await page.addInitScript(() => {
     window.claps = [];
+    // Record the actual clock and latency reads used to schedule each clap.
+    // Sampling again after scanning the buffer can cross audio render quanta.
+    const timing = new WeakMap();
+    for (const [prototype, name] of [
+      [BaseAudioContext.prototype, "currentTime"],
+      [AudioContext.prototype, "outputLatency"],
+    ]) {
+      const descriptor = Object.getOwnPropertyDescriptor(prototype, name);
+      Object.defineProperty(prototype, name, {
+        ...descriptor,
+        get() {
+          const value = descriptor.get.call(this);
+          const reads = timing.get(this) ?? {};
+          reads[name] = value;
+          timing.set(this, reads);
+          return value;
+        },
+      });
+    }
     const start = AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start = function (when) {
+      const { currentTime, outputLatency } = timing.get(this.context);
       const samples = this.buffer.getChannelData(0);
       window.claps.push({
         peak: Math.max(...samples.map(Math.abs)),
-        delay: when - this.context.currentTime,
-        latency: this.context.outputLatency,
+        delay: when - currentTime,
+        latency: outputLatency,
       });
       return start.apply(this, arguments);
     };
