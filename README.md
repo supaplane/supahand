@@ -2,19 +2,26 @@
 
 Ask a question about the window in front of you. Supahand should draw the answer over the application, leave your keyboard and mouse alone and clear the ink when you press Escape.
 
-## Run the offline practice window
+## Speak or type a command
 
-Install Bun 1.3.14 and Node.js 22 or later. Run `bun install --frozen-lockfile` and `bun start`. Initial setup downloads dependencies and the desktop runtime. Guide runs locally without permissions.
+Install Bun 1.3.14 and Node.js 22 or later. Run `bun install --frozen-lockfile` and `bun start`. Guide opens as a 320 × 48 floating bar. Typing needs no account, microphone, model or network connection.
 
-Guide opens as a 320 × 48 floating bar above your other windows. Drag the dotted grip to move it. Press Enter or choose **Try it** to circle Save in a small offline practice panel. Click Save through the ink, then type `Arrow Search`. Press Escape to clear the ink and return to the bar. No account or model is required.
+- Type `help` or open **Guide options → Commands**. Type `Switch to light mode` and press Enter or the send arrow. Other commands include `dark mode`, `mute clap`, `unmute clap`, `voice settings`, `open settings` and `minimise Guide`.
+- Click the mic to set up voice. Choose **Download** to install the 672 MB local model. Pause and resume in **Voice settings**. The app checks all four files before use. You can remove the model from the same panel.
+- With voice ready, tap the mic to start and again to stop. Alternatively hold Ctrl+Shift+Space with Guide focused and release to submit. Voice uses the system microphone, stops at 15 seconds and transcribes locally after recording. Press Escape to cancel. Unknown commands stay in the field for correction. Press Up in an empty field to recall the last command.
+- Drag the dotted grip to move Guide. Tap the hands or use Cmd+K on macOS or Ctrl+K elsewhere to fold it to 60 × 48. The clap sound preference is stored locally.
 
-- Select the overlapping hands to shrink Guide to a 60 × 48 button. Select them again to restore the bar and any unexpired ink. The shortcut is Cmd+K on macOS or Ctrl+K on Windows and Linux while the app has focus.
-- Type straight away or open **Guide options** for examples, themes, **Skip** or **Replay introduction**, and **Quit Supahand**. The hands clap when tapped. Toggle **Clap sound** in the same menu to mute them. Only the introduction and sound preferences are saved locally.
-- Try circle, show, box, arrow, path, highlight, label or step with Save or Search. Undo restores the previous unexpired command. Ink expires after 30 seconds, even when the bar is folded.
+Guide recognises a limited set of local commands. It cannot control other apps or answer open-ended questions yet. Type `practice` to open a synthetic note for testing the ink tools. The practice panel is optional. Escape clears it.
+
+### Local speech
+
+Voice uses [NVIDIA Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), exported to ONNX and quantised to int8 by the [sherpa-onnx project](https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/tree/1b9656b62082e659d631466eedad15e7fa75b2e0). The model is downloaded separately. Supahand uses these files unchanged. Only the model downloader needs network access. The recogniser runs in a separate process and unloads after a minute of inactivity. Audio and command history are kept in memory only.
 
 On macOS 26 and later, Guide uses native Liquid Glass when the optional binding is available. Other systems use an opaque surface. Reduce Transparency and increased contrast keep the controls on a solid background.
 
 Run `bun run check`, `bun test` and `bun run build` for the CI checks. On a graphical desktop, `bun run proof` exercises the synthetic window and saves both themes under `.tmp/`. The renderer acknowledges a frame after two animation callbacks. This checks rendering in the practice window only.
+
+For an optional offline voice check, run `node scripts/proof-voice.mjs <parakeet-v3-directory> <synthetic-clip.f32>` after building. Supply the directory containing the revision folder and a synthetic “Switch to light mode” clip in mono 16 kHz little-endian float32 format. The check simulates microphone input and window focus. It exercises the real recorder, offline recogniser and command handler without opening a physical microphone.
 
 ## Fold design system
 
@@ -22,7 +29,7 @@ Run `bun run design` and open [design/index.html](design/index.html) locally. Tr
 
 ## Planned experience
 
-Move to a selected window when ready. Download Parakeet for local speech, hold a shortcut to talk and release to submit. Use local controls first. If a question needs an image, show the selected region and destination before sharing. Act requires a separate grant.
+Move from local Guide commands to a selected window. Use accessibility controls first. If a question needs an image, show the selected region and destination before sharing. Act requires a separate grant.
 
 ## Build sequence
 

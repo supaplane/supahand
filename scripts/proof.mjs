@@ -34,7 +34,7 @@ try {
       }
     });
   });
-  const input = page.getByLabel("Guide command");
+  const input = page.getByLabel("Type a command");
   const button = (name) => page.getByRole("button", { name, exact: true });
   const options = button("Guide options");
   const status = page.locator("output");
@@ -126,8 +126,8 @@ try {
       });
     }
   });
-  await button("Try it").waitFor();
-  assert.equal(await input.getAttribute("placeholder"), "Circle Save");
+  await button("Voice command").waitFor();
+  assert.equal(await input.getAttribute("placeholder"), "Type a command");
   assert.equal(await input.inputValue(), "");
   assert.equal(
     await input.evaluate((el) => el === document.activeElement),
@@ -136,10 +136,10 @@ try {
   const initial = await fit(320, 48);
   assert.equal(await page.locator("section").count(), 0);
   assert.equal(
-    await button("Try it").evaluate(
+    await button("Voice command").evaluate(
       (button) => getComputedStyle(button, "::before").height,
     ),
-    "30px",
+    "32px",
   );
   const client = await page.context().newCDPSession(page);
   await client.send("Emulation.setEmulatedMedia", {
@@ -155,6 +155,25 @@ try {
   await client.detach();
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await screenshot("first-run");
+  await input.press("Enter");
+  await fit(320, 48);
+  assert.equal(await page.getByText(/Draw|Search|Save/).count(), 0);
+  await button("Voice command").click();
+  await button("Download · 672 MB").waitFor();
+  await screenshot("setup");
+  await input.press("Escape");
+  await input.fill("Switch to light mode.");
+  await screenshot("typed");
+  await button("Send command").click();
+  assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
+  await input.fill("Dark mode");
+  await input.press("Enter");
+  assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+  await input.fill("help");
+  await input.press("Enter");
+  await page.getByText("Say or type a command").waitFor();
+  await input.press("Escape");
+  await input.fill("practice");
   await input.press("Enter");
   await waitForInk("Circle Save");
   await page.locator("svg ellipse").waitFor();
@@ -177,25 +196,13 @@ try {
   await input.waitFor();
   assert.equal(await input.inputValue(), "");
   await fit(320, 48);
-  await button("Draw").waitFor();
   await options.click();
-  await button("Replay introduction").click();
-  await options.click();
-  await button("Skip").click();
-  assert.equal(await input.inputValue(), "");
-  await page.reload();
-  await input.waitFor();
-  await fit(320, 48);
-  await button("Draw").waitFor();
-  await options.click();
-  await button("Replay introduction").click();
-  await button("Try it").click();
-  await waitForInk("Circle Save");
-  await options.click();
-  await fit(320, 233);
+  await fit(320, 189);
   await screenshot("options");
   await button("Light theme").click();
-  await button("Arrow Search").click();
+  await options.click();
+  await presented("Circle Save");
+  await presented("Arrow Search");
   await waitForInk("Arrow Search");
   await fit(320, 209);
   await screenshot("light");
@@ -262,15 +269,15 @@ try {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await input.fill("Invalid");
   await input.press("Enter");
-  await page.getByRole("alert").waitFor();
-  assert.equal(await input.getAttribute("aria-invalid"), "true");
+  await page.getByText(/Unknown command/).waitFor();
+  assert.equal(await input.inputValue(), "Invalid");
   await screenshot("error");
   await presented("Circle Search");
   assert.equal(await input.getAttribute("aria-invalid"), null);
   await fit(320, 209);
   await input.fill("something else");
   await input.press("Enter");
-  await page.getByRole("alert").waitFor();
+  await page.getByText(/Unknown command/).waitFor();
   await button("Clear ink").click();
   assert.equal(await page.locator("[data-mark-kind]").count(), 0);
   await fit(320, 48);
@@ -337,7 +344,7 @@ try {
     button("Quit Supahand").click(),
   ]);
   console.log(
-    "Passed native 320x48, 60x48, 320x209 and 320x233 bounds, 44px targets, 30px primary face, feedback states, clap timing and mute, reduced motion and transparency, all 16 practice commands, first use, return, replay, skip, keyboard, validation, expiry, themes, focus, click-through, undo, cancellation and quit",
+    "Passed native 320x48, 60x48, 320x209 and 320x189 bounds, 44px targets, 32px microphone, feedback states, clap timing and mute, reduced motion and transparency, all 16 practice commands, voice setup, typed commands, keyboard, validation, expiry, themes, focus, click-through, undo, cancellation and quit",
   );
 } finally {
   await app.close();

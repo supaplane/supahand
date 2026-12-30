@@ -4,7 +4,7 @@ Guide is the default. A person should be able to ask where a control lives, watc
 
 ## First session
 
-1. Open a practice window with two named controls. Show a sample command, the selected target and an obvious local stop action.
+1. Open the compact microphone and text bar. Let people send typed commands immediately. Keep examples under Commands and the practice window behind an explicit request.
 2. Draw a labelled ring and a curved arrow. Report presented only after the overlay acknowledges the frame. A disconnected renderer must show a recoverable error.
 3. Offer voice as a separate download. Verify a pinned Parakeet TDT 0.6B v3 int8 pack for sherpa-onnx. Show download size, provenance and CC BY 4.0 attribution. Keep prior weights until verification succeeds. Allow pause, retry and removal.
 4. Hold to speak, release to submit. Show the selected microphone, partial transcript and editable final text. Silence does nothing. Voice activity detection alone cannot identify the speaker. Offer explicit continuous listening only after calibration.
