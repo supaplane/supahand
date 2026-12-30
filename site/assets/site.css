@@ -879,7 +879,7 @@ h3 {
   flex: none;
   margin-top: 0.58em;
   border-radius: 50%;
-  background: var(--fold-accent);
+  background: var(--fold-text-muted);
 }
 
 .media-frame {
@@ -1107,7 +1107,7 @@ h3 {
   flex: none;
   margin-top: 0.55em;
   border-radius: 50%;
-  background: var(--fold-state-landed);
+  background: var(--fold-text-muted);
 }
 
 .aside-card p {
@@ -2291,6 +2291,15 @@ h3 {
 }
 
 @media (max-width: 760px) {
+  html {
+    scroll-padding-top: 128px;
+  }
+
+  .doc-section,
+  .policy-content .doc-section h2 {
+    scroll-margin-top: 128px;
+  }
+
   .site-header {
     top: 8px;
     padding-inline: 10px;
@@ -2383,6 +2392,25 @@ h3 {
     overflow-x: auto;
     -webkit-mask: linear-gradient(90deg, transparent, black 16px, black calc(100% - 16px), transparent);
     mask: linear-gradient(90deg, transparent, black 16px, black calc(100% - 16px), transparent);
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 20px;
+  }
+
+  .site-header {
+    position: static;
+  }
+
+  .doc-section,
+  .policy-content .doc-section h2 {
+    scroll-margin-top: 24px;
+  }
+
+  .nav-inner {
+    border-radius: 24px;
   }
 }
 

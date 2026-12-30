@@ -44,6 +44,7 @@ function htmlFiles(directory) {
 }
 
 let checkedLinks = 0;
+let checkedFragments = 0;
 const files = htmlFiles(site);
 for (const file of files) {
   const html = readFileSync(file, "utf8");
@@ -53,12 +54,24 @@ for (const file of files) {
   for (const match of html.matchAll(/(?:href|src)=["']([^"']+)["']/g)) {
     const raw = match[1];
     if (/^(?:https?:|mailto:|data:|javascript:|#)/i.test(raw)) continue;
-    const target = raw.split("#")[0].split("?")[0];
+    const [beforeQuery] = raw.split("?");
+    const hashIndex = beforeQuery.indexOf("#");
+    const target = hashIndex >= 0 ? beforeQuery.slice(0, hashIndex) : beforeQuery;
+    const fragment = hashIndex >= 0 ? beforeQuery.slice(hashIndex + 1) : "";
     if (!target) continue;
     checkedLinks += 1;
     const targetPath = resolve(dirname(file), target);
     if (!existsSync(targetPath)) {
       errors.push(`${file.replace(`${site}/`, "")}: missing local target ${raw}`);
+      continue;
+    }
+    if (fragment && target.endsWith(".html")) {
+      checkedFragments += 1;
+      const targetHtml = readFileSync(targetPath, "utf8");
+      const escaped = fragment.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      if (!new RegExp(`id=["']${escaped}["']`).test(targetHtml)) {
+        errors.push(`${file.replace(`${site}/`, "")}: missing fragment #${fragment} in ${target}`);
+      }
     }
   }
 }
@@ -74,5 +87,5 @@ if (errors.length) {
 }
 
 console.log(
-  `Site check passed: ${files.length} pages, ${checkedLinks} local links, Fold tokens in sync, all required assets present.`,
+  `Site check passed: ${files.length} pages, ${checkedLinks} local links (${checkedFragments} fragments), Fold tokens in sync, all required assets present.`,
 );

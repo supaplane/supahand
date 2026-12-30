@@ -1,5 +1,6 @@
 (() => {
   const root = document.documentElement;
+  root.classList.add("js");
   const themeKey = "supahand.site.theme";
   const themeButton = document.querySelector("[data-theme-toggle]");
   const themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -144,6 +145,14 @@
 
   replayButton?.addEventListener("click", () => {
     setDemoCommand(currentCommand === "clear" ? "circle" : currentCommand);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !demo) return;
+    const rect = demo.getBoundingClientRect();
+    if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+    event.preventDefault();
+    setDemoCommand("clear");
   });
 
   function saveThroughInk() {
