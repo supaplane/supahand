@@ -1,16 +1,17 @@
 # Supahand
 
-Ask a question about the window in front of you. Supahand draws the answer over the application, leaves your keyboard and mouse alone and clears the ink when you press Escape.
+Point out a button without clicking it. Supahand draws the answer over the application, leaves your keyboard and mouse alone and clears the ink when you press Escape.
 
 [Landing page](https://supaplane.github.io/supahand/) · [Docs](https://supaplane.github.io/supahand/docs/) · [Source](https://github.com/supaplane/supahand) · [Issues](https://github.com/supaplane/supahand/issues)
 
 <p align="center">
-  <img src="site/assets/practice.gif" width="800" alt="Illustrative animated reconstruction of Guide drawing a ring, arrow and Save label for Circle Save, then clearing the ink.">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="site/assets/guide-circle-dark.png">
+    <img src="site/assets/guide-circle-light.png" width="720" alt="Actual Electron capture of Guide drawing a ring around Save in the practice window.">
+  </picture>
 </p>
 
-<p align="center">
-  <img src="site/assets/app-preview-dark.png" width="360" alt="Actual Electron proof capture of the offline practice window in dark theme.">
-</p>
+<p align="center"><sub>Actual Electron capture of the practice window with a synthetic note.</sub></p>
 
 ## Run the offline practice window
 
@@ -34,7 +35,7 @@ The static landing page and documentation site live in [`site/`](site/). They us
 - Preview locally: open `site/index.html` or run `python3 -m http.server --directory site`
 - Verify local links, assets and Fold token sync: `node scripts/check-site.mjs`
 
-The site uses one shared overlapping-hands mark across every page, an interactive illustrative practice scene, a looping GIF with a pause control and reduced-motion still fallback, and no analytics cookies. The landing GIF, light/dark stills and social card are illustrative renders of the practice interaction, not Electron captures. `site/assets/app-preview-dark.png` and `site/assets/app-preview-light.png` are actual Electron proof captures of the synthetic practice window. No microphone, screen recording or accessibility permission is used to produce them.
+The site uses the overlapping-hands mark in the header and footer, one accent, consistent radii, real Electron captures of the practice window and task-oriented docs. The landing page uses the concrete preview promise and links to the guide; Fold design material lives in developer resources, not the landing page. There are no illustrative reconstructions and no analytics cookies. Captures use synthetic notes as fixtures; no microphone, screen recording or accessibility permission is used to produce them.
 
 ## Fold design system
 
@@ -54,11 +55,11 @@ Move to a selected window when ready. Download Parakeet for local speech, hold a
 
 | Phase | Outcome | Issues |
 | --- | --- | --- |
-| Foundation | Offline desktop demo, protocol and ink | #1–#4 |
-| Native observation | Isolated accessibility and capture on macOS, Windows, X11 and Wayland | #5–#9 |
-| Speech and understanding | Verified model packs, push-to-talk and local targeting | #10–#12 |
-| Inference and trust | Local and hosted adapters, privacy boundaries and measurement | #13–#16 |
-| Interaction and distribution | Conversation, pen, integrations, approved actions, workflows and packaging | #17–#22 |
+| Foundation | Offline desktop demo, protocol and ink | #1-#4 |
+| Native observation | Isolated accessibility and capture on macOS, Windows, X11 and Wayland | #5-#9 |
+| Speech and understanding | Verified model packs, push-to-talk and local targeting | #10-#12 |
+| Inference and trust | Local and hosted adapters, privacy boundaries and measurement | #13-#16 |
+| Interaction and distribution | Conversation, pen, integrations, approved actions, workflows and packaging | #17-#22 |
 
 See the [architecture](docs/architecture.md), [product brief](docs/product.md) and [task board](https://github.com/supaplane/supahand/issues).
 

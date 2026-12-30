@@ -3,9 +3,13 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Accessibility — Supahand</title>
-    <meta name="description" content="Supahand accessibility statement covering the static site, Fold design commitments and known preview limitations.">
+    <title>Accessibility - Supahand</title>
+    <meta name="description" content="You can navigate this site with a keyboard, switch themes and use your system's reduced-motion preference.">
     <meta name="theme-color" content="#121212">
+    <meta property="og:title" content="Accessibility - Supahand">
+    <meta property="og:description" content="You can navigate this site with a keyboard, switch themes and use your system's reduced-motion preference.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://supaplane.github.io/supahand/accessibility/">
     <link rel="canonical" href="https://supaplane.github.io/supahand/accessibility/">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/fold.css">
@@ -27,10 +31,11 @@
         </symbol>
       </defs>
     </svg>
+
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="nav-inner">
+      <div class="wrap header-inner">
         <a class="brand" href="../index.html" aria-label="Supahand home">
           <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
             <use href="#hands-mark" />
@@ -40,9 +45,7 @@
         <nav aria-label="Main">
           <ul class="nav-links">
             <li><a href="../docs/index.html">Docs</a></li>
-            <li><a href="../index.html">Home</a></li>
             <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
-            <li><a class="nav-cta" href="../index.html#install">Install</a></li>
             <li>
               <button class="icon-button" type="button" data-theme-toggle aria-label="Switch to light theme">
                 <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -61,154 +64,70 @@
     <main id="main">
       <div class="docs-hero">
         <div class="wrap">
-          <div class="docs-hero-copy">
-            <p class="eyebrow">Trust &amp; policies · Last updated 30 December 2026</p>
-            <h1>Accessibility</h1>
-            <p class="lead">What the Fold system implements today, where the preview still falls short, and how to report a barrier.</p>
-          </div>
-          <div class="docs-emblem" aria-hidden="true">
-            <svg viewBox="0 0 46 40"><use href="#hands-mark" /></svg>
-          </div>
+          <p class="doc-meta">Last updated 30 December 2026</p>
+          <h1>Accessibility</h1>
+          <p class="lead">You can navigate this site with a keyboard, switch themes and use your system's reduced-motion preference.</p>
         </div>
       </div>
 
       <div class="wrap docs-layout">
-        <aside class="docs-sidebar">
-          <div class="sidebar-brand">
-            <svg viewBox="0 0 46 40" aria-hidden="true"><use href="#hands-mark" /></svg>
-            <span>Trust pages</span>
-          </div>
-          <nav aria-label="Trust and policies">
-            <p class="sidebar-label">Policies</p>
-            <ul>
-              <li><a href="../privacy/index.html">Privacy policy</a></li>
-              <li><a href="../security/index.html">Security</a></li>
-              <li><a href="../terms/index.html">Terms of use</a></li>
-              <li><a href="../accessibility/index.html" aria-current="page">Accessibility</a></li>
-              <li><a href="../credits/index.html">Credits & licences</a></li>
-            </ul>
-          </nav>
+        <aside class="docs-sidebar" aria-label="Policies">
+          <p class="sidebar-label">Policies</p>
+          <ul>
+            <li><a href="../privacy/index.html">Privacy</a></li>
+            <li><a href="../terms/index.html">Terms</a></li>
+            <li><a href="../security/index.html">Security</a></li>
+            <li><a href="../accessibility/index.html" aria-current="page">Accessibility</a></li>
+            <li><a href="../credits/index.html">Credits and licences</a></li>
+          </ul>
         </aside>
 
-        <article class="docs-content policy-content">
-          <section class="doc-section">
-            
-            <div class="doc-callout">
-              <strong>No formal conformance claim</strong>
-              <p>
-                Last updated 30 December 2026. Feedback:
-                <a href="https://github.com/supaplane/supahand/issues">GitHub repository issues</a>.
-              </p>
-            </div>
-
-            <h2>What the site implements</h2>
-            <ul>
-              <li>Australian English (<code>lang="en-AU"</code>) and a “Skip to content” link.</li>
-              <li>Visible <code>:focus-visible</code> outlines from the Fold tokens, including a high-contrast focus treatment on primary buttons.</li>
-              <li>Controls at least 44 px high in the main navigation, buttons, command chips, table regions and footer links.</li>
-              <li>One shared overlapping-hands symbol across every page, with decorative marks hidden from assistive technology and the link label written in visible text.</li>
-              <li>The hero scene is an illustrative SVG; its interactive command and action chips are at least 44 px high and keyboard-operable.</li>
-              <li>Reduced-motion handling: decorative animation is disabled, the practice GIF swaps to a static still and its pause control is hidden, and reveal content is shown immediately.</li>
-              <li>Forced-colours styling for high-contrast modes, including demonstration ink and logo tiles remapped to system colours.</li>
-              <li>Keyboard-scrollable documentation tables with region labels, and copy feedback announced through a polite live region.</li>
-              <li>Mobile navigation keeps every destination reachable and wraps instead of hiding links.</li>
-            </ul>
-
-            <h2>Design commitments</h2>
-            <p>
-              Fold targets 4.5:1 contrast for text and 3:1 for control boundaries and focus in
-              both charcoal (dark) and paper (light) themes. Every ink gesture is designed to have
-              a labelled non-gesture equivalent. Real-time ink drawing is never animated away — it
-              is the user’s own movement.
-            </p>
-
-            <h2>Known limitations</h2>
-            <ul>
-              <li>The hero scene is illustrative and its SVG text becomes small on narrow screens; its text alternative describes the scene and the 44 px command chips remain available.</li>
-              <li>No screen-reader or keyboard user testing is recorded in the repository yet; the checks named above are automated or emulated.</li>
-              <li>Native selected-window observation, speech and acting are not part of this preview, so accessibility on those surfaces is unverified.</li>
-            </ul>
-
-            <h2>Desktop preview</h2>
-            <p>
-              In the current Guide, <kbd>Esc</kbd> clears ink, ink expires after 30 seconds, and
-              folding is available from the bar and by shortcut while the app has focus. Planned
-              observation, speech and acting features are separate grants and are not part of the
-              current build.
-            </p>
-
-            <h2>Tell us about barriers</h2>
-            <p>
-              Open an issue describing the page or step, your browser or assistive technology, and
-              what blocked you. Keep any shared evidence synthetic or redacted.
-            </p>
+        <div class="docs-content policy-content">
+          <section class="doc-section" id="accessibility-1" aria-labelledby="accessibility-1-title">
+            <h2 id="accessibility-1-title">What is tested</h2>
+            <p>The site is checked with Chromium at desktop and mobile widths. Checks cover keyboard focus, light and dark themes, reduced motion and forced colours.</p>
           </section>
-
-          <div class="colophon">
-            <svg viewBox="0 0 46 40" aria-hidden="true"><use href="#hands-mark" /></svg>
-            <span>Guide draws · You decide</span>
-          </div>
-
-          <div class="doc-footer-nav">
-            <a href="../index.html">← Back to landing</a>
-            <a href="../docs/index.html">Read the docs →</a>
-          </div>
-        </article>
+          <section class="doc-section" id="accessibility-2" aria-labelledby="accessibility-2-title">
+            <h2 id="accessibility-2-title">Known limitations</h2>
+            <ul><li>Screen-reader testing has not been completed for this preview.</li><li>The Electron practice window has unit and build coverage on macOS, Windows and Linux; Electron proof runs on Linux CI only.</li><li>Practice window figures are bitmap captures with descriptive alt text. They do not scale as vector graphics.</li><li>Complex tables scroll horizontally inside their own region so the page does not scroll sideways.</li></ul>
+          </section>
+          <section class="doc-section" id="accessibility-3" aria-labelledby="accessibility-3-title">
+            <h2 id="accessibility-3-title">No conformance claim</h2>
+            <p>This preview makes no formal WCAG conformance claim.</p>
+          </section>
+          <section class="doc-section" id="accessibility-4" aria-labelledby="accessibility-4-title">
+            <h2 id="accessibility-4-title">Report a barrier</h2>
+            <p>Open a GitHub issue and describe the page, the input method or assistive technology and what happened. Do not include private data.</p>
+          </section>
+        </div>
       </div>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <div class="footer-grid">
-          <div class="footer-brand-col">
-            <a class="footer-brand" href="../index.html">
-              <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
-                <use href="#hands-mark" />
-              </svg>
-              Supahand
-            </a>
-            <p class="footer-note">
-              Local-first desktop guide. Guide draws; your keyboard and mouse stay yours.
-            </p>
-            <span class="footer-status">Preview build · offline practice window</span>
-          </div>
-          <nav class="footer-col" aria-label="Product">
-            <p class="footer-heading">Product</p>
-            <ul class="footer-links">
-              <li><a href="../index.html#practice">Practice window</a></li>
-              <li><a href="../index.html#install">Install preview</a></li>
-              <li><a href="../docs/index.html#design">Fold design</a></li>
-              <li><a href="../index.html#faq">FAQ</a></li>
-            </ul>
-          </nav>
-          <nav class="footer-col" aria-label="Docs and source">
-            <p class="footer-heading">Docs &amp; source</p>
-            <ul class="footer-links">
-              <li><a href="../docs/index.html#start">Quickstart</a></li>
-              <li><a href="../docs/index.html#guide">Using Guide</a></li>
-              <li><a href="../docs/index.html#architecture">Architecture</a></li>
-              <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
-              <li><a href="https://github.com/supaplane/supahand/issues" rel="noopener">Issue board</a></li>
-            </ul>
-          </nav>
-          <nav class="footer-col" aria-label="Trust and policies">
-            <p class="footer-heading">Trust &amp; policies</p>
-            <ul class="footer-links">
-              <li><a href="../privacy/index.html">Privacy policy</a></li>
-              <li><a href="../security/index.html">Security</a></li>
-              <li><a href="../terms/index.html">Terms of use</a></li>
-              <li><a href="../accessibility/index.html" aria-current="page">Accessibility</a></li>
-              <li><a href="../credits/index.html">Credits & licences</a></li>
-            </ul>
-          </nav>
-          <div class="footer-mark" aria-hidden="true">
-            <svg viewBox="0 0 46 40"><use href="#hands-mark" /></svg>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span>Supahand preview · Not a signed release</span>
-          <span>No analytics cookies on this site · <a href="#main">Back to top</a></span>
-        </div>
+    <footer class="site-footer footer-simple">
+      <div class="wrap footer-simple-inner">
+        <a class="footer-brand" href="../index.html">
+          <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
+            <use href="#hands-mark" />
+          </svg>
+          Supahand
+        </a>
+        <nav aria-label="Footer">
+          <ul class="footer-links footer-links-inline">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../docs/index.html">Docs</a></li>
+            <li><a href="../index.html#install">Run locally</a></li>
+            <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
+            <li><a href="../privacy/index.html">Privacy</a></li>
+            <li><a href="../terms/index.html">Terms</a></li>
+            <li><a href="../security/index.html">Security</a></li>
+            <li><a href="../accessibility/index.html">Accessibility</a></li>
+            <li><a href="../credits/index.html">Credits</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>Preview build. Not signed or released.</span>
+        <span>No analytics cookies.</span>
       </div>
     </footer>
   </body>

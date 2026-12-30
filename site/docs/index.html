@@ -3,18 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Docs — Supahand</title>
+    <title>Guide - Supahand</title>
     <meta
       name="description"
-      content="Supahand documentation: run the offline Guide practice window, learn the commands, and read the Fold design, architecture, privacy boundaries and validation plan."
+      content="Run the Supahand practice window, draw over two practice buttons and learn what Guide can access."
     >
     <meta name="theme-color" content="#121212">
-    <link rel="canonical" href="https://supaplane.github.io/supahand/docs/">
-    <meta property="og:title" content="Docs — Supahand">
-    <meta property="og:description" content="Supahand documentation: quickstart, Guide commands, Fold design, architecture, permissions and validation.">
-    <meta property="og:image" content="https://supaplane.github.io/supahand/assets/og-card.png">
+    <meta property="og:title" content="Guide - Supahand">
+    <meta
+      property="og:description"
+      content="Run the Supahand practice window, draw over two practice buttons and learn what Guide can access."
+    >
+    <meta property="og:type" content="article">
     <meta property="og:url" content="https://supaplane.github.io/supahand/docs/">
+    <meta property="og:image" content="https://supaplane.github.io/supahand/assets/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://supaplane.github.io/supahand/docs/">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/fold.css">
     <link rel="stylesheet" href="../assets/site.css">
@@ -35,10 +41,11 @@
         </symbol>
       </defs>
     </svg>
+
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="nav-inner">
+      <div class="wrap header-inner">
         <a class="brand" href="../index.html" aria-label="Supahand home">
           <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
             <use href="#hands-mark" />
@@ -48,10 +55,7 @@
         <nav aria-label="Main">
           <ul class="nav-links">
             <li><a href="index.html" aria-current="page">Docs</a></li>
-            <li class="hide-sm"><a href="../index.html">Home</a></li>
-            <li class="hide-sm"><a href="#design">Fold</a></li>
             <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
-            <li><a class="nav-cta" href="../index.html#install">Install</a></li>
             <li>
               <button class="icon-button" type="button" data-theme-toggle aria-label="Switch to light theme">
                 <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -62,6 +66,7 @@
                 </svg>
               </button>
             </li>
+            <li class="nav-cta"><a class="btn btn-primary" href="../index.html#install">Run locally</a></li>
           </ul>
         </nav>
       </div>
@@ -70,399 +75,160 @@
     <main id="main">
       <div class="docs-hero">
         <div class="wrap">
-          <div class="docs-hero-copy">
-            <p class="eyebrow">Documentation · December 2026 preview</p>
-            <h1>Supahand docs</h1>
-            <p class="lead">
-              Run the offline practice window, learn what each command draws, and read the
-              boundaries before observation, speech and acting arrive.
-            </p>
-          </div>
-          <div class="docs-emblem" aria-hidden="true">
-            <svg viewBox="0 0 46 40"><use href="#hands-mark" /></svg>
-          </div>
+          <h1>Supahand guide</h1>
+          <p class="lead">
+            Run the practice window, draw over two practice buttons and learn what Guide can access.
+          </p>
         </div>
       </div>
 
       <div class="wrap docs-layout">
-        <aside class="docs-sidebar">
-          <div class="sidebar-brand">
-            <svg viewBox="0 0 46 40" aria-hidden="true"><use href="#hands-mark" /></svg>
-            <span>Fold docs</span>
-          </div>
-          <nav aria-label="On this page" data-doc-nav>
-            <p class="sidebar-label">On this page</p>
-            <ul>
-              <li><a href="#start">Quickstart</a></li>
-              <li><a href="#guide">Using Guide</a></li>
-              <li><a href="#permissions">Permissions</a></li>
-              <li><a href="#design">Fold design</a></li>
-              <li><a href="#architecture">Architecture</a></li>
-              <li><a href="#validation">Validation</a></li>
-            </ul>
-          </nav>
+        <aside class="docs-sidebar" aria-label="On this page">
+          <p class="sidebar-label">On this page</p>
+          <ul>
+            <li><a href="#start" aria-current="location">Get started</a></li>
+            <li><a href="#guide">Circle Save</a></li>
+            <li><a href="#commands">Commands</a></li>
+            <li><a href="#shortcuts">Move and minimise</a></li>
+            <li><a href="#clear">Undo and clear</a></li>
+            <li><a href="#permissions">Permissions and privacy</a></li>
+            <li><a href="#help">Troubleshooting</a></li>
+            <li><a href="#developer">Developer resources</a></li>
+          </ul>
         </aside>
 
-        <article class="docs-content">
-          <section class="doc-section" id="start" data-doc-section>
-            <p class="kicker">01 · Start</p>
-            <h2>Quickstart</h2>
+        <div class="docs-content">
+          <section class="doc-section" id="start" aria-labelledby="start-title">
+            <h2 id="start-title">Get started</h2>
             <p>
-              Supahand is in early preview. The offline practice window and the Fold catalogue are
-              runnable today; selected-window observation, local speech and hosted models are on
-              the roadmap.
+              Run Supahand from source and try drawing over two practice buttons. You need Git, Bun 1.3.14 and Node.js 22 or newer.
             </p>
-
-            <div class="doc-callout warn">
-              <strong>Preview branch</strong>
-              <p>
-                Remote <code>main</code> still describes the design backlog. Until Guide lands on
-                <code>main</code>, clone the public <code>feat/fold-system</code> branch for the
-                runnable practice window.
-              </p>
-            </div>
-
-            <h3>What you need</h3>
-            <ul>
-              <li><a href="https://bun.sh/">Bun 1.3.14</a> for building the desktop UI.</li>
-              <li>Node.js 22 or newer for the Electron launcher and Playwright proof.</li>
-            </ul>
-
-            <h3>Install and start</h3>
+            <p class="install-note">Preview branch: <code>feat/fold-system</code> until Guide lands on <code>main</code>.</p>
             <div class="code-wrap">
               <pre class="code-block"><code>git clone --branch feat/fold-system --single-branch https://github.com/supaplane/supahand.git
 cd supahand
 bun install --frozen-lockfile
 bun start</code></pre>
-              <button class="copy-button" type="button" data-copy aria-label="Copy quickstart commands">Copy</button>
+              <button class="copy-button" type="button" data-copy aria-label="Copy setup commands">Copy</button>
             </div>
-
-            <h3>First annotation</h3>
-            <ol>
-              <li>Press Enter or choose <strong>Try it</strong> in the Guide bar.</li>
-              <li>The practice window draws a ring around Save, with an arrow and a label.</li>
-              <li>Type <code>Arrow Search</code> and press Enter to replace the ink.</li>
-              <li>Press Escape to clear the ink and return to the compact bar.</li>
-            </ol>
-            <p>
-              The practice window is deterministic and offline. It needs no account, microphone,
-              screen recording or accessibility permission.
-            </p>
-
-            <figure class="media-frame doc-figure">
-              <div class="media-bar">
-                <span class="media-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span>Electron preview · actual proof capture</span>
-              </div>
+            <figure class="doc-figure">
               <img
-                src="../assets/app-preview-dark.png"
-                width="360"
-                height="221"
-                alt="Actual Electron practice window from the proof run in the dark theme: compact Guide bar and synthetic practice surface."
+                data-theme-image
+                data-dark="../assets/guide-circle-dark.png"
+                data-light="../assets/guide-circle-light.png"
+                src="../assets/guide-circle-dark.png"
+                width="720"
+                height="442"
+                alt="Actual Electron capture of the Supahand practice window with a ring around Save and the Guide bar reading Circle Save."
+              >
+              <figcaption>Guide circles Save in the practice window. The capture is from the Electron app.</figcaption>
+            </figure>
+          </section>
+
+          <section class="doc-section" id="guide" aria-labelledby="guide-title">
+            <h2 id="guide-title">Circle Save</h2>
+            <p>
+              Press Enter or choose <strong>Try it</strong>. When the ring appears, click Save through it. You should see "Notes saved".
+            </p>
+            <p>
+              Type <code>Arrow Search</code> and press Enter to replace the ring with an arrow. Press Escape or choose <strong>Clear</strong> to remove the ink.
+            </p>
+          </section>
+
+          <section class="doc-section" id="commands" aria-labelledby="commands-title">
+            <h2 id="commands-title">Commands</h2>
+            <p>
+              Choose a command and follow it with Save or Search. Commands work in the practice window only. <code>Box Search</code> draws only a box around Search.
+            </p>
+            <div class="table-wrap" role="region" aria-label="Command reference" tabindex="0">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Example</th>
+                    <th scope="col">Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>Circle Save</code> or <code>Show Save</code></td><td>Ring, arrow and label</td></tr>
+                  <tr><td><code>Box Search</code></td><td>Box around Search</td></tr>
+                  <tr><td><code>Arrow Search</code></td><td>Arrow and label</td></tr>
+                  <tr><td><code>Highlight Save</code></td><td>Highlight across Save</td></tr>
+                  <tr><td><code>Label Search</code></td><td>Search label</td></tr>
+                  <tr><td><code>Step Save</code></td><td>Step 1 marker</td></tr>
+                  <tr><td><code>Path Search</code></td><td>Curved path and label</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="doc-section" id="shortcuts" aria-labelledby="shortcuts-title">
+            <h2 id="shortcuts-title">Move and minimise Guide</h2>
+            <p>
+              Drag the dotted grip to move Guide. Select the hands to minimise or restore it. With Guide focused, press <kbd>Cmd</kbd>+<kbd>K</kbd> on macOS or <kbd>Ctrl</kbd>+<kbd>K</kbd> on Windows and Linux.
+            </p>
+            <p>
+              Open <strong>Guide options</strong> for examples, themes and the introduction.
+            </p>
+            <figure class="doc-figure">
+              <img
+                src="../assets/guide-options.png"
+                width="720"
+                height="478"
+                alt="Actual Electron capture of the Guide options panel with examples, theme choices and the introduction replay."
                 loading="lazy"
               >
-              <figcaption>
-                Actual Electron proof capture of the offline practice window (synthetic fixture,
-                360 × 221 CSS px). The landing GIF is an illustrative reconstruction.
-              </figcaption>
+              <figcaption>Guide options in the practice window.</figcaption>
             </figure>
-
-            <figure class="media-frame doc-figure">
-              <div class="media-bar">
-                <span class="media-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span>Illustration · Fold light theme</span>
-              </div>
-              <img
-                src="../assets/practice-light.png"
-                width="960"
-                height="614"
-                alt="Illustrative reconstruction of the Supahand practice interaction in the Fold light theme, with a ring, arrow and Save label over a synthetic note."
-                loading="lazy"
-              >
-              <figcaption>Illustrative synthetic scene in the Fold light theme — not an Electron capture.</figcaption>
-            </figure>
-
-            <h3>Other local checks</h3>
-            <div class="code-wrap">
-              <pre class="code-block"><code>bun run check
-bun test
-bun run build
-bun run proof
-bun run design
-bun run proof:design</code></pre>
-              <button class="copy-button" type="button" data-copy aria-label="Copy local check commands">Copy</button>
-            </div>
-            <p>
-              <code>bun run proof</code> exercises the synthetic practice window and writes both
-              themes under <code>.tmp/</code>. <code>bun run design</code> builds the interactive
-              Fold catalogue.
-            </p>
           </section>
 
-          <section class="doc-section" id="guide" data-doc-section>
-            <p class="kicker">02 · Guide</p>
-            <h2>Using Guide</h2>
+          <section class="doc-section" id="clear" aria-labelledby="clear-title">
+            <h2 id="clear-title">Undo and clear</h2>
             <p>
-              Guide is the default mode: it explains and annotates while you keep typing and
-              pointing. The current preview opens as a compact floating bar above your other
-              windows.
+              Choose <strong>Undo</strong> to restore the previous mark if it has not expired. Press Escape or choose <strong>Clear</strong> to remove all marks and their history.
             </p>
-
-            <h3>The bar</h3>
-            <ul>
-              <li>Drag the dotted grip to move the bar.</li>
-              <li>Press <kbd>Enter</kbd> or choose <strong>Try it</strong> to run the example.</li>
-              <li>Select the overlapping hands to fold the bar to a small button; select again to restore it and any unexpired ink.</li>
-              <li>Open <strong>Guide options</strong> for examples, themes, the introduction and Quit.</li>
-              <li>Use <kbd>Cmd</kbd>+<kbd>K</kbd> on macOS or <kbd>Ctrl</kbd>+<kbd>K</kbd> on Windows and Linux while the app has focus to fold or restore the bar.</li>
-            </ul>
-
-            <h3>Commands</h3>
-            <p>
-              Each command combines a drawing verb with a target in the practice window, either
-              <code>Save</code> or <code>Search</code>.
-            </p>
-            <div class="table-wrap" role="region" aria-label="Practice commands" tabindex="0">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Command</th>
-                    <th scope="col">What appears</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td><code>Circle Save</code></td><td>A ring around the target, an arrow and a label.</td></tr>
-                  <tr><td><code>Box Search</code></td><td>A rounded box around the target, an arrow and a label.</td></tr>
-                  <tr><td><code>Arrow Search</code></td><td>A curved arrow and a label pointing at the target.</td></tr>
-                  <tr><td><code>Highlight Save</code></td><td>A wide, translucent highlight stroke.</td></tr>
-                  <tr><td><code>Label Search</code></td><td>A label beside the target.</td></tr>
-                  <tr><td><code>Step Save</code></td><td>A numbered step marker.</td></tr>
-                  <tr><td><code>Path Search</code></td><td>A curved path and a label.</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h3>State and recovery</h3>
-            <ul>
-              <li>Ink expires after 30 seconds, even while the bar is folded.</li>
-              <li><code>Undo</code> restores the previous unexpired command.</li>
-              <li><kbd>Esc</kbd> stops the pending work, clears visible ink and clears history.</li>
-              <li>A resize clears the overlay rather than leaving marks at stale coordinates.</li>
-              <li>Guide has no synthetic input channel: it never clicks, types or moves the pointer.</li>
-            </ul>
+            <p>Marks expire after 30 seconds, even while Guide is minimised.</p>
           </section>
 
-          <section class="doc-section" id="permissions" data-doc-section>
-            <p class="kicker">03 · Boundaries</p>
-            <h2>Permissions &amp; privacy</h2>
+          <section class="doc-section" id="permissions" aria-labelledby="permissions-title">
+            <h2 id="permissions-title">Permissions and privacy</h2>
             <p>
-              Observation, explanation and acting are separate capabilities. The practice window
-              is deliberately permission-free; every later capability adds a visible, independent
-              grant.
+              Guide draws inside its own practice window. It cannot read other windows, record audio or control your mouse and keyboard. It remembers whether you completed the introduction.
             </p>
-
-            <div class="table-wrap" role="region" aria-label="Permissions and privacy" tabindex="0">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Capability</th>
-                    <th scope="col">Practice preview</th>
-                    <th scope="col">Planned behaviour</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>Accessibility</td><td>Not requested</td><td>Separate grant; isolated worker queues with deadlines.</td></tr>
-                  <tr><td>Screen capture</td><td>Not requested</td><td>Separate grant; selected region and destination shown before any image leaves the machine.</td></tr>
-                  <tr><td>Microphone</td><td>Not requested</td><td>Separate local Parakeet pack and push-to-talk grant; silence does nothing.</td></tr>
-                  <tr><td>Network &amp; providers</td><td>Not used</td><td>Local controls first; hosted requests are opt-in and bounded by allowance.</td></tr>
-                  <tr><td>Input / acting</td><td>None — Guide cannot inject</td><td>Separate Act grant; target, proposed change and grant re-checked before execution.</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <ul>
-              <li>Guide has no injection channel and never treats text in a window as an instruction.</li>
-              <li>History is off by default; optional SQLite history keeps summaries and aggregate usage only.</li>
-              <li>No raw observations, credentials, speech or model weights belong in Git or diagnostics.</li>
-              <li>Model packs require provenance, size and attribution before download; the Parakeet TDT 0.6B v3 int8 pack is planned as a separate, verified download.</li>
-            </ul>
-          </section>
-
-          <section class="doc-section" id="design" data-doc-section>
-            <p class="kicker">04 · Fold</p>
-            <h2>Fold design</h2>
-            <p>
-              Fold is Supahand’s visual system: paper and charcoal, the overlapping hands mark,
-              and ink that stays live while you think. Amber is a functional UI signal, never the
-              brand colour.
-            </p>
-
-            <div class="swatches">
-              <div class="swatch">
-                <div class="swatch-color" style="background: #f5f0e8"></div>
-                <div class="swatch-meta"><strong>Paper 100</strong><code>#F5F0E8</code></div>
-              </div>
-              <div class="swatch">
-                <div class="swatch-color" style="background: #121212"></div>
-                <div class="swatch-meta"><strong>Charcoal 950</strong><code>#121212</code></div>
-              </div>
-              <div class="swatch">
-                <div class="swatch-color" style="background: #242424"></div>
-                <div class="swatch-meta"><strong>Charcoal 800</strong><code>#242424</code></div>
-              </div>
-              <div class="swatch">
-                <div class="swatch-color" style="background: #e8b33d"></div>
-                <div class="swatch-meta"><strong>Signal</strong><code>#E8B33D</code></div>
-              </div>
-              <div class="swatch">
-                <div class="swatch-color" style="background: #3d9b6e"></div>
-                <div class="swatch-meta"><strong>Landed</strong><code>#3D9B6E</code></div>
-              </div>
-              <div class="swatch">
-                <div class="swatch-color" style="background: #c45c5c"></div>
-                <div class="swatch-meta"><strong>Crash</strong><code>#C45C5C</code></div>
-              </div>
-            </div>
-
-            <h3>Type and motion</h3>
-            <ul>
-              <li>Inter for product UI, wordmark and headings; JetBrains Mono for commands, logs and timestamps.</li>
-              <li>Motion is small and paper-like: reach, lift, settle and land. Nothing spins or pulses on its own.</li>
-              <li>Reduced motion removes decorative transitions and freezes all non-essential motion. Real-time ink drawing is never animated away — it is the user’s own movement.</li>
-              <li>Focus rings, high-contrast tokens and forced-colour mappings are part of the design system, not an afterthought.</li>
-            </ul>
-
-            <p>
-              The source of truth is <a href="https://github.com/supaplane/supahand/blob/main/docs/design.md">docs/design.md</a>
-              and <a href="https://github.com/supaplane/supahand/blob/main/design/fold.css">design/fold.css</a>.
-              The interactive catalogue is available locally with <code>bun run design</code>.
-            </p>
-          </section>
-
-          <section class="doc-section" id="architecture" data-doc-section>
-            <p class="kicker">05 · Build</p>
-            <h2>Architecture</h2>
-            <p>
-              Supahand starts with Electron, React, TypeScript and Bun workspaces for the desktop
-              interface. Native operations and local speech move into isolated workers behind a
-              versioned protocol.
-            </p>
-
-            <div class="doc-grid">
-              <div class="doc-card-small">
-                <p class="kicker">Shell</p>
-                <h3>apps/desktop</h3>
-                <p>Tray, command bar, settings and non-activating overlay. Sandboxed renderers have no Node access.</p>
-              </div>
-              <div class="doc-card-small">
-                <p class="kicker">Core</p>
-                <h3>protocol, session, ink</h3>
-                <p>Bounded messages, session state and cancellation, and independent label/path layout.</p>
-              </div>
-              <div class="doc-card-small">
-                <p class="kicker">Native</p>
-                <h3>workers/platform</h3>
-                <p>OS calls on dedicated queues with strict deadlines so a hung target never freezes the desktop shell.</p>
-              </div>
-              <div class="doc-card-small">
-                <p class="kicker">Speech</p>
-                <h3>workers/speech</h3>
-                <p>Mono 16 kHz PCM through a bounded pipe; parent owns child lifetime, deadlines and restart backoff.</p>
-              </div>
-            </div>
-
-            <h3>Platform contract</h3>
-            <div class="table-wrap" role="region" aria-label="Platform contract" tabindex="0">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Platform</th>
-                    <th scope="col">Observation</th>
-                    <th scope="col">Presentation and control</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>macOS</td><td>AX with messaging timeouts; ScreenCaptureKit excluding ink</td><td>AppKit non-activating panels; separate event authority</td></tr>
-                  <tr><td>Windows</td><td>UI Automation on an MTA worker; Windows Graphics Capture</td><td>Per-monitor DPI-aware transparent windows; refuse elevated targets</td></tr>
-                  <tr><td>Linux X11</td><td>AT-SPI and XComposite</td><td>XFixes empty input region; separate XTest capability</td></tr>
-                  <tr><td>Linux Wayland</td><td>AT-SPI where available; ScreenCast portal and PipeWire</td><td>Probe layer-shell positioning; otherwise an annotated in-app viewer</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h3>Failure behaviour</h3>
-            <ul>
-              <li>Advance the session epoch synchronously on stop, mode change or revocation.</li>
-              <li>Remove visible ink and reject previous replies immediately; clean up off the UI thread with a deadline.</li>
-              <li>Kill and replace an unresponsive worker without granting it previous authority.</li>
-              <li>Never replay a pending click on reconnect or against a stale target.</li>
-            </ul>
-            <p>
-              Read the full <a href="https://github.com/supaplane/supahand/blob/main/docs/architecture.md">architecture decision</a>
-              for the platform matrix and failure contract.
-            </p>
-          </section>
-
-          <section class="doc-section" id="validation" data-doc-section>
-            <p class="kicker">06 · Proof</p>
-            <h2>Validation</h2>
-            <p>
-              Deterministic fixtures gate every pull request; real-OS runs on physical hardware
-              gate every release candidate. A successful model response alone does not pass an
-              acceptance gate.
-            </p>
-
-            <div class="table-wrap" role="region" aria-label="Validation coverage" tabindex="0">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Area</th>
-                    <th scope="col">PR / fixture gate</th>
-                    <th scope="col">Real-OS gate</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>Voice-to-ink</td><td>Synthetic PCM, canned trees, mock adapters, ink layout tests</td><td>Practice window plus real target windows on each OS</td></tr>
-                  <tr><td>Speech noise</td><td>Seeded WAV corpus; WER and zero-phantom-submit checks</td><td>Live room/headset capture; device hot-swap and sleep/wake</td></tr>
-                  <tr><td>Cancellation</td><td>Epoch bumps at every boundary; stale-reply rejection</td><td>Live Escape and mid-speech aborts; zero late marks</td></tr>
-                  <tr><td>OS access</td><td>Mocked timeouts, denied/elevated errors, hung IPC</td><td>AX/UIA/AT-SPI and compositor checks on real hardware</td></tr>
-                  <tr><td>Resources</td><td>Headless worker benchmarks and synthetic soak</td><td>30-minute desktop soak with RSS/CPU/handle checks</td></tr>
-                </tbody>
-              </table>
-            </div>
-
             <div class="doc-callout">
-              <strong>Automatic no-go conditions</strong>
-              <p>
-                Any stale mark after Escape, any synthetic input in Guide mode, phantom ink on
-                non-speech fixtures, a UI freeze over 1.2 seconds on a suspended target, an
-                unapproved image share, or an unbounded memory/handle leak in the soak.
-              </p>
+              <strong>What this preview needs</strong>
+              <p>No account, microphone, screen recording or accessibility permission. Speech and screen access are separate steps planned for later.</p>
             </div>
-
-            <h3>Current coverage</h3>
             <p>
-              All three platforms run the build and unit checks in CI; the Electron
-              practice-window and Fold proofs run on Linux CI with synthetic fixtures. Native
-              observation, capture, speech and per-platform overlay behaviour remain planned until
-              demonstrated on each target platform.
-            </p>
-            <p>
-              Read the full <a href="https://github.com/supaplane/supahand/blob/main/docs/validation.md">validation plan</a>
-              for latency budgets, coordinate accuracy, permission tests and evidence hygiene.
+              This website saves your theme choice in your browser. Read the <a href="../privacy/index.html">privacy policy</a> for hosting and reporting details.
             </p>
           </section>
 
-          <div class="colophon">
-            <svg viewBox="0 0 46 40" aria-hidden="true"><use href="#hands-mark" /></svg>
-            <span>Guide draws · You decide</span>
-          </div>
+          <section class="doc-section" id="help" aria-labelledby="help-title">
+            <h2 id="help-title">Troubleshooting</h2>
+            <ul>
+              <li><strong>No Try it button?</strong> Open Guide options and choose Replay introduction.</li>
+              <li><strong>Command rejected?</strong> Try <code>Circle Save</code> or <code>Arrow Search</code>.</li>
+              <li><strong>Marks disappeared?</strong> Run the command again. Marks last 30 seconds.</li>
+            </ul>
+          </section>
 
-          <div class="doc-footer-nav">
-            <a href="../index.html">← Back to landing</a>
-            <a href="../index.html#install">Install the preview →</a>
-          </div>
-        </article>
+          <section class="doc-section" id="developer" aria-labelledby="developer-title">
+            <h2 id="developer-title">Developer resources</h2>
+            <p>
+              Design notes, architecture decisions, validation gates and contributor checks live in the repository.
+            </p>
+            <ul>
+              <li><a href="https://github.com/supaplane/supahand/blob/main/docs/design.md">Design notes</a></li>
+              <li><a href="https://github.com/supaplane/supahand/blob/main/docs/architecture.md">Architecture</a></li>
+              <li><a href="https://github.com/supaplane/supahand/blob/main/docs/validation.md">Validation</a></li>
+              <li><a href="https://github.com/supaplane/supahand">Source and issues</a></li>
+            </ul>
+            <nav class="doc-footer-nav" aria-label="Docs footer">
+              <a href="../index.html">Back to Supahand</a>
+              <a href="../index.html#install">Run locally</a>
+            </nav>
+          </section>
+        </div>
       </div>
     </main>
 
@@ -476,47 +242,40 @@ bun run proof:design</code></pre>
               </svg>
               Supahand
             </a>
-            <p class="footer-note">
-              Local-first desktop guide. Guide draws; your keyboard and mouse stay yours.
-            </p>
-            <span class="footer-status">Preview build · offline practice window</span>
+            <p class="footer-note">A local-first desktop guide for the window in front of you.</p>
           </div>
           <nav class="footer-col" aria-label="Product">
             <p class="footer-heading">Product</p>
             <ul class="footer-links">
-              <li><a href="../index.html#practice">Practice window</a></li>
-              <li><a href="../index.html#install">Install preview</a></li>
-              <li><a href="#design">Fold design</a></li>
-              <li><a href="../index.html#faq">FAQ</a></li>
+              <li><a href="../index.html#how">Commands</a></li>
+              <li><a href="../index.html#install">Run locally</a></li>
+              <li><a href="../index.html#faq">Questions</a></li>
             </ul>
           </nav>
           <nav class="footer-col" aria-label="Docs and source">
-            <p class="footer-heading">Docs &amp; source</p>
+            <p class="footer-heading">Docs and source</p>
             <ul class="footer-links">
               <li><a href="#start">Quickstart</a></li>
-              <li><a href="#guide">Using Guide</a></li>
-              <li><a href="#architecture">Architecture</a></li>
+              <li><a href="#guide">Circle Save</a></li>
+              <li><a href="#commands">Commands</a></li>
               <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
-              <li><a href="https://github.com/supaplane/supahand/issues" rel="noopener">Issue board</a></li>
+              <li><a href="https://github.com/supaplane/supahand/issues" rel="noopener">Issues</a></li>
             </ul>
           </nav>
           <nav class="footer-col" aria-label="Trust and policies">
-            <p class="footer-heading">Trust &amp; policies</p>
+            <p class="footer-heading">Trust and policies</p>
             <ul class="footer-links">
               <li><a href="../privacy/index.html">Privacy</a></li>
-              <li><a href="../security/index.html">Security</a></li>
               <li><a href="../terms/index.html">Terms</a></li>
+              <li><a href="../security/index.html">Security</a></li>
               <li><a href="../accessibility/index.html">Accessibility</a></li>
-              <li><a href="../credits/index.html">Credits &amp; licences</a></li>
+              <li><a href="../credits/index.html">Credits</a></li>
             </ul>
           </nav>
-          <div class="footer-mark" aria-hidden="true">
-            <svg viewBox="0 0 46 40"><use href="#hands-mark" /></svg>
-          </div>
         </div>
         <div class="footer-bottom">
-          <span>Supahand preview · Not a signed release</span>
-          <span>No analytics cookies on this site · <a href="#main">Back to top</a></span>
+          <span>Preview build. Not signed or released.</span>
+          <span>No analytics cookies. <a href="#main">Back to top</a></span>
         </div>
       </div>
     </footer>

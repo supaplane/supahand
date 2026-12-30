@@ -26,11 +26,13 @@ for (const asset of [
   "assets/site.css",
   "assets/site.js",
   "assets/favicon.svg",
-  "assets/practice.gif",
-  "assets/practice-dark.png",
-  "assets/practice-light.png",
-  "assets/app-preview-dark.png",
-  "assets/app-preview-light.png",
+  "assets/guide-circle-dark.png",
+  "assets/guide-circle-light.png",
+  "assets/guide-arrow-dark.png",
+  "assets/guide-arrow-light.png",
+  "assets/guide-box-dark.png",
+  "assets/guide-box-light.png",
+  "assets/guide-options.png",
   "assets/og-card.png",
   ".nojekyll",
 ]) {
@@ -50,8 +52,18 @@ let checkedFragments = 0;
 const files = htmlFiles(site);
 for (const file of files) {
   const html = readFileSync(file, "utf8");
+  const relative = file.replace(`${site}/`, "");
   if (!html.includes('id="hands-mark"') || !html.includes('href="#hands-mark"')) {
-    errors.push(`${file.replace(`${site}/`, "")}: shared hands-mark symbol/use missing`);
+    errors.push(`${relative}: shared hands-mark symbol/use missing`);
+  }
+  if (/[—–]|&mdash;|&ndash;/.test(html)) {
+    errors.push(`${relative}: contains an em dash or en dash`);
+  }
+  if (relative === "index.html" && /\bFold\b/.test(html)) {
+    errors.push(`${relative}: landing page should not mention Fold`);
+  }
+  if (/class="(?:eyebrow|kicker)\b/.test(html)) {
+    errors.push(`${relative}: contains an eyebrow or kicker label`);
   }
   for (const match of html.matchAll(/(?:href|src)=["']([^"']+)["']/g)) {
     const raw = match[1];
