@@ -1,9 +1,45 @@
-const { app, BrowserWindow, screen, session } = require("electron");
+const {
+  app,
+  BrowserWindow,
+  nativeTheme,
+  screen,
+  session,
+} = require("electron");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 
 const entry = path.join(__dirname, "index.html");
 const guideURL = pathToFileURL(entry).href;
+
+// Keep the native window handle in the main process. Other platforms and
+// installations without the optional binding retain the opaque Fold surface.
+function installGlass(win) {
+  if (
+    process.platform !== "darwin" ||
+    parseInt(process.getSystemVersion()) < 26
+  )
+    return;
+  let installed = false;
+  const update = () => {
+    if (win.webContents.getURL() !== guideURL) return;
+    const solid =
+      nativeTheme.prefersReducedTransparency ||
+      nativeTheme.shouldUseHighContrastColors;
+    if (!solid && !installed) {
+      try {
+        const glass = require("electron-liquid-glass");
+        installed =
+          glass.addView(win.getNativeWindowHandle(), { cornerRadius: 22 }) >= 0;
+      } catch {
+        // The native binding is optional, including on Macs without a matching binary.
+      }
+    }
+    win.webContents.send("guide:glass", installed && !solid);
+  };
+  win.webContents.on("did-finish-load", update);
+  nativeTheme.on("updated", update);
+  win.once("closed", () => nativeTheme.off("updated", update));
+}
 
 app.whenReady().then(() => {
   session.defaultSession.setPermissionRequestHandler(
@@ -16,9 +52,9 @@ app.whenReady().then(() => {
 
   const area = screen.getPrimaryDisplay().workArea;
   const win = new BrowserWindow({
-    width: 360,
-    height: 54,
-    x: Math.round(area.x + (area.width - 360) / 2),
+    width: 320,
+    height: 48,
+    x: Math.round(area.x + (area.width - 320) / 2),
     y: area.y + 16,
     frame: false,
     transparent: true,
@@ -56,6 +92,7 @@ app.whenReady().then(() => {
     const y = Math.max(work.y, Math.min(old.y, work.y + work.height - height));
     win.setBounds({ x, y, width, height });
   });
+  installGlass(win);
   win.once("ready-to-show", () => win.show());
   win.loadFile(entry);
 });

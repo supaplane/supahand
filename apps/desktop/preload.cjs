@@ -8,3 +8,7 @@ window.addEventListener("DOMContentLoaded", () => {
   });
   observer.observe(root);
 });
+
+ipcRenderer.on("guide:glass", (_event, active) => {
+  document.documentElement.toggleAttribute("data-glass", active === true);
+});

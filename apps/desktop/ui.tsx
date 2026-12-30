@@ -4,7 +4,7 @@ import { GuideSession } from "../../packages/session";
 import type { Mark } from "../../packages/protocol";
 import { Ink } from "../../packages/ink";
 import { Button } from "../../design";
-import { GuideBar } from "./GuideBar";
+import { GuideBar, type GuideStatus } from "./GuideBar";
 import "./ui.css";
 
 const commands =
@@ -91,7 +91,10 @@ function describe(command: string) {
 function App() {
   const [presented, setPresented] = useState<string>();
   const [marks, setMarks] = useState<Mark[]>([]);
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState<GuideStatus>({
+    phase: "idle",
+    text: "",
+  });
   const [fixture, setFixture] = useState("Practice");
   const watchdog = useRef<number>(0);
   const surface = useRef<HTMLElement>(null);
@@ -102,7 +105,7 @@ function App() {
     guide.cancel();
     setMarks([]);
     setHistory([]);
-    setStatus("Ink cleared.");
+    setStatus({ phase: "idle", text: "Ink cleared." });
   }
   useLayoutEffect(() => {
     guide.cancel();
@@ -111,7 +114,7 @@ function App() {
     const epoch = guide.epoch,
       revision = guide.revision + 1;
     setPresented(undefined);
-    setStatus("Drawing…");
+    setStatus({ phase: "drawing", text: "Drawing…" });
     const expiry = setTimeout(clear, Math.max(0, turn.expires - Date.now()));
     const batch = draw(turn.command, surface.current!);
     if (
@@ -124,12 +127,15 @@ function App() {
       })
     )
       setMarks(batch);
-    else setStatus("Could not draw. Try again.");
+    else {
+      setStatus({ phase: "error", text: "Could not draw. Try again." });
+      return () => clearTimeout(expiry);
+    }
     watchdog.current = window.setTimeout(() => {
       if (epoch === guide.epoch) {
         guide.cancel();
         setMarks([]);
-        setStatus("Ink unavailable. Try again.");
+        setStatus({ phase: "error", text: "Ink unavailable. Try again." });
       }
     }, 2000);
     return () => {
@@ -154,7 +160,7 @@ function App() {
         ) {
           clearTimeout(watchdog.current);
           setPresented(turn.command);
-          setStatus(describe(turn.command));
+          setStatus({ phase: "marked", text: describe(turn.command) });
         }
       });
     });
@@ -181,7 +187,7 @@ function App() {
     return true;
   }
   return (
-    <main>
+    <main data-phase={status.phase}>
       <GuideBar
         active={Boolean(turn)}
         canUndo={history.length > 1}
@@ -200,19 +206,24 @@ function App() {
               onClick={() => {
                 setFixture("Search opened");
                 if (presented?.toLowerCase().endsWith(" search"))
-                  setStatus("Search is open.");
+                  setStatus({ phase: "success", text: "Search is open." });
               }}
             >
               Search
             </Button>
-            <span aria-live="polite">{fixture}</span>
+            <span aria-live="polite">
+              <span key={fixture}>{fixture}</span>
+            </span>
             <Button
               icon="save"
               id="save"
               onClick={() => {
                 setFixture("Notes saved");
-                if (presented?.toLowerCase() === "circle save")
-                  setStatus("Saved. Try Arrow Search.");
+                if (presented?.toLowerCase().endsWith(" save"))
+                  setStatus({
+                    phase: "success",
+                    text: "Saved. Try Arrow Search.",
+                  });
               }}
             >
               Save
