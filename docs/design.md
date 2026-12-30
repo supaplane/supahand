@@ -41,11 +41,17 @@ The specifications below describe the visual language and planned interactions. 
 
 ## First use
 
-The draggable, frameless command bar starts at the top centre of the display. The native window fits its controls at 360 × 54 logical pixels. Typing replaces the suggested command. Enter or **Try it** opens the small practice panel and circles Save. Wait for the ink acknowledgement before prompting the person to click through the ring. Show Undo when there is an earlier command and keep Clear ink available during a turn.
+The draggable, frameless command bar starts at the top centre of the display. The native window fits its controls at 320 × 48 logical pixels. Typing replaces the suggested command. Enter or **Try it** opens the small practice panel and circles Save. Wait for the ink acknowledgement before prompting the person to click through the ring. Show Undo when there is an earlier command and keep Clear ink available during a turn.
 
-The overlapping hands shrink the native window to 66 × 54 and restore it on a second click. Folding hides the practice panel and keeps the expiry timer running. Escape cancels drawing and removes the marks. Cmd+K or Ctrl+K toggles the bar while the window is active. Examples, the theme switch and replay live under Guide options.
+The overlapping hands shrink the native window to 60 × 48 and restore it on a second click. Folding hides the practice panel and keeps the expiry timer running. Escape cancels drawing and removes the marks. Cmd+K or Ctrl+K toggles the bar while the window is active. Examples, the theme switch and replay live under Guide options.
 
 Skip and the first acknowledged annotation set one local completion flag. Never store commands or observed content with it. If storage fails, keep the practice window usable. Leave microphone, screen and model setup out of this first interaction.
+
+## Glass and control states
+
+On macOS 26 or later the main process attaches one native glass view behind Guide using the optional `electron-liquid-glass` binding. The native handle stays out of the renderer. A charcoal or paper tint keeps text legible over the desktop. With reduced transparency, increased contrast, unsupported platforms or a missing binding, use a solid Fold surface. The component catalogue keeps its ordinary background.
+
+The primary button has a 30 px face in a 44 px target. A focused field gains an underline. The options dots turn into a close icon, and the sound switch slides between its two positions. The status symbol follows the drawing request, the frame acknowledgement, success and errors. These transitions use the 120–180 ms Fold timings and never delay the command, ink or cancellation. Reduced motion switches states immediately.
 
 ## Voice
 

@@ -4,6 +4,12 @@ import "./components.css";
 export { clapHands } from "./clap";
 
 const glyphs = {
+  box: "M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Z",
+  tick: "m5 12 4 4L19 6",
+  retry: "M3 11a9 9 0 1 1 2 7M3 5v6h6",
+  quit: "M12 3v9M7 6a9 9 0 1 0 10 0",
+  enter: "M20 5v7a2 2 0 0 1-2 2H4m5-5-5 5 5 5",
+  warning: "M12 7v6m0 4h.01M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0",
   sound: "M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12",
   muted: "M3 9h4l5-4v14l-5-4H3z M16 10l5 5m0-5-5 5",
   options: "M4 12h.1M12 12h.1M20 12h.1",

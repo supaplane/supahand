@@ -83,6 +83,7 @@
   --fold-radius-md: 8px;
   --fold-radius-lg: 12px;
   --fold-radius-xl: 16px;
+  --fold-radius-glass: 22px;
   --fold-radius-pill: 999px;
 
   /* Layout & desktop control geometry */
@@ -240,6 +241,23 @@
   --hand-mark-color: light-dark(var(--fold-ink), var(--fold-paper-white));
   --hand-lift-shadow: 0 6px 18px
     light-dark(rgb(10 10 10 / 16%), rgb(0 0 0 / 28%));
+
+  --fold-glass-tint: light-dark(rgb(255 254 250 / 0.84), rgb(12 12 14 / 0.8));
+  --fold-glass-sheen: light-dark(
+    rgb(255 255 255 / 0.45),
+    rgb(255 255 255 / 0.065)
+  );
+  --fold-glass-rim: light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.2));
+  --fold-glass-edge: light-dark(rgb(38 30 12 / 0.14), rgb(255 255 255 / 0.13));
+  --fold-glass-glint: light-dark(
+    rgb(255 255 255 / 0.06),
+    rgb(255 255 255 / 0.25)
+  );
+  --fold-glass-control: light-dark(
+    rgb(70 54 24 / 0.08),
+    rgb(255 255 255 / 0.08)
+  );
+  --fold-glass-hover: light-dark(rgb(70 54 24 / 0.13), rgb(255 255 255 / 0.14));
 
   --fold-bg-control: var(--fold-bg-elevated);
   --fold-text-control: var(--fold-text-primary);

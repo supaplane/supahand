@@ -53,7 +53,29 @@ try {
     await input.press("Enter");
     await waitForInk(command);
   };
+  const finishMotion = () =>
+    page.evaluate(async () => {
+      await Promise.allSettled(document.getAnimations().map((a) => a.finished));
+    });
   const screenshot = async (name) => {
+    await finishMotion();
+    const undersized = await page
+      .locator("button:visible")
+      .evaluateAll((buttons) =>
+        buttons
+          .filter(
+            (b) =>
+              b.offsetWidth < 44 ||
+              b.offsetHeight < 44 ||
+              b.scrollWidth > b.clientWidth,
+          )
+          .map((b) => b.getAttribute("aria-label") ?? b.textContent),
+      );
+    assert.deepEqual(
+      undersized,
+      [],
+      name + " must retain 44px targets without overflow",
+    );
     // A matching layout can precede the first composited frame on X11.
     await page.evaluate(
       () =>
@@ -111,8 +133,27 @@ try {
     await input.evaluate((el) => el === document.activeElement),
     true,
   );
-  const initial = await fit(360, 54);
+  const initial = await fit(320, 48);
   assert.equal(await page.locator("section").count(), 0);
+  assert.equal(
+    await button("Try it").evaluate(
+      (button) => getComputedStyle(button, "::before").height,
+    ),
+    "30px",
+  );
+  const client = await page.context().newCDPSession(page);
+  await client.send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-transparency", value: "reduce" }],
+  });
+  assert.equal(
+    await page
+      .locator("main")
+      .evaluate((el) => getComputedStyle(el).backgroundImage),
+    "none",
+  );
+  await client.send("Emulation.setEmulatedMedia", { features: [] });
+  await client.detach();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await screenshot("first-run");
   await input.press("Enter");
   await waitForInk("Circle Save");
@@ -122,14 +163,20 @@ try {
     await input.evaluate((el) => el === document.activeElement),
     true,
   );
-  await fit(360, 221);
+  await fit(320, 209);
+  assert.equal(await page.locator("main").getAttribute("data-phase"), "marked");
   await screenshot("dark");
   await page.locator("#save").click();
   await page.getByText("Notes saved").waitFor();
+  assert.equal(
+    await page.locator("main").getAttribute("data-phase"),
+    "success",
+  );
+  await screenshot("success");
   await page.reload();
   await input.waitFor();
   assert.equal(await input.inputValue(), "");
-  await fit(360, 54);
+  await fit(320, 48);
   await button("Draw").waitFor();
   await options.click();
   await button("Replay introduction").click();
@@ -138,24 +185,19 @@ try {
   assert.equal(await input.inputValue(), "");
   await page.reload();
   await input.waitFor();
-  await fit(360, 54);
+  await fit(320, 48);
   await button("Draw").waitFor();
   await options.click();
   await button("Replay introduction").click();
   await button("Try it").click();
   await waitForInk("Circle Save");
   await options.click();
-  await fit(360, 239);
-  const finishMotion = () =>
-    page.evaluate(() =>
-      Promise.all(document.getAnimations().map((a) => a.finished)),
-    );
-  await finishMotion();
+  await fit(320, 233);
   await screenshot("options");
   await button("Light theme").click();
   await button("Arrow Search").click();
   await waitForInk("Arrow Search");
-  await fit(360, 221);
+  await fit(320, 209);
   await screenshot("light");
   await page.locator("#search").click();
   await page.getByText("Search opened").waitFor();
@@ -168,14 +210,13 @@ try {
   const [clap] = await page.evaluate(() => window.claps);
   assert.ok(clap.peak > 0 && clap.peak < 1);
   assert.ok(Math.abs(clap.delay - Math.max(0, 0.11 - clap.latency)) < 0.02);
-  const folded = await fit(66, 54);
+  const folded = await fit(60, 48);
   assert.equal(folded.x, initial.x);
   assert.equal(await page.locator("section").isVisible(), false);
-  await finishMotion();
   await screenshot("minimised");
   await page.keyboard.press("Control+k");
   await input.waitFor();
-  await fit(360, 221);
+  await fit(320, 209);
   await page.locator("svg ellipse").waitFor();
   assert.equal(await page.evaluate(() => window.claps.length), 1);
   await input.fill("Box Search");
@@ -184,38 +225,55 @@ try {
   await page.waitForTimeout(300);
   assert.equal(await status.textContent(), "Ink cleared.");
   assert.equal(await page.locator("[data-mark-kind]").count(), 0);
-  await fit(360, 54);
+  await fit(320, 48);
   await screenshot("compact");
   await options.click();
   const sound = button("Clap sound");
   assert.equal(await sound.getAttribute("aria-pressed"), "true");
   await sound.click();
+  await finishMotion();
+  assert.equal(
+    await sound
+      .locator(".switch")
+      .evaluate((el) => getComputedStyle(el, "::after").transform),
+    "none",
+  );
   await page.reload();
   await options.click();
   assert.equal(await sound.getAttribute("aria-pressed"), "false");
   await button("Minimise Guide").click();
-  await fit(66, 54);
+  await fit(60, 48);
   assert.deepEqual(await page.evaluate(() => window.palms), [220, 220, 220]);
   await finishMotion();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await button("Open Guide").click();
-  await fit(360, 54);
+  await fit(320, 48);
   assert.deepEqual(await page.evaluate(() => window.palms), [0, 0, 0]);
   assert.deepEqual(await page.evaluate(() => window.claps), []);
+  await options.click();
+  assert.equal(
+    await options
+      .locator(".more i")
+      .first()
+      .evaluate((el) => getComputedStyle(el).transitionDuration),
+    "0s, 0s",
+  );
+  await options.click();
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await input.fill("Invalid");
   await input.press("Enter");
   await page.getByRole("alert").waitFor();
   assert.equal(await input.getAttribute("aria-invalid"), "true");
+  await screenshot("error");
   await presented("Circle Search");
   assert.equal(await input.getAttribute("aria-invalid"), null);
-  await fit(360, 221);
+  await fit(320, 209);
   await input.fill("something else");
   await input.press("Enter");
   await page.getByRole("alert").waitFor();
   await button("Clear ink").click();
   assert.equal(await page.locator("[data-mark-kind]").count(), 0);
-  await fit(360, 54);
+  await fit(320, 48);
   for (const kind of [
     "circle",
     "box",
@@ -235,7 +293,7 @@ try {
             /Click |Boxed |Marked |points to |Drew |Highlighted |Labelled /,
         })
         .waitFor();
-      await fit(360, 221);
+      await fit(320, 209);
       assert.ok(
         await page.locator("section > svg").evaluate((svg) => {
           const shapes = [
@@ -267,11 +325,11 @@ try {
   await page.clock.install();
   await presented("Box Save");
   await button("Minimise Guide").click();
-  await fit(66, 54);
+  await fit(60, 48);
   await page.clock.fastForward(31000);
   await page.locator("section").waitFor({ state: "detached" });
   await button("Open Guide").click();
-  await fit(360, 54);
+  await fit(320, 48);
   assert.equal(await page.locator("[data-mark-kind]").count(), 0);
   await options.click();
   await Promise.all([
@@ -279,7 +337,7 @@ try {
     button("Quit Supahand").click(),
   ]);
   console.log(
-    "Passed native 360x54, 66x54, 360x221 and 360x239 bounds, clap timing and mute, reduced motion, all 16 practice commands, first use, return, replay, skip, keyboard, validation, expiry, themes, focus, click-through, undo, cancellation and quit",
+    "Passed native 320x48, 60x48, 320x209 and 320x233 bounds, 44px targets, 30px primary face, feedback states, clap timing and mute, reduced motion and transparency, all 16 practice commands, first use, return, replay, skip, keyboard, validation, expiry, themes, focus, click-through, undo, cancellation and quit",
   );
 } finally {
   await app.close();

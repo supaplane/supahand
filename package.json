@@ -28,5 +28,8 @@
     "playwright": "1.66.1",
     "prettier": "^3.10.3",
     "typescript": "5"
+  },
+  "optionalDependencies": {
+    "electron-liquid-glass": "1.1.1"
   }
 }

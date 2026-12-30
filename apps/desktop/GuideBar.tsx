@@ -1,8 +1,29 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Button, clapHands, Field, Hands, ThemeButton } from "../../design";
+import {
+  Button,
+  clapHands,
+  Field,
+  Hands,
+  Icon,
+  ThemeButton,
+} from "../../design";
 import { playClap } from "./clap";
 
-const example = "Circle Save";
+const examples = [
+  ["Circle Save", "ring"],
+  ["Arrow Search", "arrow"],
+  ["Box Save", "box"],
+  ["Label Search", "label"],
+] as const;
+const example = examples[0][0];
+const phaseIcons = {
+  idle: "ring",
+  drawing: "draw",
+  marked: "ring",
+  success: "tick",
+  error: "warning",
+} as const;
+export type GuideStatus = { phase: keyof typeof phaseIcons; text: string };
 const introKey = "supahand.practice.intro";
 const soundKey = "supahand.clap.muted";
 function soundEnabled() {
@@ -25,7 +46,7 @@ type GuideBarProps = {
   active: boolean;
   canUndo: boolean;
   presented: string | undefined;
-  status: string;
+  status: GuideStatus;
   submit: (command: string) => boolean;
   clear: () => void;
   undo: () => void;
@@ -174,8 +195,10 @@ export function GuideBar({
                   }
                   disabled={!first && !value.trim()}
                 >
-                  {first ? "Try it" : "Draw"}
-                  <span aria-hidden="true">↵</span>
+                  <span key={first ? "try" : "draw"}>
+                    {first ? "Try it" : "Draw"}
+                  </span>
+                  <Icon name="enter" />
                 </Button>
               }
             />
@@ -186,9 +209,14 @@ export function GuideBar({
               aria-label="Guide options"
               title="Guide options"
               variant="quiet"
-              icon="options"
               onClick={() => setOptions(!options)}
-            />
+            >
+              <span className="more" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            </Button>
           </>
         )}
       </form>
@@ -198,17 +226,17 @@ export function GuideBar({
         </span>
       )}
       <div id="guide-options" hidden={!options}>
-        {["Circle Save", "Arrow Search", "Box Save", "Label Search"].map(
-          (command) => (
-            <Button key={command} variant="quiet" onClick={() => run(command)}>
-              {command}
-            </Button>
-          ),
-        )}
+        {examples.map(([command, icon]) => (
+          <Button
+            icon={icon}
+            key={command}
+            variant="quiet"
+            onClick={() => run(command)}
+          >
+            {command}
+          </Button>
+        ))}
         <ThemeButton />
-        <Button variant="quiet" onClick={toggleIntro}>
-          {intro ? "Skip" : "Replay introduction"}
-        </Button>
         <Button
           variant="quiet"
           icon={sound ? "sound" : "muted"}
@@ -223,13 +251,22 @@ export function GuideBar({
           }}
         >
           Clap sound
+          <span aria-hidden="true" className="switch" />
         </Button>
-        <Button variant="quiet" className="quit" onClick={() => window.close()}>
+        <Button variant="quiet" icon="retry" onClick={toggleIntro}>
+          {intro ? "Skip" : "Replay introduction"}
+        </Button>
+        <Button variant="quiet" icon="quit" onClick={() => window.close()}>
           Quit Supahand
         </Button>
       </div>
       <div className="feedback" hidden={small || !active || options}>
-        <output>{status}</output>
+        <output>
+          <span className="phase-icon" key={status.phase}>
+            <Icon name={phaseIcons[status.phase]} />
+          </span>
+          {status.text}
+        </output>
         {canUndo && (
           <Button variant="quiet" onClick={undo}>
             Undo

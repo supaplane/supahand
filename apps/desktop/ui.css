@@ -12,25 +12,37 @@ body {
   width: max-content;
 }
 main {
-  width: 360px;
-  border: 1px solid var(--fold-border-control);
-  border-radius: var(--fold-radius-xl);
-  background: var(--fold-bg-elevated);
+  width: 320px;
+  border: 1px solid var(--fold-glass-edge);
+  border-radius: var(--fold-radius-glass);
+  background:
+    linear-gradient(170deg, var(--fold-glass-sheen), transparent 52%),
+    var(--fold-bg-panel);
+  box-shadow:
+    inset 0 1px 0 var(--fold-glass-rim),
+    inset 0 -1px 0 var(--fold-glass-edge);
   overflow: hidden;
 }
+/* AppKit composites the desktop behind the transparent WebContents. */
+@media (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+  :root[data-glass] main {
+    background-color: var(--fold-glass-tint);
+  }
+}
 main:has(.mini) {
-  width: 66px;
+  width: 60px;
 }
 .bar,
 .mini,
 .feedback,
-nav {
+nav,
+output {
   display: flex;
   align-items: center;
 }
 .bar,
 .mini {
-  padding: var(--fold-space-2) var(--fold-space-2) var(--fold-space-2) 0;
+  padding: 1px 2px 1px 0;
   app-region: drag;
 }
 button,
@@ -41,18 +53,19 @@ input,
 .grip {
   display: grid;
   place-items: center;
-  width: 16px;
+  width: 12px;
   height: var(--fold-control-min-height);
   cursor: grab;
 }
 .grip::before {
   content: "";
-  width: 8px;
+  width: 4px;
   height: 12px;
+  margin-left: 6px;
   background: radial-gradient(
       circle,
-      var(--fold-text-muted) 1px,
-      transparent 1.1px
+      var(--fold-text-secondary) 1px,
+      transparent 1.2px
     )
     0 0/4px 4px;
 }
@@ -69,78 +82,278 @@ input,
   white-space: nowrap;
 }
 .bar .fold-entry {
-  gap: var(--fold-space-3);
+  gap: var(--fold-space-2);
 }
 .bar .fold-entry input {
-  padding-inline: var(--fold-space-4);
+  padding-inline: 3px;
   font-size: var(--fold-font-size-control);
-  background: transparent;
   border-color: transparent;
+  background: transparent;
+  caret-color: var(--fold-accent);
 }
 .bar .fold-entry input:focus-visible {
   outline: none;
 }
-main:has(input:focus-visible) {
-  border-color: var(--fold-border-focus);
+.bar .fold-entry input::placeholder {
+  color: var(--fold-text-secondary);
 }
 .bar input[aria-describedby="intro"]::placeholder {
   color: var(--fold-text-primary);
 }
-.bar:has(input:focus-visible) {
-  box-shadow: inset 0 0 0 1px var(--fold-border-focus);
-  border-radius: calc(var(--fold-radius-xl) - 1px);
+.bar .fold-entry::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  left: 60px;
+  right: 122px;
+  top: 38px;
+  pointer-events: none;
+  background: var(--fold-accent);
+  border-radius: var(--fold-radius-pill);
+  opacity: 0;
+  transform: scaleX(0.8);
+  transform-origin: left;
+  transition:
+    opacity var(--fold-motion-control) var(--fold-ease-out),
+    transform var(--fold-motion-settle) var(--fold-ease-out);
 }
-.bar .fold-entry input[aria-invalid="true"] {
-  border-color: var(--fold-text-error);
+.bar {
+  position: relative;
+}
+.bar:has(input:focus-visible) .fold-entry::after {
+  opacity: 0.7;
+  transform: scaleX(1);
 }
 .bar:has([role="alert"]) {
-  position: relative;
-  padding-bottom: 32px;
+  padding-bottom: 28px;
+}
+.bar:has([role="alert"]) .fold-entry::after {
+  background: var(--fold-text-error);
+  opacity: 1;
 }
 .bar [role="alert"] {
   position: absolute;
   left: var(--fold-space-7);
   bottom: var(--fold-space-4);
+  font-size: var(--fold-font-size-caption);
+  color: var(--fold-text-error);
 }
-.fold-button.symbol,
-.options-button {
-  width: var(--fold-control-min-height);
-  padding: 0;
-}
-.fold-hands {
-  width: 27px;
-}
-.bar .fold-button[data-variant="primary"] {
-  padding: 0 var(--fold-space-5);
+
+/* Each control keeps its 44px target. Only the face contracts to 30px. */
+main .fold-button[data-variant] {
+  isolation: isolate;
+  position: relative;
+  border: 0;
+  padding: 0 var(--fold-space-4);
   gap: var(--fold-space-3);
+  min-width: var(--fold-target-touch);
   font-size: var(--fold-font-size-label);
-  border-radius: var(--fold-radius-lg);
+  color: var(--fold-text-primary);
+  text-decoration: none;
+  border-radius: var(--fold-radius-pill);
 }
-.bar .fold-button[data-variant="primary"] span {
-  font-size: 1rem;
-  line-height: 1;
+/* Leave hover and selected fills on the smaller face as well. */
+main .fold-button[data-variant]:is(:enabled, :disabled) {
+  background: transparent;
 }
-.options-button .fold-icon {
-  width: 18px;
-  height: 18px;
+main .fold-button::before {
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 7px 2px;
+  z-index: -1;
+  border-radius: inherit;
+  transition: background-color var(--fold-motion-control) var(--fold-ease-out);
 }
 main .fold-button:focus-visible {
-  outline-offset: -3px;
+  outline-offset: -4px;
 }
-main .fold-button[data-variant="primary"]:focus-visible {
-  outline-color: var(--fold-text-on-accent);
+main .symbol,
+main .options-button {
+  width: var(--fold-target-touch);
 }
+.fold-hands {
+  width: 24px;
+}
+main .symbol::before,
+main .options-button::before {
+  inset: 6px;
+}
+main .bar .fold-button[data-variant="primary"] {
+  width: 70px;
+  padding-inline: 5px;
+  gap: var(--fold-space-2);
+  font-weight: var(--fold-font-weight-semibold);
+}
+main .bar .fold-button[data-variant="primary"]:enabled {
+  color: var(--fold-text-on-accent);
+  background: transparent;
+}
+main .bar .fold-button[data-variant="primary"]:enabled::before {
+  background:
+    linear-gradient(to bottom, var(--fold-glass-glint), transparent 65%),
+    var(--fold-accent);
+  box-shadow:
+    inset 0 1px 0 var(--fold-glass-rim),
+    inset 0 -1px 1px var(--fold-glass-edge),
+    0 1px 3px rgb(0 0 0 / 0.13);
+}
+main .bar .fold-button:disabled {
+  color: var(--fold-text-secondary);
+}
+main .bar .fold-button:disabled::before,
+main .options-button[aria-expanded="true"]::before {
+  background: var(--fold-glass-control);
+}
+main .bar .fold-button[data-variant="primary"] .fold-icon {
+  width: 14px;
+}
+.more {
+  display: grid;
+  place-items: center;
+}
+.more i {
+  grid-area: 1 / 1;
+  width: 14px;
+  height: 2px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: scale(0.2, 1.4);
+  transition:
+    transform var(--fold-motion-settle) var(--fold-ease-out),
+    opacity var(--fold-motion-control) var(--fold-ease-out);
+}
+.more i:first-child {
+  transform: translateX(-6px) scale(0.2, 1.4);
+}
+.more i:last-child {
+  transform: translateX(6px) scale(0.2, 1.4);
+}
+[aria-expanded="true"] .more i {
+  border-radius: 2px;
+}
+[aria-expanded="true"] .more i:first-child {
+  transform: rotate(45deg);
+}
+[aria-expanded="true"] .more i:nth-child(2) {
+  opacity: 0;
+}
+[aria-expanded="true"] .more i:last-child {
+  transform: rotate(-45deg);
+}
+
 #guide-options:not([hidden]) {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  padding: var(--fold-space-2);
-  border-top: 1px solid var(--fold-border-control);
-  background: var(--fold-bg-panel);
+  padding: 4px;
+  border-top: 1px solid var(--fold-glass-edge);
+}
+#guide-options .fold-button {
+  justify-content: flex-start;
+  padding-inline: 10px 4px;
+  gap: var(--fold-space-4);
+  font-size: var(--fold-font-size-caption);
+}
+#guide-options .fold-icon {
+  color: var(--fold-text-secondary);
+}
+#guide-options .fold-button:nth-child(-n + 4) .fold-icon {
+  color: var(--fold-accent);
+}
+#guide-options::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  inset-inline: 14px;
+  pointer-events: none;
+  height: 1px;
+  background: var(--fold-glass-edge);
+}
+.switch {
+  display: flex;
+  width: 24px;
+  padding: 2px;
+  border-radius: var(--fold-radius-pill);
+  background: var(--fold-border-control);
+  transition: background-color var(--fold-motion-control) var(--fold-ease-out);
+}
+.switch::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--fold-paper-white);
+  transition: transform var(--fold-motion-settle) var(--fold-ease-out);
+}
+[aria-pressed="true"] .switch {
+  background: var(--fold-accent);
+}
+[aria-pressed="true"] .switch::after {
+  background: var(--fold-text-on-accent);
+  transform: translateX(10px);
+}
+.feedback[hidden],
+main:has(.mini) section,
+main:has(#guide-options:not([hidden])) section {
+  display: none;
+}
+.feedback {
+  padding-inline: 12px 4px;
+  border-block-start: 1px solid var(--fold-glass-edge);
+  color: var(--fold-text-secondary);
+}
+.feedback .fold-button[data-variant] {
+  padding-inline: 6px;
+  font-size: var(--fold-font-size-caption);
+}
+output {
+  flex: 1;
+  gap: var(--fold-space-3);
+  font-size: var(--fold-font-size-caption);
+}
+.phase-icon {
+  display: flex;
+  color: var(--fold-accent);
+}
+[data-phase="success"] .phase-icon {
+  color: var(--fold-text-success);
+}
+[data-phase="error"] .phase-icon {
+  color: var(--fold-text-error);
+}
+section {
+  position: relative;
+  height: 116px;
+  background: color-mix(in srgb, var(--fold-bg-panel) 75%, transparent);
+  border-top: 1px solid var(--fold-glass-edge);
+}
+nav {
+  justify-content: space-between;
+  padding: var(--fold-space-6) var(--fold-space-7);
+  color: var(--fold-text-secondary);
+  font-size: var(--fold-font-size-caption);
+}
+nav .fold-button[data-variant] {
+  width: 82px;
+  padding-inline: 4px;
+}
+nav .fold-button::before {
+  background: var(--fold-glass-control);
+  box-shadow: inset 0 0 0 1px var(--fold-border-control);
+}
+@media (hover: hover) and (pointer: fine) {
+  main .fold-button:enabled:hover::before {
+    background-color: var(--fold-glass-hover);
+  }
+  main .bar .fold-button[data-variant="primary"]:enabled:hover::before {
+    background-color: var(--fold-accent-hover);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .guide:has(.options-button:focus:not(:focus-visible))
     #guide-options:not([hidden]) {
-    transform-origin: calc(100% - 26px) top;
+    transform-origin: calc(100% - 23px) top;
     transition:
       opacity var(--fold-motion-control) var(--fold-ease-out),
       transform var(--fold-motion-settle) var(--fold-ease-out);
@@ -149,47 +362,50 @@ main .fold-button[data-variant="primary"]:focus-visible {
       transform: scale(0.97);
     }
   }
+  .phase-icon,
+  .bar [role="alert"],
+  .bar .fold-button[data-variant="primary"] span,
+  nav span span {
+    display: inline-flex;
+    transition:
+      opacity var(--fold-motion-control) var(--fold-ease-out),
+      transform var(--fold-motion-lift) var(--fold-ease-out);
+    @starting-style {
+      opacity: 0.4;
+      transform: translateY(2px);
+    }
+  }
+  .phase-icon {
+    @starting-style {
+      transform: scale(0.9);
+    }
+  }
 }
-#guide-options .fold-button,
-.feedback .fold-button,
-nav .fold-button {
-  font-size: var(--fold-font-size-label);
-  padding-inline: var(--fold-space-4);
-}
-#guide-options .quit {
-  color: var(--fold-text-secondary);
-}
-.feedback[hidden],
-main:has(.mini) section,
-main:has(#guide-options:not([hidden])) section {
-  display: none;
-}
-.feedback {
-  padding-inline: var(--fold-space-6) var(--fold-space-2);
-  gap: var(--fold-space-2);
-  color: var(--fold-text-secondary);
-  border-top: 1px solid var(--fold-border-hairline);
-}
-output {
-  flex: 1;
-}
-section {
-  position: relative;
-  height: 122px;
-  background: var(--fold-bg-panel);
-  border-top: 1px solid var(--fold-border-hairline);
-}
-nav {
-  justify-content: space-between;
-  padding: var(--fold-space-6) var(--fold-space-7);
-  color: var(--fold-text-muted);
-}
-nav button {
-  width: 90px;
+@media (prefers-reduced-transparency: reduce),
+  (prefers-contrast: more),
+  (forced-colors: active) {
+  main,
+  :root[data-glass] main {
+    background: var(--fold-bg-app);
+    box-shadow: none;
+  }
+  main .fold-button::before {
+    box-shadow: inset 0 0 0 1px var(--fold-border-control);
+  }
+  .bar .fold-entry input:focus-visible {
+    outline: var(--fold-outline-focus);
+    outline-offset: -4px;
+  }
 }
 @media (forced-colors: active) {
-  main:has(input:focus-visible) .bar .fold-entry input {
-    outline: var(--fold-outline-focus);
-    outline-offset: -3px;
+  main .fold-button::before {
+    border: 1px solid ButtonText;
+  }
+  .switch {
+    outline: 1px solid ButtonText;
+  }
+  .switch::after,
+  .more i {
+    background: ButtonText;
   }
 }
