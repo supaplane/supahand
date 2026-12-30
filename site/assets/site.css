@@ -763,6 +763,21 @@ kbd {
   letter-spacing: 0.02em;
 }
 
+.demo-mobile-hint {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .demo-mobile-hint {
+    display: block;
+    color: var(--fold-text-secondary);
+    font-family: var(--site-sans);
+    font-size: 0.76rem;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+}
+
 .replay-button {
   display: inline-flex;
   align-items: center;
