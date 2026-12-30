@@ -135,9 +135,11 @@ try {
     const win = BrowserWindow.getAllWindows()[0];
     if (!win.isVisible()) {
       await new Promise((resolve, reject) => {
+        // Cold Xvfb startup can exceed the interaction timeout. Still require
+        // the native window to show before exercising the renderer.
         const timer = setTimeout(
-          () => reject(new Error("Guide did not open")),
-          4500,
+          () => reject(new Error("Guide did not open within 15 seconds")),
+          15000,
         );
         win.once("show", () => {
           clearTimeout(timer);
