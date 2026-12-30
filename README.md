@@ -26,10 +26,11 @@ The static landing page and documentation site live in [`site/`](site/). They us
 
 - Landing page: [supaplane.github.io/supahand](https://supaplane.github.io/supahand/)
 - Docs: [supaplane.github.io/supahand/docs](https://supaplane.github.io/supahand/docs/)
+- Trust pages: [Privacy](https://supaplane.github.io/supahand/privacy/), [Terms](https://supaplane.github.io/supahand/terms/), [Security](https://supaplane.github.io/supahand/security/), [Accessibility](https://supaplane.github.io/supahand/accessibility/), [Credits & licences](https://supaplane.github.io/supahand/credits/)
 - Preview locally: open `site/index.html` or run `python3 -m http.server --directory site`
 - Verify local links, assets and Fold token sync: `node scripts/check-site.mjs`
 
-The practice GIF, light/dark screenshots and social card are synthetic captures of the offline practice window. No microphone, screen recording or accessibility permission is used to produce them.
+The site uses one shared overlapping-hands mark across every page, a live/clickable synthetic practice-window demo, a looping GIF with a pause control and reduced-motion still fallback, and no analytics cookies. The practice GIF, light/dark screenshots and social card are synthetic captures of the offline practice window. No microphone, screen recording or accessibility permission is used to produce them.
 
 ## Fold design system
 

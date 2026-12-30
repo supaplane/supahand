@@ -16,7 +16,13 @@ if (!existsSync(siteTokens)) {
 
 for (const asset of [
   "index.html",
+  "404.html",
   "docs/index.html",
+  "privacy/index.html",
+  "security/index.html",
+  "terms/index.html",
+  "accessibility/index.html",
+  "credits/index.html",
   "assets/site.css",
   "assets/site.js",
   "assets/favicon.svg",
@@ -41,6 +47,9 @@ let checkedLinks = 0;
 const files = htmlFiles(site);
 for (const file of files) {
   const html = readFileSync(file, "utf8");
+  if (!html.includes('id="hands-mark"') || !html.includes('href="#hands-mark"')) {
+    errors.push(`${file.replace(`${site}/`, "")}: shared hands-mark symbol/use missing`);
+  }
   for (const match of html.matchAll(/(?:href|src)=["']([^"']+)["']/g)) {
     const raw = match[1];
     if (/^(?:https?:|mailto:|data:|javascript:|#)/i.test(raw)) continue;
@@ -54,7 +63,7 @@ for (const file of files) {
   }
 }
 
-const expectedPages = 2;
+const expectedPages = 8;
 if (files.length < expectedPages) {
   errors.push(`Expected at least ${expectedPages} HTML pages, found ${files.length}`);
 }

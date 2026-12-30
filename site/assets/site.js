@@ -19,7 +19,6 @@
       const nextLabel =
         next === "light" ? "Switch to dark theme" : "Switch to light theme";
       themeButton.setAttribute("aria-label", nextLabel);
-      themeButton.setAttribute("title", nextLabel);
     }
     if (themeMeta) {
       themeMeta.setAttribute("content", next === "light" ? "#f5f0e8" : "#121212");
@@ -49,9 +48,34 @@
 
   const demo = document.querySelector("[data-demo]");
   const replayButton = document.querySelector("[data-replay-demo]");
+  const demoStatus = document.querySelector("[data-demo-status]");
+  const commandButtons = [...document.querySelectorAll("[data-demo-command]")];
+  const guideCommand = demo?.querySelector(".demo-guide-command");
+  const ring = demo?.querySelector(".ink-ring");
+  const box = demo?.querySelector(".ink-box");
+  const arrow = demo?.querySelector(".ink-arrow");
+  const arrowhead = demo?.querySelector(".ink-arrowhead");
+  const label = demo?.querySelector(".ink-label");
+  const labelText = label?.querySelector("text");
+  const saveButton = demo?.querySelector(".demo-save-button");
 
-  function playDemo() {
-    if (!demo) return;
+  const paths = {
+    save: {
+      shaft: "M474 200C550 196 606 152 614 92",
+      head: "M602 104L614 88L628 102",
+      labelX: 0,
+    },
+    search: {
+      shaft: "M474 200C530 196 560 152 512 92",
+      head: "M500 104L512 88L526 102",
+      labelX: -102,
+    },
+  };
+
+  let currentCommand = "circle";
+
+  function playInk() {
+    if (!demo || currentCommand === "clear") return;
     if (reducedMotion.matches) {
       demo.classList.add("is-playing");
       return;
@@ -61,10 +85,107 @@
     demo.classList.add("is-playing");
   }
 
+  function setDemoCommand(command, { animate = true } = {}) {
+    if (!demo) return;
+    currentCommand =
+      command === "clear"
+        ? "clear"
+        : ["circle", "arrow", "box"].includes(command)
+          ? command
+          : "circle";
+
+    commandButtons.forEach((button) => {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.demoCommand === currentCommand),
+      );
+    });
+
+    demo.classList.remove("is-cleared");
+
+    if (currentCommand === "clear") {
+      demo.classList.remove("is-playing");
+      demo.classList.add("is-cleared");
+      if (guideCommand) guideCommand.textContent = "Clear";
+      if (demoStatus) demoStatus.textContent = "Ink cleared.";
+      return;
+    }
+
+    const isCircle = currentCommand === "circle";
+    const isBox = currentCommand === "box";
+    const target = isCircle ? "Save" : "Search";
+    const route = isCircle ? paths.save : paths.search;
+
+    if (guideCommand) {
+      guideCommand.textContent = `${isBox ? "Box" : isCircle ? "Circle" : "Arrow"} ${target}`;
+    }
+    if (ring) ring.style.display = isCircle ? "" : "none";
+    if (box) box.style.display = isBox ? "inline" : "none";
+    if (arrow) arrow.setAttribute("d", route.shaft);
+    if (arrowhead) arrowhead.setAttribute("d", route.head);
+    if (labelText) labelText.textContent = target;
+    if (label) label.setAttribute("transform", `translate(${route.labelX} 0)`);
+    if (demoStatus) {
+      demoStatus.textContent = isCircle
+        ? "Click Save through the ring."
+        : isBox
+          ? "Boxed Search."
+          : "The arrow points to Search.";
+    }
+    if (animate) playInk();
+    else demo.classList.add("is-playing");
+  }
+
+  commandButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      setDemoCommand(button.dataset.demoCommand);
+    });
+  });
+
+  replayButton?.addEventListener("click", () => {
+    setDemoCommand(currentCommand === "clear" ? "circle" : currentCommand);
+  });
+
+  function saveThroughInk() {
+    if (!demo || currentCommand === "clear") return;
+    if (demoStatus) demoStatus.textContent = "Notes saved.";
+  }
+
+  saveButton?.addEventListener("click", saveThroughInk);
+  saveButton?.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    saveThroughInk();
+  });
+
   if (demo) {
-    if (reducedMotion.matches) demo.classList.add("is-playing");
-    else window.setTimeout(playDemo, 320);
-    replayButton?.addEventListener("click", playDemo);
+    if (reducedMotion.matches) setDemoCommand("circle", { animate: false });
+    else window.setTimeout(() => setDemoCommand("circle"), 320);
+  }
+
+  const previewImage = document.querySelector("[data-preview-image]");
+  const previewToggle = document.querySelector("[data-preview-toggle]");
+  let previewPaused = false;
+
+  function setPreviewPaused(paused) {
+    previewPaused = paused;
+    if (!previewImage) return;
+    previewImage.src = paused
+      ? previewImage.dataset.still
+      : previewImage.dataset.animated;
+    if (previewToggle) {
+      previewToggle.setAttribute("aria-pressed", String(paused));
+      previewToggle.textContent = paused ? "Play preview" : "Pause preview";
+    }
+  }
+
+  previewToggle?.addEventListener("click", () => {
+    setPreviewPaused(!previewPaused);
+  });
+
+  if (previewImage && reducedMotion.matches) {
+    setPreviewPaused(true);
+    if (previewToggle) previewToggle.hidden = true;
   }
 
   const revealNodes = [...document.querySelectorAll("[data-reveal]")];
@@ -86,8 +207,21 @@
     }
   }
 
+  document.addEventListener("focusin", (event) => {
+    const reveal = event.target.closest?.("[data-reveal]");
+    if (reveal) reveal.classList.add("is-visible");
+  });
+
+  const liveRegion = document.createElement("span");
+  liveRegion.className = "sr-only";
+  liveRegion.setAttribute("role", "status");
+  liveRegion.setAttribute("aria-live", "polite");
+  document.body.append(liveRegion);
+
   document.querySelectorAll("[data-copy]").forEach((button) => {
-    const original = button.textContent.trim();
+    const originalText = button.textContent.trim();
+    const originalLabel =
+      button.getAttribute("aria-label") || `Copy ${originalText.toLowerCase()}`;
     let resetTimer = 0;
     button.addEventListener("click", async () => {
       const wrap = button.closest(".code-wrap");
@@ -117,9 +251,19 @@
       }
       button.textContent = copied ? "Copied" : "Select";
       button.classList.toggle("copied", copied);
+      button.setAttribute(
+        "aria-label",
+        copied
+          ? `${originalLabel} — copied`
+          : "Copy failed. Select the command and copy it manually.",
+      );
+      liveRegion.textContent = copied
+        ? "Copied to clipboard."
+        : "Copy failed. Select the command and copy it manually.";
       window.clearTimeout(resetTimer);
       resetTimer = window.setTimeout(() => {
-        button.textContent = original;
+        button.textContent = originalText;
+        button.setAttribute("aria-label", originalLabel);
         button.classList.remove("copied");
       }, 1800);
     });
@@ -136,7 +280,7 @@
     );
     const setActive = (id) => {
       links.forEach((link, key) => {
-        if (key === id) link.setAttribute("aria-current", "true");
+        if (key === id) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       });
     };

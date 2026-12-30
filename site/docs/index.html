@@ -18,22 +18,27 @@
     <script src="../assets/site.js" defer></script>
   </head>
   <body>
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id="hands-seam" maskUnits="userSpaceOnUse" x="-16" y="-16" width="78" height="72">
+          <rect x="-16" y="-16" width="78" height="72" fill="white" />
+          <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" stroke="black" stroke-width="4" fill="black" />
+        </mask>
+        <symbol id="hands-mark" viewBox="0 0 46 40">
+          <g mask="url(#hands-seam)">
+            <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)" />
+          </g>
+          <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" />
+        </symbol>
+      </defs>
+    </svg>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="wrap nav-inner">
+      <div class="nav-inner">
         <a class="brand" href="../index.html" aria-label="Supahand home">
           <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
-            <defs>
-              <mask id="hand-seam-docs-nav" maskUnits="userSpaceOnUse" x="-16" y="-16" width="78" height="72">
-                <rect x="-16" y="-16" width="78" height="72" fill="white" />
-                <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" stroke="black" stroke-width="4" fill="black" />
-              </mask>
-            </defs>
-            <g mask="url(#hand-seam-docs-nav)">
-              <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)" />
-            </g>
-            <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" />
+            <use href="#hands-mark" />
           </svg>
           <span>Supahand</span>
         </a>
@@ -45,7 +50,7 @@
             <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
             <li><a class="nav-cta" href="../index.html#install">Install</a></li>
             <li>
-              <button class="icon-button" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+              <button class="icon-button" type="button" data-theme-toggle aria-label="Switch to light theme">
                 <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
                   <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z" />
                 </svg>
@@ -62,23 +67,32 @@
     <main id="main">
       <div class="docs-hero">
         <div class="wrap">
-          <p class="eyebrow">Documentation · December 2026 preview</p>
-          <h1>Supahand docs</h1>
-          <p class="lead">
-            Run the offline practice window, learn what each command draws, and read the
-            boundaries before observation, speech and acting arrive.
-          </p>
+          <div class="docs-hero-copy">
+            <p class="eyebrow">Documentation · December 2026 preview</p>
+            <h1>Supahand docs</h1>
+            <p class="lead">
+              Run the offline practice window, learn what each command draws, and read the
+              boundaries before observation, speech and acting arrive.
+            </p>
+          </div>
+          <div class="docs-emblem" aria-hidden="true">
+            <svg viewBox="0 0 46 40"><use href="#hands-mark" /></svg>
+          </div>
         </div>
       </div>
 
       <div class="wrap docs-layout">
         <aside class="docs-sidebar">
+          <div class="sidebar-brand">
+            <svg viewBox="0 0 46 40" aria-hidden="true"><use href="#hands-mark" /></svg>
+            <span>Fold docs</span>
+          </div>
           <nav aria-label="On this page" data-doc-nav>
             <p class="sidebar-label">On this page</p>
             <ul>
               <li><a href="#start">Quickstart</a></li>
               <li><a href="#guide">Using Guide</a></li>
-              <li><a href="#privacy">Privacy &amp; permissions</a></li>
+              <li><a href="#permissions">Permissions</a></li>
               <li><a href="#design">Fold design</a></li>
               <li><a href="#architecture">Architecture</a></li>
               <li><a href="#validation">Validation</a></li>
@@ -187,7 +201,7 @@ bun run proof:design</code></pre>
               Each command combines a drawing verb with a target in the practice window, either
               <code>Save</code> or <code>Search</code>.
             </p>
-            <div class="table-wrap">
+            <div class="table-wrap" role="region" aria-label="Practice commands" tabindex="0">
               <table>
                 <thead>
                   <tr>
@@ -217,16 +231,16 @@ bun run proof:design</code></pre>
             </ul>
           </section>
 
-          <section class="doc-section" id="privacy" data-doc-section>
+          <section class="doc-section" id="permissions" data-doc-section>
             <p class="kicker">03 · Boundaries</p>
-            <h2>Privacy &amp; permissions</h2>
+            <h2>Permissions &amp; privacy</h2>
             <p>
               Observation, explanation and acting are separate capabilities. The practice window
               is deliberately permission-free; every later capability adds a visible, independent
               grant.
             </p>
 
-            <div class="table-wrap">
+            <div class="table-wrap" role="region" aria-label="Permissions and privacy" tabindex="0">
               <table>
                 <thead>
                   <tr>
@@ -336,7 +350,7 @@ bun run proof:design</code></pre>
             </div>
 
             <h3>Platform contract</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" role="region" aria-label="Platform contract" tabindex="0">
               <table>
                 <thead>
                   <tr>
@@ -376,7 +390,7 @@ bun run proof:design</code></pre>
               acceptance gate.
             </p>
 
-            <div class="table-wrap">
+            <div class="table-wrap" role="region" aria-label="Validation coverage" tabindex="0">
               <table>
                 <thead>
                   <tr>
@@ -406,8 +420,8 @@ bun run proof:design</code></pre>
 
             <h3>Current coverage</h3>
             <p>
-              The offline practice window is verified locally with synthetic fixtures on macOS,
-              Windows and Linux CI. Native observation, capture, speech and per-platform overlay
+              The offline practice window is exercised on macOS, Windows and Linux CI with
+              synthetic fixtures. Native observation, capture, speech and per-platform overlay
               behaviour remain planned until demonstrated on each target platform.
             </p>
             <p>
@@ -415,6 +429,11 @@ bun run proof:design</code></pre>
               for latency budgets, coordinate accuracy, permission tests and evidence hygiene.
             </p>
           </section>
+
+          <div class="colophon">
+            <svg viewBox="0 0 46 40" aria-hidden="true"><use href="#hands-mark" /></svg>
+            <span>Guide draws · You decide</span>
+          </div>
 
           <div class="doc-footer-nav">
             <a href="../index.html">← Back to landing</a>
@@ -425,36 +444,57 @@ bun run proof:design</code></pre>
     </main>
 
     <footer class="site-footer">
-      <div class="wrap footer-grid">
-        <div>
-          <a class="footer-brand" href="../index.html">
-            <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
-              <defs>
-                <mask id="hand-seam-docs-footer" maskUnits="userSpaceOnUse" x="-16" y="-16" width="78" height="72">
-                  <rect x="-16" y="-16" width="78" height="72" fill="white" />
-                  <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" stroke="black" stroke-width="4" fill="black" />
-                </mask>
-              </defs>
-              <g mask="url(#hand-seam-docs-footer)">
-                <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)" />
-              </g>
-              <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" />
-            </svg>
-            Supahand
-          </a>
-          <p class="footer-note">
-            A local-first desktop guide. Built in the open with the Fold design system; Guide
-            draws, you decide.
-          </p>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a class="footer-brand" href="../index.html">
+              <svg class="brand-mark" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
+                <use href="#hands-mark" />
+              </svg>
+              Supahand
+            </a>
+            <p class="footer-note">
+              Local-first desktop guide. Guide draws; your keyboard and mouse stay yours.
+            </p>
+            <span class="footer-status">Preview build · offline practice window</span>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <p class="footer-heading">Product</p>
+            <ul class="footer-links">
+              <li><a href="../index.html#practice">Practice window</a></li>
+              <li><a href="../index.html#install">Install preview</a></li>
+              <li><a href="#design">Fold design</a></li>
+              <li><a href="../index.html#faq">FAQ</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Docs and source">
+            <p class="footer-heading">Docs &amp; source</p>
+            <ul class="footer-links">
+              <li><a href="#start">Quickstart</a></li>
+              <li><a href="#guide">Using Guide</a></li>
+              <li><a href="#architecture">Architecture</a></li>
+              <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/supaplane/supahand/issues" rel="noopener">Issue board</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Trust and policies">
+            <p class="footer-heading">Trust &amp; policies</p>
+            <ul class="footer-links">
+              <li><a href="../privacy/index.html">Privacy</a></li>
+              <li><a href="../security/index.html">Security</a></li>
+              <li><a href="../terms/index.html">Terms</a></li>
+              <li><a href="../accessibility/index.html">Accessibility</a></li>
+              <li><a href="../credits/index.html">Credits &amp; licences</a></li>
+            </ul>
+          </nav>
+          <div class="footer-mark" aria-hidden="true">
+            <svg viewBox="0 0 46 40"><use href="#hands-mark" /></svg>
+          </div>
         </div>
-        <ul class="footer-links">
-          <li><a href="../index.html#practice">Practice</a></li>
-          <li><a href="../index.html#install">Install</a></li>
-          <li><a href="#design">Fold</a></li>
-          <li><a href="../index.html#faq">FAQ</a></li>
-          <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
-          <li><a href="https://github.com/supaplane/supahand/issues" rel="noopener">Issues</a></li>
-        </ul>
+        <div class="footer-bottom">
+          <span>Supahand preview · Not a signed release</span>
+          <span>No analytics cookies on this site · <a href="#main">Back to top</a></span>
+        </div>
       </div>
     </footer>
   </body>
