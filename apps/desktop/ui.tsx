@@ -3,14 +3,8 @@ import { createRoot } from "react-dom/client";
 import { GuideSession } from "../../packages/session";
 import type { Mark } from "../../packages/protocol";
 import { Ink } from "../../packages/ink";
-import {
-  Button,
-  Field,
-  Keycap,
-  Status,
-  ThemeButton,
-  Wordmark,
-} from "../../design";
+import { Button, Status } from "../../design";
+import { GuideBar } from "./GuideBar";
 import { Sketch } from "../../design/Sketch";
 import "./ui.css";
 
@@ -74,43 +68,60 @@ function draw(command: string, surface: HTMLElement): Mark[] {
       return [outline, curve, label];
   }
 }
+function describe(command: string) {
+  const [kind, name] = command.toLowerCase().split(" ");
+  const target = name === "save" ? "Save" : "Search";
+  switch (kind) {
+    case "arrow":
+      return "The arrow points to " + target + ".";
+    case "box":
+      return "Boxed " + target + ".";
+    case "highlight":
+      return "Highlighted " + target + ".";
+    case "step":
+      return "Marked " + target + " as step 1.";
+    case "label":
+      return "Labelled " + target + ".";
+    case "path":
+      return "Drew a path to " + target + ".";
+    default:
+      return "Click " + target + " through the circle.";
+  }
+}
+
 function App() {
-  const [error, setError] = useState("");
-  const [command, setCommand] = useState("Circle Save");
+  const [presented, setPresented] = useState<string>();
   const [marks, setMarks] = useState<Mark[]>([]);
-  const [status, setStatus] = useState("Ready to guide.");
+  const [status, setStatus] = useState("");
   const [fixture, setFixture] = useState("Practice notes");
   const watchdog = useRef<number>(0);
   const surface = useRef<HTMLElement>(null);
   const [history, setHistory] = useState<Turn[]>([]);
   const turn = history.at(-1);
   function clear() {
-    setError("");
+    setPresented(undefined);
     guide.cancel();
     setMarks([]);
     setHistory([]);
     setStatus("Ink cleared.");
   }
   useEffect(() => {
-    function key(e: KeyboardEvent) {
-      if (e.key === "Escape") clear();
+    function resize() {
+      if (turn) clear();
     }
-    window.addEventListener("keydown", key);
-    window.addEventListener("resize", clear);
-    return () => {
-      window.removeEventListener("keydown", key);
-      window.removeEventListener("resize", clear);
-    };
-  }, []);
+    window.addEventListener("resize", resize);
+    return () => window.removeEventListener("resize", resize);
+  }, [turn]);
   useLayoutEffect(() => {
     guide.cancel();
     setMarks([]);
     if (!turn) return;
     const epoch = guide.epoch,
       revision = guide.revision + 1;
+    setPresented(undefined);
     setStatus("Drawing…");
     const expiry = setTimeout(clear, Math.max(0, turn.expires - Date.now()));
-    const job = setTimeout(() => {
+    const job = requestAnimationFrame(() => {
       if (epoch !== guide.epoch) return;
       const batch = draw(turn.command, surface.current!);
       if (
@@ -124,7 +135,7 @@ function App() {
       )
         setMarks(batch);
       else setStatus("Could not draw. Try again.");
-    }, 180);
+    });
     watchdog.current = window.setTimeout(() => {
       if (epoch === guide.epoch) {
         guide.cancel();
@@ -133,13 +144,13 @@ function App() {
       }
     }, 2000);
     return () => {
-      clearTimeout(job);
+      cancelAnimationFrame(job);
       clearTimeout(expiry);
       clearTimeout(watchdog.current);
     };
   }, [turn]);
   useLayoutEffect(() => {
-    if (!marks.length) return;
+    if (!marks.length || !turn) return;
     const epoch = guide.epoch,
       revision = guide.revision;
     let frame = requestAnimationFrame(() => {
@@ -154,7 +165,8 @@ function App() {
           })
         ) {
           clearTimeout(watchdog.current);
-          setStatus("Presented · " + turn?.command);
+          setPresented(turn.command);
+          setStatus(describe(turn.command));
         }
       });
     });
@@ -167,34 +179,38 @@ function App() {
     if (previous.length) setHistory(previous);
     else clear();
   }
-  function submit() {
-    setError("");
-    const value = command.trim();
-    if (/^clear$/i.test(value)) return clear();
-    if (/^undo$/i.test(value)) return undo();
-    if (!commands.test(value)) {
-      setError("Try “Circle Save” or “Box Search”.");
-      return;
-    }
-    setHistory([
-      ...history.slice(-19),
-      { command: value, expires: Date.now() + 30000 },
-    ]);
+  function submit(value: string) {
+    if (/^clear$/i.test(value)) clear();
+    else if (/^undo$/i.test(value)) undo();
+    else if (!commands.test(value)) return false;
+    else
+      setHistory([
+        ...history.slice(-19),
+        { command: value, expires: Date.now() + 30000 },
+      ]);
+    return true;
   }
   return (
     <main>
-      <header>
-        <Wordmark />
-        <span className="mode">Guide</span>
-        <Status tone="success">Offline</Status>
-        <ThemeButton />
-      </header>
+      <GuideBar
+        active={Boolean(turn)}
+        canUndo={history.length > 1}
+        presented={presented}
+        status={status}
+        submit={submit}
+        undo={undo}
+        clear={clear}
+      />
       <section ref={surface} aria-label="Practice window">
         <nav aria-label="Practice controls">
           <Button
             icon="search"
             id="search"
-            onClick={() => setFixture("Search opened")}
+            onClick={() => {
+              setFixture("Search opened");
+              if (presented?.toLowerCase().endsWith(" search"))
+                setStatus("Search is open.");
+            }}
           >
             Search
           </Button>
@@ -202,7 +218,11 @@ function App() {
           <Button
             icon="save"
             id="save"
-            onClick={() => setFixture("Notes saved")}
+            onClick={() => {
+              setFixture("Notes saved");
+              if (presented?.toLowerCase() === "circle save")
+                setStatus("Saved. Try Arrow Search.");
+            }}
           >
             Save
           </Button>
@@ -218,39 +238,9 @@ function App() {
         </article>
         <Ink marks={marks} />
       </section>
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          submit();
-        }}
-      >
-        <Field
-          id="command"
-          label="Guide command"
-          autoFocus
-          maxLength={64}
-          value={command}
-          onChange={(event) => {
-            setError("");
-            setCommand(event.target.value);
-          }}
-          error={error}
-          hint="Try Circle Save, Arrow Search or Box Save. Ink lasts 30 seconds."
-          action={
-            <Button type="submit" variant="primary" icon="draw">
-              Draw
-            </Button>
-          }
-        />
-      </form>
       <footer>
-        <output>{status}</output>
-        <Button variant="quiet" icon="undo" disabled={!turn} onClick={undo}>
-          Undo
-        </Button>
-        <Button icon="clear" onClick={clear}>
-          Clear ink <Keycap>Esc</Keycap>
-        </Button>
+        <Status tone="success">Offline</Status>
+        <span>Only this practice note is visible to Guide.</span>
       </footer>
     </main>
   );

@@ -1,8 +1,9 @@
-import { useState, type ComponentProps, type ReactNode } from "react";
+import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import "./fold.css";
 import "./components.css";
 
 const glyphs = {
+  options: "M4 12h.1M12 12h.1M20 12h.1",
   sun: "M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0",
   moon: "M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z",
   search: "M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M15 15l6 6",
@@ -28,7 +29,7 @@ export function Icon({ name }: { name: keyof typeof glyphs }) {
         d={glyphs[name]}
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth={name === "options" ? 3.6 : 1.8}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -36,16 +37,51 @@ export function Icon({ name }: { name: keyof typeof glyphs }) {
   );
 }
 
+// A negative-space seam keeps the two palms legible on any surface.
+const palm =
+  "M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z";
+
+export function Hands() {
+  const seam = useId();
+  return (
+    <svg
+      className="fold-hands"
+      viewBox="0 0 46 40"
+      aria-hidden="true"
+      focusable="false"
+      fill="currentColor"
+    >
+      <defs>
+        <mask
+          id={seam}
+          maskUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="46"
+          height="40"
+        >
+          <rect width="46" height="40" fill="white" />
+          <path
+            d={palm}
+            transform="translate(17 8)"
+            stroke="black"
+            strokeWidth="4"
+            fill="black"
+          />
+        </mask>
+      </defs>
+      <g mask={`url(#${seam})`}>
+        <path d={palm} transform="translate(29 0) scale(-1 1)" />
+      </g>
+      <path d={palm} transform="translate(17 8)" />
+    </svg>
+  );
+}
+
 export function Wordmark() {
   return (
     <strong className="fold-brand">
-      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <path
-          fill="currentColor"
-          d="M6 16V7a1.8 1.8 0 0 1 3.6 0v7.2a.7.7 0 0 0 1.4 0V3.8a1.9 1.9 0 0 1 3.8 0v9.4a.7.7 0 0 0 1.4 0V2.7a1.9 1.9 0 0 1 3.8 0v10.5a.7.7 0 0 0 1.4 0V5.8a1.8 1.8 0 0 1 3.6 0v12.4l3.2-3a2 2 0 0 1 3 2.6l-6.9 9.4C22.6 29.5 20 31 16 31 10 31 6 26.5 6 21z"
-          transform="translate(-2 0)"
-        />
-      </svg>
+      <Hands />
       Supahand
     </strong>
   );
@@ -124,7 +160,7 @@ export function Field({
           {...props}
           id={id}
           aria-invalid={error ? true : undefined}
-          aria-describedby={feedback ? id + "-help" : undefined}
+          aria-describedby={feedback ? id + "-help" : props["aria-describedby"]}
         />
         {action}
       </div>

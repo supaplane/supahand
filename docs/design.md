@@ -29,7 +29,7 @@ import { Button, Field } from "../../design";
 | `Field` | Requires a unique id and visible label. A supplied error replaces the hint, sets the invalid state and announces the message. |
 | `Status` | Pairs visible text with a neutral, live, success or error dot. Use an enclosing live region for changes that need announcing. |
 | `Keycap` | Shows a shortcut. The host owns the key handler. |
-| `Icon`, `Wordmark` | Decorative SVGs inherit colour. Keep a visible action name beside each icon. |
+| `Icon`, `Hands`, `Wordmark` | Decorative SVGs inherit colour. Keep a visible action name beside each icon. |
 | `ThemeButton` | Switches the document between explicit light and dark themes. A separate subtree can follow the system with `data-theme="system"`. |
 | [`Ink`](../packages/ink/index.tsx) | The SVG ignores pointer input. Guide uses measured CSS pixels. The catalogue supplies a view box to scale ink and the sketch together. |
 
@@ -39,18 +39,13 @@ Set `data-theme="dark"` or `data-theme="light"` on the root or on a local previe
 
 The specifications below describe the visual language and planned interactions. Guide currently draws temporary marks in the practice window. The path in the catalogue uses fixed points. Manual pressure input, external window tracking, additional modes and gestures are future work. The timing values below are design targets.
 
-## Thesis
+## First use
 
-> The hand is the instrument. Ink is how it thinks out loud.
+Keep one command bar at the top centre of the practice window. A person can press Enter immediately to circle Save. Wait for the ink acknowledgement before prompting the person to click through the ring. Show Undo when there is an earlier command and keep Clear ink available during a turn.
 
-Concretely:
+The overlapping hands minimise and reopen the bar. Minimising keeps the marks visible. Escape cancels drawing and removes the marks. Cmd+K or Ctrl+K toggles the bar while the window is active. Examples, the theme switch and replay live under Guide options.
 
-- The hand is always the same hand. One open-palm silhouette, one gesture language, one ink line.
-- Work rides under the hand, never on top of it. Files, canvases, and sessions stay in their own colours; the hand and its ink sit in a clear layer above them.
-- State (pointing, grabbing, drawing, resting) is expressed by the hand's posture and the ink's behaviour. Never by recolouring the hand.
-- A clean desktop with one ink stroke is the default. Density of ink expresses how hard someone is thinking, not how decorated the surface is.
-
-This is also the interaction metaphor. The primary surface is a desktop you can reach into. You read what is happening by following the hand and reading the ink trail, not by hunting through panels.
+Skip and the first acknowledged annotation set one local completion flag. Never store commands or observed content with it. If storage fails, keep the practice window usable. Leave microphone, screen and model setup out of this first interaction.
 
 ## Voice
 
@@ -67,22 +62,15 @@ Avoid hand puns in UI chrome. The metaphor carries itself; the words stay litera
 
 ## Marks
 
-Three marks are locked. They are roles, not alternatives.
+Use the [Hands component](../design/index.tsx) everywhere the Supahand symbol appears. Two open palms overlap diagonally. The front palm sits lower and to the right, separated by a narrow cut-out. Keep both thumbs visible at small sizes.
 
-| Mark | Role | Where it lives | Treatment |
-| --- | --- | --- | --- |
-| Open hand, flat mono silhouette | Structure | Favicon, 16–32 px, window chrome, light docs | `ink` on light, `paper-white` on dark. Only. |
-| Open hand, flat app tile | Product | Dock / taskbar icon, app launcher, dark UI chrome | `paper-100` / `paper-200` / `paper-300` facets on `charcoal-800`. No gradients. |
-| Open hand, cream still | Soul | Marketing, hero, onboarding empty states | Same paper hues plus grain and a soft warm shadow. No glow. |
+| Use | Treatment |
+| --- | --- |
+| Guide bar and wordmark | Use a 32 px monochrome mark in paper white on dark surfaces and ink on light surfaces. Give the button at least 44 px of space. |
+| App tile | Keep the overlapping silhouette and paper facets on a charcoal background. |
+| Large illustrations | Use the same silhouette, a soft shadow and paper shades. |
 
-Mark hierarchy, smallest to largest: mono → app tile → cream still.
-
-Rules:
-
-- Never tint the mono mark. It is `ink` or `paper-white`. Only.
-- Never outline, rotate, or mirror the hand to mean a different state. Posture changes; the silhouette's construction does not.
-- The wordmark "Supahand" sits beside the mono mark in product chrome, or alone with the app tile in launchers. Medium weight, slightly tight tracking, sentence case: "Supahand", not "SUPAHAND" or "supahand".
-- Reserve a margin of half the mark's width on every side. No text, edge, or ink stroke enters it in brand contexts. Live ink on the canvas may pass under the mark in product use; it never repaints it.
+Keep the mark still and retain the gap between the palms. Put status beside the mark. The wordmark reads “Supahand” in sentence case.
 
 ## Palette
 
@@ -132,7 +120,7 @@ Geometric sans for product UI. Mono for logs, code, and ink annotations rendered
 | Role | Family | Weight |
 | --- | --- | --- |
 | Product UI | Inter | 400 / 500 / 600 |
-| Wordmark | Inter | 500, −1% tracking |
+| Wordmark | Inter | 600, −1% tracking |
 | Logs / code / timestamps | JetBrains Mono | 400 / 500 |
 
 Handwritten input is the user's ink, rendered as strokes (see Live ink). Supahand never fakes handwriting with a script font in UI chrome.

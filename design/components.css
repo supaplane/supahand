@@ -14,9 +14,10 @@
   letter-spacing: var(--fold-letter-spacing-tight);
   color: var(--fold-text-primary);
 }
-.fold-brand svg {
-  width: 24px;
-  height: 24px;
+.fold-hands {
+  width: 32px;
+  height: auto;
+  flex: none;
   color: var(--hand-mark-color);
 }
 .fold-icon {
