@@ -1,0 +1,237 @@
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
+import { createRoot } from "react-dom/client";
+import { GuideSession } from "../../packages/session";
+import type { Mark } from "../../packages/protocol";
+import { Ink } from "../../packages/ink";
+import "../../design/fold.css";
+import "./ui.css";
+
+const commands =
+  /^(circle|box|highlight|label|arrow|step|path|show) (save|search)$/i;
+type Turn = { command: string; expires: number };
+const guide = new GuideSession();
+function draw(command: string, surface: HTMLElement): Mark[] {
+  const [kind, name] = command.toLowerCase().split(" ");
+  const base = surface.getBoundingClientRect();
+  const target = surface.querySelector("#" + name)!.getBoundingClientRect();
+  const x = target.left - base.left + target.width / 2,
+    y = target.top - base.top + target.height / 2;
+  const direction = name === "save" ? -1 : 1;
+  const label: Mark = {
+    id: "caption",
+    kind: "label",
+    text: name === "save" ? "Save" : "Search",
+    x: x + direction * 186,
+    y: y + 80,
+  };
+  const curve: Mark = {
+    id: "curve",
+    kind: kind === "path" ? "path" : "arrow",
+    points: [
+      { x: x + direction * 144, y: y + 80 },
+      { x: x + direction * 30, y: y + 96 },
+      { x, y: y + 42 },
+    ],
+  };
+  const outline: Mark = {
+    id: "outline",
+    kind: kind === "box" ? "box" : "ring",
+    x: x - target.width / 2 - 12,
+    y: y - 33,
+    width: target.width + 24,
+    height: 66,
+  };
+  switch (kind) {
+    case "step":
+      return [{ id: "step", kind: "step", x, y: y + 62, number: 1 }];
+    case "label":
+      return [{ ...label, x, y: y + 62 }];
+    case "highlight":
+      return [
+        {
+          id: "highlight",
+          kind: "highlighter",
+          points: [
+            { x: x - target.width / 2, y },
+            { x: x + target.width / 2, y },
+          ],
+        },
+      ];
+    case "box":
+      return [outline];
+    case "path":
+    case "arrow":
+      return [curve, label];
+    default:
+      return [outline, curve, label];
+  }
+}
+function App() {
+  const [light, setLight] = useState(false);
+  const [command, setCommand] = useState("Circle Save");
+  const [marks, setMarks] = useState<Mark[]>([]);
+  const [status, setStatus] = useState("Ready to guide.");
+  const [fixture, setFixture] = useState("Practice notes");
+  const watchdog = useRef<number>(0);
+  const surface = useRef<HTMLElement>(null);
+  const [history, setHistory] = useState<Turn[]>([]);
+  const turn = history.at(-1);
+  function clear() {
+    guide.cancel();
+    setMarks([]);
+    setHistory([]);
+    setStatus("Ink cleared.");
+  }
+  useEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (e.key === "Escape") clear();
+    }
+    window.addEventListener("keydown", key);
+    window.addEventListener("resize", clear);
+    return () => {
+      window.removeEventListener("keydown", key);
+      window.removeEventListener("resize", clear);
+    };
+  }, []);
+  useLayoutEffect(() => {
+    guide.cancel();
+    setMarks([]);
+    if (!turn) return;
+    const epoch = guide.epoch,
+      revision = guide.revision + 1;
+    setStatus("Drawing…");
+    const expiry = setTimeout(clear, Math.max(0, turn.expires - Date.now()));
+    const job = setTimeout(() => {
+      if (epoch !== guide.epoch) return;
+      const batch = draw(turn.command, surface.current!);
+      if (
+        guide.deliver({
+          version: 1,
+          type: "draw",
+          epoch,
+          revision,
+          marks: batch,
+        })
+      )
+        setMarks(batch);
+      else setStatus("Could not draw. Try again.");
+    }, 180);
+    watchdog.current = window.setTimeout(() => {
+      if (epoch === guide.epoch) {
+        guide.cancel();
+        setMarks([]);
+        setStatus("Ink unavailable. Try again.");
+      }
+    }, 2000);
+    return () => {
+      clearTimeout(job);
+      clearTimeout(expiry);
+      clearTimeout(watchdog.current);
+    };
+  }, [turn]);
+  useLayoutEffect(() => {
+    if (!marks.length) return;
+    const epoch = guide.epoch,
+      revision = guide.revision;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        if (
+          guide.deliver({
+            version: 1,
+            type: "ack",
+            epoch,
+            revision,
+            ids: marks.map((m) => m.id),
+          })
+        ) {
+          clearTimeout(watchdog.current);
+          setStatus("Presented · " + turn?.command);
+        }
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [marks]);
+  function undo() {
+    const previous = history
+      .slice(0, -1)
+      .filter((item) => item.expires > Date.now());
+    if (previous.length) setHistory(previous);
+    else clear();
+  }
+  function submit() {
+    const value = command.trim();
+    if (/^clear$/i.test(value)) return clear();
+    if (/^undo$/i.test(value)) return undo();
+    if (!commands.test(value)) {
+      setStatus("Try “Circle Save” or “Box Search”.");
+      return;
+    }
+    setHistory([
+      ...history.slice(-19),
+      { command: value, expires: Date.now() + 30000 },
+    ]);
+  }
+  return (
+    <main>
+      <header>
+        <strong>Supahand</strong>
+        <span>Guide · Offline</span>
+        <button
+          onClick={() => {
+            document.documentElement.dataset.theme = light ? "dark" : "light";
+            setLight(!light);
+          }}
+        >
+          {light ? "Dark" : "Light"} theme
+        </button>
+      </header>
+      <section ref={surface} aria-label="Practice window">
+        <nav>
+          <button id="search" onClick={() => setFixture("Search opened")}>
+            Search
+          </button>
+          <span aria-live="polite">{fixture}</span>
+          <button id="save" onClick={() => setFixture("Notes saved")}>
+            Save
+          </button>
+        </nav>
+        <article>
+          <small>FIELD NOTES &nbsp; / &nbsp; 01</small>
+          <h1>Morning walk</h1>
+          <p>Follow the creek to the old footbridge.</p>
+          <p>Look for wattle along the path.</p>
+        </article>
+        <Ink marks={marks} />
+      </section>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          submit();
+        }}
+      >
+        <label htmlFor="command">Guide command</label>
+        <div>
+          <input
+            autoFocus
+            id="command"
+            maxLength={64}
+            value={command}
+            onChange={(e) => setCommand(e.target.value)}
+          />
+          <button className="primary">Draw</button>
+        </div>
+        <small>
+          Try Circle Save, Arrow Search or Box Save. Ink lasts 30 seconds.
+        </small>
+      </form>
+      <footer>
+        <output>{status}</output>
+        <button disabled={!turn} onClick={undo}>
+          Undo
+        </button>
+        <button onClick={clear}>Clear ink &nbsp; Esc</button>
+      </footer>
+    </main>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);

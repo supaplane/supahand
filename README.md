@@ -2,11 +2,15 @@
 
 Ask a question about the window in front of you. Supahand should draw the answer over the application, leave your keyboard and mouse alone and clear the ink when you press Escape.
 
-This repository contains the design and implementation backlog. No installable build is available yet.
+## Run the offline practice window
 
-## First experience
+Install Bun 1.3.14 and Node.js 22 or later. Run `bun install --frozen-lockfile` and `bun start`. Initial setup downloads dependencies and the desktop runtime. Guide runs locally without permissions.
 
-Open Guide and type "Circle Save and draw a red arrow to Search". Start with a practice window, without an account, microphone or screen access. The first milestone is a visible, correctly placed mark. A successful model response alone does not count.
+Type `Circle Save` and press Enter. Try `Arrow Search` to replace it. Use circle, show, box, arrow, path, highlight, label or step with either control. Undo restores the previous unexpired command. Escape stops drawing and clears the history. Ink lasts 30 seconds and clears on resize.
+
+Run `bun run check`, `bun test` and `bun run build` for the CI checks. On a graphical desktop, `bun run proof` exercises the synthetic window and saves both themes under `.tmp/`. The renderer acknowledges a frame after two animation callbacks. This checks rendering in the practice window only.
+
+## Planned experience
 
 Move to a selected window when ready. Download Parakeet for local speech, hold a shortcut to talk and release to submit. Use local controls first. If a question needs an image, show the selected region and destination before sharing. Act requires a separate grant.
 
@@ -20,6 +24,6 @@ Move to a selected window when ready. Download Parakeet for local speech, hold a
 | Inference and trust | Local and hosted adapters, privacy boundaries and measurement | #13–#16 |
 | Interaction and distribution | Conversation, pen, integrations, approved actions, workflows and packaging | #17–#22 |
 
-See the [architecture](docs/architecture.md), [product brief](docs/product.md) and [task board](https://github.com/echohello-dev/supahand/issues).
+See the [architecture](docs/architecture.md), [product brief](docs/product.md) and [task board](https://github.com/supaplane/supahand/issues).
 
 See the [Fold design](docs/design.md) and [validation plan](docs/validation.md).
