@@ -1,21 +1,51 @@
-# Design
+# Fold design system
 
-Supahand's visual system is the **Fold** system, shared in theme with its sibling projects and voiced for a hand at work. Paper and charcoal. One open hand. Ink that stays live while you think. No recolouring the hand.
+Guide and the [component catalogue](../design/catalogue.tsx) use the same React controls, theme tokens and SVG ink renderer. The catalogue runs locally with a synthetic sketch. It never opens the microphone, reads another window or contacts a provider.
 
-This document is the spec. Tokens live in [`../design/fold.css`](../design/fold.css); this page is the meaning.
+## Try the controls
 
-## Thesis
+After `bun install --frozen-lockfile`, run `bun run design` and open [design/index.html](../design/index.html) in a current browser. Rebuild after editing. Press the theme button to switch between paper and charcoal. Toggle the circle, arrow, label and sample path over the bridge. Edit the label and press Enter to apply it. Submitting an empty label exercises the error state. Escape clears the ink.
 
-> The hand is the instrument. Ink is how it thinks out loud.
+Run `bun run proof:design` on a graphical desktop to exercise the catalogue in Electron. The check measures resolved text and border contrast in both themes, switches a nested system theme, emulates reduced motion and forced colours, and saves screenshots under `.tmp/`. Run `bun run proof` for the actual Guide window, including the compact layout and click-through checks.
 
-Concretely:
+## Use Fold in a renderer
 
-- The hand is always the same hand. One open-palm silhouette, one gesture language, one ink line.
-- Work rides under the hand, never on top of it. Files, canvases, and sessions stay in their own colours; the hand and its ink sit in a clear layer above them.
-- State (pointing, grabbing, drawing, resting) is expressed by the hand's posture and the ink's behaviour. Never by recolouring the hand.
-- A clean desktop with one ink stroke is the default. Density of ink expresses how hard someone is thinking, not how decorated the surface is.
+Import from [design/index.tsx](../design/index.tsx). The entry point loads [tokens](../design/fold.css) followed by [control styles](../design/components.css). Keep application layout in the consuming screen. The renderer uses local font stacks with system fallbacks. It bundles no font files.
 
-This is also the interaction metaphor. The primary surface is a desktop you can reach into. You read what is happening by following the hand and reading the ink trail, not by hunting through panels.
+```tsx
+import { Button, Field } from "../../design";
+
+<Field
+  id="command"
+  label="Guide command"
+  hint="Try Circle Save."
+  action={<Button type="submit" variant="primary" icon="draw">Draw</Button>}
+/>
+```
+
+| Component | Contract |
+| --- | --- |
+| `Button` | Defaults to a secondary, non-submit button. Use `primary`, `quiet` or `danger` for other roles. `busy` disables the action and preserves its label. Use `aria-pressed` for toggles. |
+| `Field` | Requires a unique id and visible label. A supplied error replaces the hint, sets the invalid state and announces the message. |
+| `Status` | Pairs visible text with a neutral, live, success or error dot. Use an enclosing live region for changes that need announcing. |
+| `Keycap` | Shows a shortcut. The host owns the key handler. |
+| `Icon`, `Hands`, `Wordmark` | Decorative SVGs inherit colour. Keep a visible action name beside each icon. |
+| `ThemeButton` | Switches the document between explicit light and dark themes. A separate subtree can follow the system with `data-theme="system"`. |
+| [`Ink`](../packages/ink/index.tsx) | The SVG ignores pointer input. Guide uses measured CSS pixels. The catalogue supplies a view box to scale ink and the sketch together. |
+
+Set `data-theme="dark"` or `data-theme="light"` on the root or on a local preview. Dark is the default. Use semantic properties such as `--fold-bg-panel`, `--fold-text-primary` and `--fold-border-focus` in product styles. Choose `--fold-font-ui` for controls and `--fold-font-mono` for annotations and keys. Keep actionable targets at least 44 px high. Text needs 4.5:1 contrast, control boundaries and focus need 3:1. Use the motion tokens so reduced motion can remove transitions.
+
+## Scope
+
+The specifications below describe the visual language and planned interactions. Guide currently draws temporary marks in the practice window. The path in the catalogue uses fixed points. Manual pressure input, external window tracking, additional modes and gestures are future work. The timing values below are design targets.
+
+## First use
+
+The draggable, frameless command bar starts at the top centre of the display. The native window fits its controls at 360 × 54 logical pixels. Typing replaces the suggested command. Enter or **Try it** opens the small practice panel and circles Save. Wait for the ink acknowledgement before prompting the person to click through the ring. Show Undo when there is an earlier command and keep Clear ink available during a turn.
+
+The overlapping hands shrink the native window to 66 × 54 and restore it on a second click. Folding hides the practice panel and keeps the expiry timer running. Escape cancels drawing and removes the marks. Cmd+K or Ctrl+K toggles the bar while the window is active. Examples, the theme switch and replay live under Guide options.
+
+Skip and the first acknowledged annotation set one local completion flag. Never store commands or observed content with it. If storage fails, keep the practice window usable. Leave microphone, screen and model setup out of this first interaction.
 
 ## Voice
 
@@ -32,22 +62,15 @@ Avoid hand puns in UI chrome. The metaphor carries itself; the words stay litera
 
 ## Marks
 
-Three marks are locked. They are roles, not alternatives.
+Use the [Hands component](../design/index.tsx) everywhere the Supahand symbol appears. Two open palms overlap diagonally. The front palm sits lower and to the right, separated by a narrow cut-out. Keep both thumbs visible at small sizes.
 
-| Mark | Role | Where it lives | Treatment |
-| --- | --- | --- | --- |
-| Open hand, flat mono silhouette | Structure | Favicon, 16–32 px, window chrome, light docs | `ink` on light, `paper-white` on dark. Only. |
-| Open hand, flat app tile | Product | Dock / taskbar icon, app launcher, dark UI chrome | `paper-100` / `paper-200` / `paper-300` facets on `charcoal-800`. No gradients. |
-| Open hand, cream still | Soul | Marketing, hero, onboarding empty states | Same paper hues plus grain and a soft warm shadow. No glow. |
+| Use | Treatment |
+| --- | --- |
+| Guide bar and wordmark | Use a 32 px monochrome mark in paper white on dark surfaces and ink on light surfaces. Give the button at least 44 px of space. |
+| App tile | Keep the overlapping silhouette and paper facets on a charcoal background. |
+| Large illustrations | Use the same silhouette, a soft shadow and paper shades. |
 
-Mark hierarchy, smallest to largest: mono → app tile → cream still.
-
-Rules:
-
-- Never tint the mono mark. It is `ink` or `paper-white`. Only.
-- Never outline, rotate, or mirror the hand to mean a different state. Posture changes; the silhouette's construction does not.
-- The wordmark "Supahand" sits beside the mono mark in product chrome, or alone with the app tile in launchers. Medium weight, slightly tight tracking, sentence case: "Supahand", not "SUPAHAND" or "supahand".
-- Reserve a margin of half the mark's width on every side. No text, edge, or ink stroke enters it in brand contexts. Live ink on the canvas may pass under the mark in product use; it never repaints it.
+Keep the mark still and retain the gap between the palms. Put status beside the mark. The wordmark reads “Supahand” in sentence case.
 
 ## Palette
 
@@ -97,7 +120,7 @@ Geometric sans for product UI. Mono for logs, code, and ink annotations rendered
 | Role | Family | Weight |
 | --- | --- | --- |
 | Product UI | Inter | 400 / 500 / 600 |
-| Wordmark | Inter | 500, −1% tracking |
+| Wordmark | Inter | 600, −1% tracking |
 | Logs / code / timestamps | JetBrains Mono | 400 / 500 |
 
 Handwritten input is the user's ink, rendered as strokes (see Live ink). Supahand never fakes handwriting with a script font in UI chrome.
@@ -195,7 +218,7 @@ Motion is small and paper-like. The hand's motion is reaching, lifting, and sett
 | Control hover / mode switch | Shared control timing, `ease-out` | 120 ms, `--fold-motion-control` |
 | Reach (mode arm) | Pointer posture cross-fades, tip ring scales 0.9 → 1.0 | 120 ms |
 | Lift (grab start) | Object rises 2 px, shadow softens in | 140 ms |
-| Settle (release / set down) | Object eases down, shadow tightens, 1° tilt returns to level | 180 ms, `--fold-motion-cast-settle` |
+| Settle (release / set down) | Object eases down, shadow tightens, 1° tilt returns to level | 180 ms, `--fold-motion-settle` |
 | Land (flick / drop success) | Object travels its arc, then settles | 220 ms |
 | Dry (stroke lift) | Wet edge firms up; width relaxes to resting width | 180 ms |
 | Clear ink | Strokes fade in stroke order, last-drawn first | 160 ms per stroke, capped at 400 ms total |
@@ -209,7 +232,7 @@ The system inverts cleanly.
 - **Dark (default).** `charcoal-*` background, `paper-*` mark, text, and default ink.
 - **Light.** `paper-100` background, `ink` mark and default ink, `charcoal-900` text.
 
-In dark, accent amber is `signal` (`#E8B33D`). In light, use the deeper amber (`#8C6110`) so label and ink contrast stay at least 4.5:1. Ink colours swap per the table above; ink already on a canvas keeps the colour it was drawn with when the theme flips, and new ink uses the new theme's colour.
+Guide redraws temporary marks in the current theme. For saved freehand ink, retain the original colour when changing themes. Use the current theme for new strokes.
 
 ## Components
 
@@ -249,15 +272,3 @@ Components are minimal and rely on token, hand, and ink primitives.
 - Spinning logos, shimmer on the mark, pulsing pointers, or gesture feedback that moves on its own.
 - Drop shadows under the brand mark in product chrome (shadows belong to lifted objects and premium stills).
 - Tailwind palette defaults. Use the tokens in [`fold.css`](../design/fold.css), exported as CSS custom properties and theme keys.
-
-## Implementation
-
-Tokens: [`../design/fold.css`](../design/fold.css) is the source. Import it once at the app root and map the `--fold-*` and `--ink-*` custom properties into the framework theme; components consume tokens by role, never raw hex.
-
-- Choose tokens by role so the same component renders in light and dark.
-- Store ink as vector stroke data (points, pressure, timestamp, anchor, colour token) beside the surface it annotates, never flattened into the surface's own content.
-- Honour `prefers-reduced-motion`, keep pointer-to-pixel latency under one frame, and give every gesture a labelled non-gesture equivalent.
-
-## Cross-references
-
-- [`../design/fold.css`](../design/fold.css) — Fold + live-ink tokens (hex, spacing, radii, motion).

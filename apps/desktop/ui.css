@@ -3,134 +3,181 @@
 }
 body {
   margin: 0;
-  background: var(--fold-bg-app);
+  overflow: hidden;
   color: var(--fold-text-primary);
-  font:
-    16px/1.5 Inter,
-    system-ui,
-    sans-serif;
+  font: var(--fold-font-size-label)/var(--fold-line-height-control)
+    var(--fold-font-ui);
+}
+#root {
+  width: max-content;
 }
 main {
-  max-width: 980px;
-  margin: auto;
-  padding: 0 5vw 24px;
+  width: 360px;
+  border: 1px solid var(--fold-border-control);
+  border-radius: var(--fold-radius-xl);
+  background: var(--fold-bg-elevated);
+  overflow: hidden;
 }
-header,
-footer,
-nav,
-form div {
+main:has(.mini) {
+  width: 66px;
+}
+.bar,
+.mini,
+.feedback,
+nav {
   display: flex;
   align-items: center;
-  gap: 12px;
 }
-header {
-  height: 80px;
-}
-strong {
-  font-size: 22px;
-  letter-spacing: -0.01em;
-  font-weight: 500;
-}
-header span,
-small,
-nav span,
-p {
-  color: var(--fold-text-secondary);
-}
-header button,
-footer button:first-of-type {
-  margin-left: auto;
+.bar,
+.mini {
+  padding: var(--fold-space-2) var(--fold-space-2) var(--fold-space-2) 0;
+  app-region: drag;
 }
 button,
-input {
-  font: inherit;
-  color: inherit;
-  border: 1px solid var(--fold-border-control);
-  background: var(--fold-bg-panel);
-  border-radius: 8px;
-  min-height: 44px;
-  padding: 8px 16px;
+input,
+.fold-entry {
+  app-region: no-drag;
 }
-button {
-  cursor: pointer;
-  font-weight: 500;
+.grip {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: var(--fold-control-min-height);
+  cursor: grab;
 }
-button:hover {
-  background: var(--fold-bg-elevated);
+.grip::before {
+  content: "";
+  width: 8px;
+  height: 12px;
+  background: radial-gradient(
+      circle,
+      var(--fold-text-muted) 1px,
+      transparent 1.1px
+    )
+    0 0/4px 4px;
 }
-button:disabled {
-  color: var(--fold-text-muted);
-  cursor: default;
+.bar .fold-field {
+  flex: 1;
 }
-:focus-visible {
-  outline: 2px solid var(--fold-border-focus);
-  outline-offset: 3px;
+.hidden-label,
+.bar label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
 }
-.primary {
-  background: var(--fold-accent);
-  color: var(--fold-text-on-accent);
+.bar .fold-entry {
+  gap: var(--fold-space-3);
+}
+.bar .fold-entry input {
+  padding-inline: var(--fold-space-4);
+  font-size: var(--fold-font-size-control);
+  background: transparent;
   border-color: transparent;
-  padding-inline: 30px;
 }
-.primary:hover {
-  background: var(--fold-accent-hover);
+.bar .fold-entry input:focus-visible {
+  outline: none;
 }
-section,
-form {
-  border: 1px solid var(--fold-border-hairline);
-  border-radius: 12px;
+main:has(input:focus-visible) {
+  border-color: var(--fold-border-focus);
+}
+.bar input[aria-describedby="intro"]::placeholder {
+  color: var(--fold-text-primary);
+}
+.bar:has(input:focus-visible) {
+  box-shadow: inset 0 0 0 1px var(--fold-border-focus);
+  border-radius: calc(var(--fold-radius-xl) - 1px);
+}
+.bar .fold-entry input[aria-invalid="true"] {
+  border-color: var(--fold-text-error);
+}
+.bar:has([role="alert"]) {
+  position: relative;
+  padding-bottom: 32px;
+}
+.bar [role="alert"] {
+  position: absolute;
+  left: var(--fold-space-7);
+  bottom: var(--fold-space-4);
+}
+.fold-button.symbol,
+.options-button {
+  width: var(--fold-control-min-height);
+  padding: 0;
+}
+.fold-hands {
+  width: 27px;
+}
+.bar .fold-button[data-variant="primary"] {
+  padding: 0 var(--fold-space-5);
+  gap: var(--fold-space-3);
+  font-size: var(--fold-font-size-label);
+  border-radius: var(--fold-radius-lg);
+}
+.bar .fold-button[data-variant="primary"] span {
+  font-size: 1rem;
+  line-height: 1;
+}
+.options-button .fold-icon {
+  width: 18px;
+  height: 18px;
+}
+main .fold-button:focus-visible {
+  outline-offset: -3px;
+}
+main .fold-button[data-variant="primary"]:focus-visible {
+  outline-color: var(--fold-text-on-accent);
+}
+#guide-options:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: var(--fold-space-2);
+  border-top: 1px solid var(--fold-border-control);
+  background: var(--fold-bg-panel);
+}
+#guide-options .fold-button,
+.feedback .fold-button,
+nav .fold-button {
+  font-size: var(--fold-font-size-label);
+  padding-inline: var(--fold-space-4);
+}
+#guide-options .quit {
+  grid-column: 1/-1;
+  color: var(--fold-text-secondary);
+}
+.feedback[hidden],
+main:has(.mini) section,
+main:has(#guide-options:not([hidden])) section {
+  display: none;
+}
+.feedback {
+  padding-inline: var(--fold-space-6) var(--fold-space-2);
+  gap: var(--fold-space-2);
+  color: var(--fold-text-secondary);
+  border-top: 1px solid var(--fold-border-hairline);
+}
+output {
+  flex: 1;
 }
 section {
   position: relative;
+  height: 122px;
   background: var(--fold-bg-panel);
-  height: clamp(315px, 49vh, 490px);
-  overflow: hidden;
+  border-top: 1px solid var(--fold-border-hairline);
 }
 nav {
   justify-content: space-between;
-  padding: 20px 28px;
-  border-bottom: 1px solid var(--fold-border-hairline);
+  padding: var(--fold-space-6) var(--fold-space-7);
+  color: var(--fold-text-muted);
 }
 nav button {
-  width: 104px;
-}
-article {
-  padding: 62px 7%;
-}
-article small {
-  font: 13px monospace;
-  letter-spacing: 0.09em;
-}
-h1 {
-  font-size: 32px;
-  letter-spacing: -0.035em;
-  font-weight: 500;
-  margin: 8px 0 14px;
-}
-p {
-  margin: 4px 0;
-}
-form {
-  background: var(--fold-bg-elevated);
-  padding: 16px 20px;
-  margin: 20px 0 14px;
-}
-form div {
-  margin: 8px 0;
-}
-input {
-  flex: 1;
-  min-width: 0;
-  background: var(--fold-bg-inset);
-}
-output {
-  overflow-wrap: anywhere;
+  width: 90px;
 }
 @media (forced-colors: active) {
-  svg {
-    color: CanvasText;
-  }
-  svg [stroke]:not([stroke="none"]) {
-    stroke: CanvasText;
+  main:has(input:focus-visible) .bar .fold-entry input {
+    outline: var(--fold-outline-focus);
+    outline-offset: -3px;
   }
 }

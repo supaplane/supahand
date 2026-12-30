@@ -6,9 +6,17 @@ Ask a question about the window in front of you. Supahand should draw the answer
 
 Install Bun 1.3.14 and Node.js 22 or later. Run `bun install --frozen-lockfile` and `bun start`. Initial setup downloads dependencies and the desktop runtime. Guide runs locally without permissions.
 
-Type `Circle Save` and press Enter. Try `Arrow Search` to replace it. Use circle, show, box, arrow, path, highlight, label or step with either control. Undo restores the previous unexpired command. Escape stops drawing and clears the history. Ink lasts 30 seconds and clears on resize.
+Guide opens as a 360 × 54 floating bar above your other windows. Drag the dotted grip to move it. Press Enter or choose **Try it** to circle Save in a small offline practice panel. Click Save through the ink, then type `Arrow Search`. Press Escape to clear the ink and return to the bar. No account or model is required.
+
+- Select the overlapping hands to shrink Guide to a 66 × 54 button. Select them again to restore the bar and any unexpired ink. The shortcut is Cmd+K on macOS or Ctrl+K on Windows and Linux while the app has focus.
+- Type straight away or open **Guide options** for examples, themes, **Skip** or **Replay introduction**, and **Quit Supahand**. Only the introduction preference is saved.
+- Try circle, show, box, arrow, path, highlight, label or step with Save or Search. Undo restores the previous unexpired command. Ink expires after 30 seconds, even when the bar is folded.
 
 Run `bun run check`, `bun test` and `bun run build` for the CI checks. On a graphical desktop, `bun run proof` exercises the synthetic window and saves both themes under `.tmp/`. The renderer acknowledges a frame after two animation callbacks. This checks rendering in the practice window only.
+
+## Fold design system
+
+Run `bun run design` and open [design/index.html](design/index.html) locally. Try the same buttons, command field, themes and ink renderer used by Guide. See the [component guide](docs/design.md) for the API and accessibility checks. Run `bun run proof:design` for the Electron checks and screenshots.
 
 ## Planned experience
 

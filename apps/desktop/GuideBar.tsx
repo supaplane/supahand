@@ -1,0 +1,238 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Button, Field, Hands, ThemeButton } from "../../design";
+
+const example = "Circle Save";
+const introKey = "supahand.practice.intro";
+function firstVisit() {
+  try {
+    return localStorage.getItem(introKey) !== "done";
+  } catch {
+    return true;
+  }
+}
+
+type GuideBarProps = {
+  active: boolean;
+  canUndo: boolean;
+  presented: string | undefined;
+  status: string;
+  submit: (command: string) => boolean;
+  clear: () => void;
+  undo: () => void;
+};
+
+export function GuideBar({
+  active,
+  canUndo,
+  presented,
+  status,
+  submit,
+  clear,
+  undo,
+}: GuideBarProps) {
+  const [intro, setIntro] = useState(firstVisit);
+  const [value, setValue] = useState("");
+  const [error, setError] = useState("");
+  const [small, setSmall] = useState(false);
+  const [options, setOptions] = useState(false);
+  const field = useRef<HTMLInputElement>(null);
+  const compact = useRef<HTMLButtonElement>(null);
+
+  function finishIntro() {
+    setIntro(false);
+    try {
+      localStorage.setItem(introKey, "done");
+    } catch {
+      /* The session still works without persistent storage. */
+    }
+  }
+
+  useEffect(() => {
+    if (presented && intro) finishIntro();
+  }, [presented, intro]);
+
+  useLayoutEffect(() => {
+    if (small) compact.current?.focus();
+    else field.current?.focus();
+  }, [small]);
+
+  function toggleSize() {
+    setOptions(false);
+    setSmall((current) => !current);
+  }
+
+  useEffect(() => {
+    function handleKey(event: KeyboardEvent) {
+      if (event.isComposing || event.repeat) return;
+      if (event.key === "Escape") {
+        setOptions(false);
+        setError("");
+        clear();
+        field.current?.focus();
+      } else if (
+        (event.metaKey || event.ctrlKey) &&
+        event.key.toLowerCase() === "k"
+      ) {
+        event.preventDefault();
+        toggleSize();
+      }
+    }
+    const dismiss = () => setOptions(false);
+    window.addEventListener("keydown", handleKey);
+    window.addEventListener("blur", dismiss);
+    return () => {
+      window.removeEventListener("keydown", handleKey);
+      window.removeEventListener("blur", dismiss);
+    };
+  }, [clear]);
+
+  function run(command: string) {
+    setOptions(false);
+    const accepted = submit(command.trim());
+    setError(accepted ? "" : "Try “Circle Save” or “Arrow Search”.");
+    if (accepted) setValue("");
+    field.current?.focus();
+    if (!accepted) field.current?.select();
+  }
+
+  function toggleIntro() {
+    setOptions(false);
+    clear();
+    setError("");
+    if (intro) finishIntro();
+    else setIntro(true);
+    setValue("");
+    field.current?.focus();
+  }
+
+  const first = intro && !active && !value;
+  const grip = (
+    <span className="grip" title="Drag to move" aria-hidden="true" />
+  );
+  if (small)
+    return (
+      <header className="mini">
+        {grip}
+        <Button
+          variant="quiet"
+          className="symbol"
+          ref={compact}
+          aria-label="Open Guide"
+          title="Open Guide"
+          aria-keyshortcuts="Control+k Meta+k"
+          onClick={toggleSize}
+        >
+          <Hands />
+        </Button>
+      </header>
+    );
+
+  return (
+    <header className="guide" aria-label="Supahand Guide">
+      <form
+        className="bar"
+        onSubmit={(event) => {
+          event.preventDefault();
+          run(first ? example : value);
+        }}
+      >
+        {grip}
+        <Button
+          variant="quiet"
+          className="symbol"
+          title="Minimise Guide"
+          aria-label="Minimise Guide"
+          aria-keyshortcuts="Control+k Meta+k"
+          onClick={toggleSize}
+        >
+          <Hands />
+        </Button>
+        <Field
+          ref={field}
+          label="Guide command"
+          id="command"
+          value={value}
+          maxLength={64}
+          spellCheck={false}
+          autoComplete="off"
+          placeholder={first ? example : "Try Circle Save"}
+          onChange={(event) => {
+            setValue(event.target.value);
+            setError("");
+            setOptions(false);
+          }}
+          onClick={() => setOptions(false)}
+          aria-describedby={first ? "intro" : undefined}
+          error={error}
+          action={
+            <Button
+              type="submit"
+              variant="primary"
+              title={
+                first
+                  ? "Circle Save in the offline practice note (Enter)"
+                  : "Draw (Enter)"
+              }
+              disabled={!first && !value.trim()}
+            >
+              {first ? "Try it" : "Draw"}
+              <span aria-hidden="true">↵</span>
+            </Button>
+          }
+        />
+        <Button
+          className="options-button"
+          aria-expanded={options}
+          aria-controls="guide-options"
+          aria-label="Guide options"
+          title="Guide options"
+          variant="quiet"
+          icon="options"
+          onClick={() => setOptions(!options)}
+        />
+      </form>
+      {first && (
+        <span id="intro" className="hidden-label">
+          Press Enter to circle Save in an offline practice note.
+        </span>
+      )}
+      <div id="guide-options" hidden={!options}>
+        {["Circle Save", "Arrow Search", "Box Save", "Label Search"].map(
+          (command) => (
+            <Button key={command} variant="quiet" onClick={() => run(command)}>
+              {command}
+            </Button>
+          ),
+        )}
+        <ThemeButton />
+        <Button variant="quiet" onClick={toggleIntro}>
+          {intro ? "Skip" : "Replay introduction"}
+        </Button>
+        <Button variant="quiet" className="quit" onClick={() => window.close()}>
+          Quit Supahand
+        </Button>
+      </div>
+      <div className="feedback" hidden={!active || options}>
+        <output>{status}</output>
+        {canUndo && (
+          <Button variant="quiet" onClick={undo}>
+            Undo
+          </Button>
+        )}
+        <Button
+          variant="quiet"
+          title="Clear ink (Esc)"
+          aria-label="Clear ink"
+          aria-keyshortcuts="Escape"
+          onClick={() => {
+            setError("");
+            clear();
+            field.current?.focus();
+          }}
+        >
+          Clear
+        </Button>
+      </div>
+    </header>
+  );
+}

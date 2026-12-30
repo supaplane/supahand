@@ -1,9 +1,10 @@
-import { useState, useEffect, useLayoutEffect, useRef } from "react";
+import { useState, useLayoutEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { GuideSession } from "../../packages/session";
 import type { Mark } from "../../packages/protocol";
 import { Ink } from "../../packages/ink";
-import "../../design/fold.css";
+import { Button } from "../../design";
+import { GuideBar } from "./GuideBar";
 import "./ui.css";
 
 const commands =
@@ -21,25 +22,25 @@ function draw(command: string, surface: HTMLElement): Mark[] {
     id: "caption",
     kind: "label",
     text: name === "save" ? "Save" : "Search",
-    x: x + direction * 186,
-    y: y + 80,
+    x: base.width / 2,
+    y: y + 58,
   };
   const curve: Mark = {
     id: "curve",
     kind: kind === "path" ? "path" : "arrow",
     points: [
-      { x: x + direction * 144, y: y + 80 },
-      { x: x + direction * 30, y: y + 96 },
-      { x, y: y + 42 },
+      { x: base.width / 2 - direction * 42, y: y + 58 },
+      { x: x + direction * 12, y: y + 62 },
+      { x, y: y + 35 },
     ],
   };
   const outline: Mark = {
     id: "outline",
     kind: kind === "box" ? "box" : "ring",
-    x: x - target.width / 2 - 12,
-    y: y - 33,
-    width: target.width + 24,
-    height: 66,
+    x: x - target.width / 2 - 9,
+    y: y - 30,
+    width: target.width + 18,
+    height: 60,
   };
   switch (kind) {
     case "step":
@@ -66,56 +67,64 @@ function draw(command: string, surface: HTMLElement): Mark[] {
       return [outline, curve, label];
   }
 }
+function describe(command: string) {
+  const [kind, name] = command.toLowerCase().split(" ");
+  const target = name === "save" ? "Save" : "Search";
+  switch (kind) {
+    case "arrow":
+      return "The arrow points to " + target + ".";
+    case "box":
+      return "Boxed " + target + ".";
+    case "highlight":
+      return "Highlighted " + target + ".";
+    case "step":
+      return "Marked " + target + " as step 1.";
+    case "label":
+      return "Labelled " + target + ".";
+    case "path":
+      return "Drew a path to " + target + ".";
+    default:
+      return "Click " + target + " through the circle.";
+  }
+}
+
 function App() {
-  const [light, setLight] = useState(false);
-  const [command, setCommand] = useState("Circle Save");
+  const [presented, setPresented] = useState<string>();
   const [marks, setMarks] = useState<Mark[]>([]);
-  const [status, setStatus] = useState("Ready to guide.");
-  const [fixture, setFixture] = useState("Practice notes");
+  const [status, setStatus] = useState("");
+  const [fixture, setFixture] = useState("Practice");
   const watchdog = useRef<number>(0);
   const surface = useRef<HTMLElement>(null);
   const [history, setHistory] = useState<Turn[]>([]);
   const turn = history.at(-1);
   function clear() {
+    setPresented(undefined);
     guide.cancel();
     setMarks([]);
     setHistory([]);
     setStatus("Ink cleared.");
   }
-  useEffect(() => {
-    function key(e: KeyboardEvent) {
-      if (e.key === "Escape") clear();
-    }
-    window.addEventListener("keydown", key);
-    window.addEventListener("resize", clear);
-    return () => {
-      window.removeEventListener("keydown", key);
-      window.removeEventListener("resize", clear);
-    };
-  }, []);
   useLayoutEffect(() => {
     guide.cancel();
     setMarks([]);
     if (!turn) return;
     const epoch = guide.epoch,
       revision = guide.revision + 1;
+    setPresented(undefined);
     setStatus("Drawing…");
     const expiry = setTimeout(clear, Math.max(0, turn.expires - Date.now()));
-    const job = setTimeout(() => {
-      if (epoch !== guide.epoch) return;
-      const batch = draw(turn.command, surface.current!);
-      if (
-        guide.deliver({
-          version: 1,
-          type: "draw",
-          epoch,
-          revision,
-          marks: batch,
-        })
-      )
-        setMarks(batch);
-      else setStatus("Could not draw. Try again.");
-    }, 180);
+    const batch = draw(turn.command, surface.current!);
+    if (
+      guide.deliver({
+        version: 1,
+        type: "draw",
+        epoch,
+        revision,
+        marks: batch,
+      })
+    )
+      setMarks(batch);
+    else setStatus("Could not draw. Try again.");
     watchdog.current = window.setTimeout(() => {
       if (epoch === guide.epoch) {
         guide.cancel();
@@ -124,13 +133,12 @@ function App() {
       }
     }, 2000);
     return () => {
-      clearTimeout(job);
       clearTimeout(expiry);
       clearTimeout(watchdog.current);
     };
   }, [turn]);
   useLayoutEffect(() => {
-    if (!marks.length) return;
+    if (!marks.length || !turn) return;
     const epoch = guide.epoch,
       revision = guide.revision;
     let frame = requestAnimationFrame(() => {
@@ -145,7 +153,8 @@ function App() {
           })
         ) {
           clearTimeout(watchdog.current);
-          setStatus("Presented · " + turn?.command);
+          setPresented(turn.command);
+          setStatus(describe(turn.command));
         }
       });
     });
@@ -158,79 +167,60 @@ function App() {
     if (previous.length) setHistory(previous);
     else clear();
   }
-  function submit() {
-    const value = command.trim();
-    if (/^clear$/i.test(value)) return clear();
-    if (/^undo$/i.test(value)) return undo();
-    if (!commands.test(value)) {
-      setStatus("Try “Circle Save” or “Box Search”.");
-      return;
+  function submit(value: string) {
+    if (/^clear$/i.test(value)) clear();
+    else if (/^undo$/i.test(value)) undo();
+    else if (!commands.test(value)) return false;
+    else {
+      setFixture("Practice");
+      setHistory([
+        ...history.slice(-19),
+        { command: value, expires: Date.now() + 30000 },
+      ]);
     }
-    setHistory([
-      ...history.slice(-19),
-      { command: value, expires: Date.now() + 30000 },
-    ]);
+    return true;
   }
   return (
     <main>
-      <header>
-        <strong>Supahand</strong>
-        <span>Guide · Offline</span>
-        <button
-          onClick={() => {
-            document.documentElement.dataset.theme = light ? "dark" : "light";
-            setLight(!light);
-          }}
-        >
-          {light ? "Dark" : "Light"} theme
-        </button>
-      </header>
-      <section ref={surface} aria-label="Practice window">
-        <nav>
-          <button id="search" onClick={() => setFixture("Search opened")}>
-            Search
-          </button>
-          <span aria-live="polite">{fixture}</span>
-          <button id="save" onClick={() => setFixture("Notes saved")}>
-            Save
-          </button>
-        </nav>
-        <article>
-          <small>FIELD NOTES &nbsp; / &nbsp; 01</small>
-          <h1>Morning walk</h1>
-          <p>Follow the creek to the old footbridge.</p>
-          <p>Look for wattle along the path.</p>
-        </article>
-        <Ink marks={marks} />
-      </section>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          submit();
-        }}
-      >
-        <label htmlFor="command">Guide command</label>
-        <div>
-          <input
-            autoFocus
-            id="command"
-            maxLength={64}
-            value={command}
-            onChange={(e) => setCommand(e.target.value)}
-          />
-          <button className="primary">Draw</button>
-        </div>
-        <small>
-          Try Circle Save, Arrow Search or Box Save. Ink lasts 30 seconds.
-        </small>
-      </form>
-      <footer>
-        <output>{status}</output>
-        <button disabled={!turn} onClick={undo}>
-          Undo
-        </button>
-        <button onClick={clear}>Clear ink &nbsp; Esc</button>
-      </footer>
+      <GuideBar
+        active={Boolean(turn)}
+        canUndo={history.length > 1}
+        presented={presented}
+        status={status}
+        submit={submit}
+        undo={undo}
+        clear={clear}
+      />
+      {turn && (
+        <section ref={surface} aria-label="Offline practice note">
+          <nav aria-label="Practice controls">
+            <Button
+              icon="search"
+              id="search"
+              onClick={() => {
+                setFixture("Search opened");
+                if (presented?.toLowerCase().endsWith(" search"))
+                  setStatus("Search is open.");
+              }}
+            >
+              Search
+            </Button>
+            <span aria-live="polite">{fixture}</span>
+            <Button
+              icon="save"
+              id="save"
+              onClick={() => {
+                setFixture("Notes saved");
+                if (presented?.toLowerCase() === "circle save")
+                  setStatus("Saved. Try Arrow Search.");
+              }}
+            >
+              Save
+            </Button>
+          </nav>
+          <Ink marks={marks} />
+        </section>
+      )}
     </main>
   );
 }
