@@ -41,9 +41,9 @@ The specifications below describe the visual language and planned interactions. 
 
 ## First use
 
-Keep one command bar at the top centre of the practice window. A person can press Enter immediately to circle Save. Wait for the ink acknowledgement before prompting the person to click through the ring. Show Undo when there is an earlier command and keep Clear ink available during a turn.
+The draggable, frameless command bar starts at the top centre of the display. The native window fits its controls at 360 × 54 logical pixels. Typing replaces the suggested command. Enter or **Try it** opens the small practice panel and circles Save. Wait for the ink acknowledgement before prompting the person to click through the ring. Show Undo when there is an earlier command and keep Clear ink available during a turn.
 
-The overlapping hands minimise and reopen the bar. Minimising keeps the marks visible. Escape cancels drawing and removes the marks. Cmd+K or Ctrl+K toggles the bar while the window is active. Examples, the theme switch and replay live under Guide options.
+The overlapping hands shrink the native window to 66 × 54 and restore it on a second click. Folding hides the practice panel and keeps the expiry timer running. Escape cancels drawing and removes the marks. Cmd+K or Ctrl+K toggles the bar while the window is active. Examples, the theme switch and replay live under Guide options.
 
 Skip and the first acknowledged annotation set one local completion flag. Never store commands or observed content with it. If storage fails, keep the practice window usable. Leave microphone, screen and model setup out of this first interaction.
 
