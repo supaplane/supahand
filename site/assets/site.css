@@ -149,6 +149,7 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: 44px;
   color: var(--fold-text-primary);
   font-size: 1rem;
   font-weight: 600;
@@ -487,7 +488,7 @@ kbd {
 .command-tab[aria-pressed="true"] {
   border-color: var(--fold-accent);
   background: var(--fold-bg-selected);
-  color: var(--fold-text-primary);
+  color: var(--fold-text-on-selected);
 }
 
 .section-link {
@@ -589,6 +590,11 @@ kbd {
 .copy-button.copied {
   color: var(--fold-text-success);
   border-color: var(--fold-text-success);
+}
+
+.copy-button.failed {
+  color: var(--fold-text-error, #a23838);
+  border-color: currentColor;
 }
 
 .after-list {
@@ -720,6 +726,7 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: 44px;
   margin-bottom: 10px;
   color: var(--fold-text-primary);
   font-weight: 600;
@@ -913,7 +920,7 @@ kbd {
 .docs-sidebar a[aria-current="page"] {
   border-left-color: var(--fold-accent);
   background: var(--fold-bg-selected);
-  color: var(--fold-text-primary);
+  color: var(--fold-text-on-selected);
   font-weight: 500;
 }
 
@@ -925,7 +932,6 @@ kbd {
   padding: 0 0 36px;
   margin-bottom: 36px;
   border-bottom: 1px solid var(--fold-border-subtle);
-  scroll-margin-top: 88px;
 }
 
 .doc-section:last-child {
@@ -1312,7 +1318,10 @@ kbd {
     border-color: CanvasText;
   }
 
-  .btn-primary {
+  .btn-primary,
+  .command-tab[aria-pressed="true"],
+  .docs-sidebar a[aria-current="location"],
+  .docs-sidebar a[aria-current="page"] {
     border-color: Highlight;
     background: Highlight;
     color: HighlightText;

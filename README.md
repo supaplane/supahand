@@ -1,6 +1,6 @@
 # Supahand
 
-Point out a button without clicking it. Supahand draws the answer over the application, leaves your keyboard and mouse alone and clears the ink when you press Escape.
+Point out a button without clicking it. Supahand draws the answer over a practice window, leaves your keyboard and mouse alone and clears the ink when you press Escape.
 
 [Landing page](https://supaplane.github.io/supahand/) · [Docs](https://supaplane.github.io/supahand/docs/) · [Source](https://github.com/supaplane/supahand) · [Issues](https://github.com/supaplane/supahand/issues)
 

@@ -105,19 +105,37 @@
   });
 
   document.querySelectorAll("[data-copy]").forEach((button) => {
+    let resetTimer;
     button.addEventListener("click", async () => {
-      const code = button.closest(".code-wrap")?.querySelector("code")?.textContent || "";
+      const codeElement = button.closest(".code-wrap")?.querySelector("code");
+      const code = codeElement?.textContent || "";
+      window.clearTimeout(resetTimer);
       try {
         await navigator.clipboard.writeText(code);
         button.textContent = "Copied";
+        button.classList.remove("failed");
         button.classList.add("copied");
         announce("Setup commands copied.");
-        window.setTimeout(() => {
+        resetTimer = window.setTimeout(() => {
           button.textContent = "Copy";
           button.classList.remove("copied");
         }, 2000);
       } catch {
-        announce("Copy failed. Select the command and copy it.");
+        button.textContent = "Selected";
+        button.classList.remove("copied");
+        button.classList.add("failed");
+        if (codeElement && window.getSelection) {
+          const range = document.createRange();
+          range.selectNodeContents(codeElement);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+        announce("Copy failed. The commands are selected. Press Ctrl+C or Cmd+C to copy.");
+        resetTimer = window.setTimeout(() => {
+          button.textContent = "Copy";
+          button.classList.remove("failed");
+        }, 4000);
       }
     });
   });
@@ -137,15 +155,35 @@
         else link.removeAttribute("aria-current");
       });
     };
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (visible) setActive(labelBySection.get(visible.target));
-      },
-      { rootMargin: "-18% 0px -68% 0px", threshold: 0 },
-    );
-    sections.forEach((section) => observer.observe(section));
+    const sectionOffset = () => parseFloat(window.getComputedStyle(document.documentElement).scrollPaddingTop) || 88;
+    const activateHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const link = sidebarLinks.find((item) => item.getAttribute("href") === `#${id}`);
+      if (link) setActive(link);
+    };
+    let observer;
+    const observeSections = () => {
+      observer?.disconnect();
+      const offset = Math.round(sectionOffset());
+      const bottom = Math.max(0, Math.round(window.innerHeight - offset - 1));
+      observer = new IntersectionObserver(
+        (entries) => {
+          const atBottom = Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 2;
+          if (atBottom) {
+            setActive(sidebarLinks[sidebarLinks.length - 1]);
+            return;
+          }
+          const visible = entries.find((entry) => entry.isIntersecting);
+          if (visible) setActive(labelBySection.get(visible.target));
+          else if (window.scrollY < 4) setActive(sidebarLinks[0]);
+        },
+        { rootMargin: `-${offset}px 0px -${bottom}px 0px`, threshold: 0 },
+      );
+      sections.forEach((section) => observer.observe(section));
+    };
+    observeSections();
+    window.addEventListener("resize", observeSections);
+    if (window.location.hash) activateHash();
+    window.addEventListener("hashchange", activateHash);
   }
 })();
