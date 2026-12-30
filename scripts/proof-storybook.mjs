@@ -1,9 +1,11 @@
+import assert from "node:assert/strict";
 import { chromium } from "playwright";
 const b = await chromium.launch({ channel: process.env.BROWSER_CHANNEL });
 try {
   const p = await b.newPage({ viewport: { width: 540, height: 350 } });
   p.setDefaultTimeout(5000);
-  p.on("pageerror", console.error);
+  const errors = [];
+  p.on("pageerror", (error) => errors.push(error.message));
   await p.route("**/*", (r) => {
     const u = new URL(r.request().url());
     return u.host === "fixture.local"
@@ -28,6 +30,7 @@ try {
       await root.locator(selector).first().waitFor();
       if (story === "practice")
         await root.screenshot({ path: ".tmp/" + theme + "-story.png" });
+      assert.deepEqual(errors, [], theme + " " + story + " raised a page error");
       console.log(theme, story);
     }
 } finally {
