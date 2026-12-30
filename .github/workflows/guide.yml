@@ -21,6 +21,8 @@ jobs:
       - run: bun test
       - run: bun run build
       - run: bun run design
-      - name: Check Fold in Electron
+      - name: Check the floating bar and Fold in Electron
         if: runner.os == 'Linux'
-        run: xvfb-run -a node scripts/proof-design.mjs
+        run: |
+          xvfb-run -a node scripts/proof.mjs
+          xvfb-run -a node scripts/proof-design.mjs
