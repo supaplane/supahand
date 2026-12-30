@@ -11,9 +11,111 @@ body {
 main {
   max-width: 1024px;
   margin: auto;
-  padding: 0 5vw var(--fold-space-8);
+  padding: 0 5vw;
 }
-header,
+.guide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(18px, 4.5vh, 44px);
+  height: clamp(148px, 25vh, 188px);
+}
+.bar,
+.compact,
+#guide-options {
+  background: var(--fold-bg-elevated);
+  border: 1px solid var(--fold-border-control);
+  border-radius: var(--fold-radius-xl);
+  box-shadow: var(--fold-shadow-floating);
+}
+.bar {
+  width: min(100%, 540px);
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: var(--fold-space-4);
+  padding: var(--fold-space-4);
+}
+.bar .fold-field {
+  flex: 1;
+}
+.hidden-label,
+.bar label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.bar .fold-entry input {
+  padding-inline: var(--fold-space-4);
+  font-size: 1rem;
+  background: transparent;
+  border-color: transparent;
+}
+.bar .fold-entry input:focus-visible {
+  outline: none;
+}
+.bar:has(input:focus-visible) {
+  outline: var(--fold-outline-focus);
+  outline-offset: var(--fold-focus-offset);
+}
+.bar .fold-entry input[aria-invalid="true"] {
+  border-color: var(--fold-text-error);
+}
+.bar [role="alert"] {
+  position: absolute;
+  left: 8px;
+  top: calc(100% + 21px);
+  width: calc(100% - 16px);
+  text-align: center;
+}
+.bar .fold-button.symbol,
+.bar .options-button {
+  width: var(--fold-control-min-height);
+  padding: 0;
+}
+.options-button .fold-icon {
+  width: 20px;
+  height: 20px;
+}
+.compact {
+  min-height: 60px;
+  padding-inline: var(--fold-space-8);
+  gap: var(--fold-space-6);
+}
+.compact .fold-status {
+  margin-inline-start: var(--fold-space-4);
+}
+#guide-options {
+  position: fixed;
+  inset: auto;
+  top: calc(clamp(18px, 4.5vh, 44px) + 70px);
+  right: max(5vw, calc(50vw - 270px));
+  margin: 0;
+  padding: var(--fold-space-4);
+  width: 248px;
+  color: var(--fold-text-primary);
+}
+#guide-options:popover-open {
+  display: grid;
+}
+#guide-options .fold-button {
+  justify-content: flex-start;
+}
+#guide-options strong {
+  padding: var(--fold-space-4) var(--fold-space-6);
+  font-size: var(--fold-font-size-label);
+  color: var(--fold-text-muted);
+}
+#guide-options hr {
+  border: none;
+  border-top: 1px solid var(--fold-border-control);
+  margin: var(--fold-space-4);
+}
+.feedback,
+#intro,
 footer,
 nav,
 article {
@@ -21,30 +123,54 @@ article {
   align-items: center;
   gap: var(--fold-space-6);
 }
-header {
-  height: clamp(68px, 11vh, 88px);
-}
-.mode {
-  border-left: 1px solid var(--fold-border-control);
-  padding-inline-start: var(--fold-space-7);
-  margin-inline-start: var(--fold-space-2);
+.feedback,
+footer {
+  justify-content: center;
   color: var(--fold-text-secondary);
+  font-size: var(--fold-font-size-label);
 }
-header .fold-status,
-footer button:first-of-type {
-  margin-left: auto;
+.feedback {
+  min-height: var(--fold-control-min-height);
+  margin-top: var(--fold-space-4);
 }
-section,
-form {
-  border: 1px solid var(--fold-border-hairline);
-  border-radius: var(--fold-radius-lg);
+.feedback .fold-button {
+  font-size: inherit;
+}
+.guide:has([role="alert"]) .feedback {
+  width: min(100%, 540px);
+  justify-content: flex-end;
+}
+.guide:has([role="alert"]) .bar [role="alert"] {
+  text-align: left;
+  width: calc(100% - 148px);
+}
+
+.feedback output {
+  overflow-wrap: anywhere;
+}
+footer {
+  min-height: 64px;
+  color: var(--fold-text-muted);
 }
 section {
   position: relative;
   background: var(--fold-bg-panel);
-  height: clamp(304px, 49vh, 490px);
+  height: clamp(320px, 60vh, 510px);
+  border: 1px solid var(--fold-border-hairline);
+  border-radius: var(--fold-radius-lg);
   overflow: hidden;
 }
+
+@media (max-height: 620px) {
+  .guide {
+    padding-top: var(--fold-space-7);
+    height: 138px;
+  }
+  footer {
+    min-height: 48px;
+  }
+}
+
 nav {
   justify-content: space-between;
   padding: var(--fold-space-8) var(--fold-space-9);
@@ -83,22 +209,4 @@ h1 {
 p {
   margin: var(--fold-space-2) 0;
   color: var(--fold-text-secondary);
-}
-form {
-  background: var(--fold-bg-elevated);
-  padding: var(--fold-space-7) var(--fold-space-8);
-  margin: var(--fold-space-8) 0 var(--fold-space-6);
-}
-output {
-  overflow-wrap: anywhere;
-  font-size: var(--fold-font-size-control);
-}
-@media (max-height: 660px) {
-  form {
-    margin: var(--fold-space-6) 0;
-    padding-block: var(--fold-space-6);
-  }
-  main {
-    padding-bottom: var(--fold-space-6);
-  }
 }

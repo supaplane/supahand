@@ -6,7 +6,11 @@ Ask a question about the window in front of you. Supahand should draw the answer
 
 Install Bun 1.3.14 and Node.js 22 or later. Run `bun install --frozen-lockfile` and `bun start`. Initial setup downloads dependencies and the desktop runtime. Guide runs locally without permissions.
 
-Type `Circle Save` and press Enter. Try `Arrow Search` to replace it. Use circle, show, box, arrow, path, highlight, label or step with either control. Undo restores the previous unexpired command. Escape stops drawing and clears the history. Ink lasts 30 seconds and clears on resize.
+Press Enter or choose **Draw** on first launch. Guide circles Save in the practice note. Click Save through the ink, then try `Arrow Search`. Escape cancels and clears the ink. No account or model is required.
+
+- Select the overlapping hands to minimise Guide. Select them again to reopen it. The shortcut is Cmd+K on macOS or Ctrl+K on Windows and Linux while the app has focus.
+- Open **Guide options** for examples, a theme switch and **Replay introduction**. Choose **Skip** to go straight to typing. Only the introduction preference is saved.
+- Try circle, show, box, arrow, path, highlight, label or step with Save or Search. Undo restores the previous unexpired command. Ink lasts 30 seconds and clears on resize.
 
 Run `bun run check`, `bun test` and `bun run build` for the CI checks. On a graphical desktop, `bun run proof` exercises the synthetic window and saves both themes under `.tmp/`. The renderer acknowledges a frame after two animation callbacks. This checks rendering in the practice window only.
 
