@@ -19,7 +19,7 @@
   /* Hands clap: the same 220ms wrist pivot as design/clap.ts, with no sound on the site. */
   const clapHands = (button) => {
     const hands = button.querySelector(".fold-hands");
-    if (!hands || hands.getAnimations({ subtree: true }).length) return;
+    if (!hands || hands.getAnimations({ subtree: true }).length) return false;
     const style = window.getComputedStyle(hands);
     const raw = style.getPropertyValue("--fold-motion-land").trim();
     const duration = raw.endsWith("ms")
@@ -27,7 +27,7 @@
       : raw.endsWith("s")
         ? parseFloat(raw) * 1000
         : parseFloat(raw);
-    if (!duration) return;
+    if (!duration) return false;
     const ease = style.getPropertyValue("--fold-ease-out");
     const contact = 0.5;
     for (const palm of hands.querySelectorAll("[data-palm]")) {
@@ -52,12 +52,12 @@
       ],
       { delay: duration * contact, duration: duration * (1 - contact) },
     );
+    return true;
   };
 
   document.querySelectorAll("[data-clap]").forEach((button) => {
     button.addEventListener("click", () => {
-      clapHands(button);
-      announce("Hands clapped.");
+      if (clapHands(button)) announce("Hands clapped.");
     });
   });
 
@@ -67,21 +67,21 @@
       {
         id: "circle",
         time: 0,
-        caption: "Circle Save draws a ring, arrow and Save label around Save.",
+        caption: "Type practice to open the note. Guide circles Save with a ring, arrow and label.",
       },
       {
         id: "saved",
-        time: 1.4,
+        time: 2.61,
         caption: "Click Save through the ink. The note reports Notes saved.",
       },
       {
         id: "arrow",
-        time: 3.2,
+        time: 4.22,
         caption: "Arrow Search replaces the ring with an arrow to Search.",
       },
       {
         id: "box",
-        time: 6.1,
+        time: 8.49,
         caption: "Box Search draws a box around Search.",
       },
     ],
@@ -89,21 +89,21 @@
       {
         id: "circle",
         time: 0,
-        caption: "Circle Save draws a ring, arrow and Save label around Save.",
+        caption: "Type practice to open the note. Guide circles Save with a ring, arrow and label.",
       },
       {
         id: "saved",
-        time: 1.5,
+        time: 2.28,
         caption: "Click Save through the ink. The note reports Notes saved.",
       },
       {
         id: "arrow",
-        time: 3.4,
+        time: 3.89,
         caption: "Arrow Search replaces the ring with an arrow to Search.",
       },
       {
         id: "box",
-        time: 6.3,
+        time: 7.25,
         caption: "Box Search draws a box around Search.",
       },
     ],
@@ -112,16 +112,24 @@
   const demo = document.querySelector("[data-demo]");
   const video = demo?.querySelector("video");
   const demoToggle = demo?.querySelector("[data-demo-toggle]");
+  const demoProgress = demo?.querySelector("[data-demo-progress]");
+  const demoTime = demo?.querySelector("[data-demo-time]");
+  const demoFullscreen = demo?.querySelector("[data-demo-fullscreen]");
   const demoCaption = demo?.querySelector("[data-demo-caption]");
   const chapterButtons = [...(demo?.querySelectorAll("[data-chapter]") ?? [])];
   let currentTheme = root.dataset.theme === "light" ? "light" : "dark";
   let activeChapter = "circle";
+  let pendingChapter = null;
   let userPaused = false;
   let inView = false;
   let metadataReady = false;
 
   const chapterList = () => chapters[currentTheme] ?? chapters.dark;
   const chapterById = (id) => chapterList().find((chapter) => chapter.id === id) ?? chapterList()[0];
+  const formatTime = (value) => {
+    const total = Math.max(0, Math.floor(value || 0));
+    return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+  };
 
   const syncToggle = () => {
     if (!demoToggle || !video) return;
@@ -130,16 +138,38 @@
     demoToggle.setAttribute("aria-label", playing ? "Pause app recording" : "Play app recording");
   };
 
+  const syncProgress = () => {
+    if (!video) return;
+    const duration = Number.isFinite(video.duration) ? video.duration : 0;
+    const current = Math.min(video.currentTime || 0, duration || video.currentTime || 0);
+    if (demoProgress) {
+      if (duration) demoProgress.max = String(duration);
+      if (document.activeElement !== demoProgress || video.paused) demoProgress.value = String(current);
+      demoProgress.setAttribute("aria-valuetext", `${formatTime(current)} of ${formatTime(duration || current)}`);
+    }
+    if (demoTime) demoTime.textContent = `${formatTime(current)} / ${formatTime(duration || current)}`;
+  };
+
+  const syncFullscreen = () => {
+    if (!demoFullscreen) return;
+    const active = Boolean(document.fullscreenElement);
+    demoFullscreen.textContent = active ? "Exit fullscreen" : "Fullscreen";
+    demoFullscreen.setAttribute("aria-label", active ? "Exit fullscreen recording" : "Fullscreen recording");
+  };
+
   const setChapter = (id, seek = true) => {
     const chapter = chapterById(id);
     activeChapter = chapter.id;
     chapterButtons.forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.chapter === chapter.id));
+      if (button.dataset.chapter === chapter.id) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
     });
     if (demoCaption) demoCaption.textContent = chapter.caption;
     if (video && seek && metadataReady) {
+      pendingChapter = null;
       const duration = Number.isFinite(video.duration) ? video.duration : 0;
       video.currentTime = duration ? Math.min(chapter.time, Math.max(0, duration - 0.05)) : chapter.time;
+      syncProgress();
     }
   };
 
@@ -153,6 +183,7 @@
     if (found.id !== activeChapter || demoCaption?.textContent !== found.caption) {
       setChapter(found.id, false);
     }
+    syncProgress();
   };
 
   const canAutoplay = () => !prefersReducedMotion?.matches && inView && !userPaused;
@@ -164,16 +195,31 @@
     });
   };
 
+  const togglePlayback = () => {
+    if (!video) return;
+    if (video.paused) {
+      userPaused = false;
+      if (!metadataReady) return;
+      video.play().catch(() => syncToggle());
+    } else {
+      userPaused = true;
+      video.pause();
+    }
+  };
+
   if (video) {
     video.controls = false;
     video.muted = true;
     video.playsInline = true;
     const onReady = () => {
       metadataReady = true;
-      const chapter = chapterById(activeChapter);
+      const chapter = chapterById(pendingChapter ?? activeChapter);
+      pendingChapter = null;
+      const duration = Number.isFinite(video.duration) ? video.duration : 0;
       if (video.currentTime < chapter.time - 0.05 || video.currentTime > chapter.time + 3) {
-        video.currentTime = Math.min(chapter.time, Math.max(0, (video.duration || 10) - 0.05));
+        video.currentTime = duration ? Math.min(chapter.time, Math.max(0, duration - 0.05)) : chapter.time;
       }
+      syncProgress();
       syncToggle();
       attemptPlay();
     };
@@ -181,22 +227,34 @@
     else video.addEventListener("loadedmetadata", onReady, { once: true });
     video.addEventListener("play", syncToggle);
     video.addEventListener("pause", syncToggle);
+    video.addEventListener("loadedmetadata", syncProgress);
     video.addEventListener("timeupdate", syncChapterFromTime);
+    video.addEventListener("click", togglePlayback);
 
-    demoToggle?.addEventListener("click", () => {
-      if (video.paused) {
-        userPaused = false;
-        if (!metadataReady) return;
-        video.play().catch(() => syncToggle());
-      } else {
-        userPaused = true;
-        video.pause();
-      }
+    demoToggle?.addEventListener("click", togglePlayback);
+    demoProgress?.addEventListener("input", () => {
+      if (!video || !metadataReady) return;
+      video.currentTime = Number(demoProgress.value);
+      syncProgress();
     });
+
+    if (demoFullscreen && document.fullscreenEnabled && video.requestFullscreen) {
+      demoFullscreen.addEventListener("click", () => {
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        } else {
+          video.requestFullscreen().catch(() => {});
+        }
+      });
+      document.addEventListener("fullscreenchange", syncFullscreen);
+    } else {
+      demoFullscreen?.setAttribute("hidden", "");
+    }
 
     chapterButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        setChapter(button.dataset.chapter);
+        pendingChapter = button.dataset.chapter;
+        setChapter(pendingChapter);
         if (!prefersReducedMotion?.matches && !userPaused && metadataReady) {
           video.play().catch(() => syncToggle());
         }
@@ -259,7 +317,8 @@
       const matches = sources[0]?.getAttribute("src") === wanted[0];
       if (!matches) {
         const wasPlaying = !video.paused && !video.ended;
-        const chapter = chapterById(activeChapter);
+        const chapter = chapterById(pendingChapter ?? activeChapter);
+        pendingChapter = null;
         sources.forEach((source, index) => {
           source.src = wanted[index];
         });
@@ -270,6 +329,7 @@
           metadataReady = true;
           const duration = Number.isFinite(video.duration) ? video.duration : 0;
           video.currentTime = duration ? Math.min(chapter.time, Math.max(0, duration - 0.05)) : chapter.time;
+          syncProgress();
           syncToggle();
           if (wasPlaying || canAutoplay()) video.play().catch(() => syncToggle());
         };
@@ -277,7 +337,6 @@
       } else {
         video.poster = poster;
       }
-      demoCaption?.replaceChildren();
       setChapter(activeChapter, false);
     }
   };

@@ -3,6 +3,17 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      try {
+        var saved = localStorage.getItem("supahand.site.theme");
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+      } catch (error) {}
+    </script>
     <title>Security - Supahand</title>
     <meta name="description" content="Issue reports are public. Leave out anything sensitive.">
     <meta name="theme-color" content="#121212">
@@ -133,7 +144,7 @@
       </div>
       <div class="wrap footer-bottom">
         <span>Preview build. Not signed or released.</span>
-        <span>No analytics cookies.</span>
+        <span>No analytics or cookies.</span>
       </div>
     </footer>
   </body>

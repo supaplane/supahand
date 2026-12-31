@@ -3,6 +3,17 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      try {
+        var saved = localStorage.getItem("supahand.site.theme");
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+      } catch (error) {}
+    </script>
     <title>Supahand - Speak or type to Guide</title>
     <meta
       name="description"
@@ -84,6 +95,7 @@
             </div>
           </div>
           <div class="hero-stage-wrap" data-demo>
+            <div class="hero-backdrop" aria-hidden="true"></div>
             <figure class="desktop-stage">
               <video
                 muted
@@ -92,7 +104,7 @@
                 preload="metadata"
                 poster="assets/guide-poster-dark.png"
                 controls
-                aria-label="Recording of the native Supahand app on a desktop. Guide draws on a practice note as commands are typed and the Save and Search buttons are clicked."
+                aria-label="Native app window recording of the Supahand practice note. Type practice, click Save through the ring, then try Arrow Search and Box Search."
                 aria-describedby="demo-caption"
               >
                 <source src="assets/guide-demo-dark.webm" type="video/webm">
@@ -102,17 +114,33 @@
             <div class="demo-controls">
               <div class="demo-bar">
                 <div class="demo-chapters" role="group" aria-label="Recording chapters">
-                  <button class="demo-chapter" type="button" data-chapter="circle" aria-pressed="true">Circle Save</button>
-                  <button class="demo-chapter" type="button" data-chapter="saved" aria-pressed="false">Click Save</button>
-                  <button class="demo-chapter" type="button" data-chapter="arrow" aria-pressed="false">Arrow Search</button>
-                  <button class="demo-chapter" type="button" data-chapter="box" aria-pressed="false">Box Search</button>
+                  <button class="demo-chapter" type="button" data-chapter="circle" aria-current="true">Practice note</button>
+                  <button class="demo-chapter" type="button" data-chapter="saved">Click Save</button>
+                  <button class="demo-chapter" type="button" data-chapter="arrow">Arrow Search</button>
+                  <button class="demo-chapter" type="button" data-chapter="box">Box Search</button>
                 </div>
-                <button class="demo-toggle" type="button" data-demo-toggle aria-label="Play app recording">Play</button>
+                <div class="demo-transport">
+                  <button class="demo-toggle" type="button" data-demo-toggle aria-label="Play app recording">Play</button>
+                  <button class="demo-fullscreen" type="button" data-demo-fullscreen aria-label="Fullscreen recording">Fullscreen</button>
+                </div>
               </div>
-              <p class="demo-caption" id="demo-caption" data-demo-caption>Circle Save draws a ring, arrow and Save label around Save.</p>
+              <div class="demo-scrub">
+                <input
+                  class="demo-progress"
+                  type="range"
+                  data-demo-progress
+                  min="0"
+                  max="13"
+                  step="0.05"
+                  value="0"
+                  aria-label="Recording position"
+                >
+                <span class="demo-time" data-demo-time>0:00 / 0:13</span>
+              </div>
+              <p class="demo-caption" id="demo-caption" data-demo-caption>Type practice to open the note. Guide circles Save with a ring, arrow and label.</p>
             </div>
             <p class="stage-caption">
-              Native app recording on macOS, with a synthetic desktop and practice note. The recording uses the solid surface; macOS 26+ can use system glass when available.
+              Native app window recording on macOS with a synthetic practice note. Uses the solid surface; macOS 26+ can use system glass when available.
             </p>
           </div>
         </div>
@@ -137,6 +165,9 @@
           </div>
           <figure class="media-panel app-card">
             <img
+              data-theme-image
+              data-dark="assets/app-help.png"
+              data-light="assets/app-help-light.png"
               src="assets/app-help.png"
               width="640"
               height="526"
@@ -178,7 +209,7 @@
         </div>
       </section>
 
-      <section class="section reveal" id="practice" aria-labelledby="practice-title">
+      <section class="section reveal section-panel" id="practice" aria-labelledby="practice-title">
         <div class="wrap">
           <div class="center-head">
             <h2 id="practice-title">Try ink on a practice note.</h2>
@@ -225,6 +256,9 @@
         <div class="wrap bar-layout">
           <figure class="media-panel app-card">
             <img
+              data-theme-image
+              data-dark="assets/app-options.png"
+              data-light="assets/app-options-light.png"
               src="assets/app-options.png"
               width="640"
               height="378"
@@ -241,7 +275,7 @@
             <ul class="bar-points">
               <li><strong>Minimise</strong><span><kbd>Cmd</kbd>+<kbd>K</kbd> on macOS or <kbd>Ctrl</kbd>+<kbd>K</kbd> on Windows and Linux. Tapping the hands also claps.</span></li>
               <li><strong>Theme</strong><span>Light or dark from Guide options. Temporary ink redraws in the current theme.</span></li>
-              <li><strong>Surface</strong><span>System glass on macOS 26+ when available. Elsewhere, and with Reduce Transparency, the bar is solid.</span></li>
+              <li><strong>Surface</strong><span>System glass on macOS 26+ only when the optional component is installed. Elsewhere, and with Reduce Transparency, the bar is solid.</span></li>
             </ul>
             <div class="hands-demo-row">
               <button class="hands-demo" type="button" data-clap aria-label="Clap the hands">
@@ -302,11 +336,11 @@
           </p>
           <div class="install-block">
             <div class="code-wrap">
-              <pre class="code-block"><code>git clone https://github.com/supaplane/supahand.git
+              <button class="copy-button" type="button" data-copy aria-label="Copy setup commands">Copy</button>
+              <pre class="code-block" role="region" aria-label="Setup commands" tabindex="0"><code>git clone https://github.com/supaplane/supahand.git
 cd supahand
 bun install --frozen-lockfile
 bun start</code></pre>
-              <button class="copy-button" type="button" data-copy aria-label="Copy setup commands">Copy</button>
             </div>
             <p class="install-help"><a href="docs/index.html#help">Fix a setup problem</a></p>
           </div>
@@ -402,7 +436,7 @@ bun start</code></pre>
         </div>
         <div class="footer-bottom">
           <span>Preview build. Not signed or released.</span>
-          <span>No analytics cookies. <a href="#main">Back to top</a></span>
+          <span>No analytics or cookies. <a href="#main">Back to top</a></span>
         </div>
       </div>
     </footer>

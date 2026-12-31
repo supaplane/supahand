@@ -3,6 +3,17 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      try {
+        var saved = localStorage.getItem("supahand.site.theme");
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+      } catch (error) {}
+    </script>
     <title>Accessibility - Supahand</title>
     <meta name="description" content="What has been checked in the site and the preview app, and what has not.">
     <meta name="theme-color" content="#121212">
@@ -96,7 +107,7 @@
             <li>The 30-second ink and 15-second recording limits cannot be changed.</li>
             <li>The window cannot be resized, and some panel text is small.</li>
             <li>Guide stays above other windows and may cover content.</li>
-            <li>The theme is not saved.</li>
+            <li>In the app, the theme is not saved.</li>
             <li>Glass on macOS and real microphones are not covered by automated checks.</li>
           </ul>
           </section>
@@ -140,7 +151,7 @@
       </div>
       <div class="wrap footer-bottom">
         <span>Preview build. Not signed or released.</span>
-        <span>No analytics cookies.</span>
+        <span>No analytics or cookies.</span>
       </div>
     </footer>
   </body>

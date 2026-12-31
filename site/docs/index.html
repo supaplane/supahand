@@ -3,6 +3,17 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      try {
+        var saved = localStorage.getItem("supahand.site.theme");
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+      } catch (error) {}
+    </script>
     <title>Guide docs - Supahand</title>
     <meta
       name="description"
@@ -102,11 +113,11 @@
             <h2 id="start-title">Run Guide</h2>
             <p>You need Git, Bun 1.3.14 and Node.js 22 or later.</p>
             <div class="code-wrap">
-              <pre class="code-block"><code>git clone https://github.com/supaplane/supahand.git
+              <button class="copy-button" type="button" data-copy aria-label="Copy setup commands">Copy</button>
+              <pre class="code-block" role="region" aria-label="Setup commands" tabindex="0"><code>git clone https://github.com/supaplane/supahand.git
 cd supahand
 bun install --frozen-lockfile
 bun start</code></pre>
-              <button class="copy-button" type="button" data-copy aria-label="Copy setup commands">Copy</button>
             </div>
             <p>
               Guide opens near the top centre of your main screen. Setup needs a network connection. After that, typed commands work offline. No account is needed.
@@ -189,6 +200,9 @@ bun start</code></pre>
             </p>
             <figure class="doc-figure">
               <img
+                data-theme-image
+                data-dark="../assets/app-help.png"
+                data-light="../assets/app-help-light.png"
                 src="../assets/app-help.png"
                 width="640"
                 height="526"
@@ -232,6 +246,9 @@ bun start</code></pre>
             </p>
             <figure class="doc-figure">
               <img
+                data-theme-image
+                data-dark="../assets/app-options.png"
+                data-light="../assets/app-options-light.png"
                 src="../assets/app-options.png"
                 width="640"
                 height="378"
@@ -397,7 +414,7 @@ bun start</code></pre>
         </div>
         <div class="footer-bottom">
           <span>Preview build. Not signed or released.</span>
-          <span>No analytics cookies. <a href="#main">Back to top</a></span>
+          <span>No analytics or cookies. <a href="#main">Back to top</a></span>
         </div>
       </div>
     </footer>
