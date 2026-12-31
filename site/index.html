@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en-AU" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Supahand - Speak or type to Guide</title>
+    <meta
+      name="description"
+      content="An early desktop preview: a small floating bar for typed and on-device voice commands."
+    >
+    <meta name="theme-color" content="#121212">
+    <meta property="og:title" content="Supahand - Speak or type to Guide">
+    <meta
+      property="og:description"
+      content="An early desktop preview: a small floating bar for typed and on-device voice commands."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://supaplane.github.io/supahand/">
+    <meta property="og:image" content="https://supaplane.github.io/supahand/assets/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://supaplane.github.io/supahand/">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/fold.css">
+    <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/site.js" defer></script>
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id="hands-seam" maskUnits="userSpaceOnUse" x="-16" y="-16" width="78" height="72">
+          <rect x="-16" y="-16" width="78" height="72" fill="white" />
+          <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" stroke="black" stroke-width="4" fill="black" />
+        </mask>
+      </defs>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="Supahand home">
+          <svg class="fold-hands" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
+            <g mask="url(#hands-seam)">
+              <g data-palm="back"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)" /></g>
+            </g>
+            <g data-palm="front"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" /></g>
+            <path class="fold-impact" d="M17 -5l-3 -4 M24 -6v-5 M31 -4l4 -4" />
+          </svg>
+          <span>Supahand</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav-links">
+            <li><a href="docs/index.html">Docs</a></li>
+            <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
+            <li>
+              <button class="icon-button" type="button" data-theme-toggle aria-label="Switch to light theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z" />
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z" />
+                </svg>
+              </button>
+            </li>
+            <li class="nav-cta"><a class="btn btn-primary" href="#install">Run locally</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title">Speak or type to Guide.</h1>
+            <p class="hero-lead">
+              A small floating bar for local commands, on-device voice and ink on a practice note.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#install">Run locally</a>
+              <a class="btn btn-secondary" href="#commands">See commands</a>
+            </div>
+          </div>
+          <div class="hero-stage-wrap" data-demo>
+            <figure class="desktop-stage">
+              <video
+                muted
+                playsinline
+                loop
+                preload="metadata"
+                poster="assets/guide-poster-dark.png"
+                controls
+                aria-label="Recording of the native Supahand app on a desktop. Guide draws on a practice note as commands are typed and the Save and Search buttons are clicked."
+                aria-describedby="demo-caption"
+              >
+                <source src="assets/guide-demo-dark.webm" type="video/webm">
+                <source src="assets/guide-demo-dark.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <div class="demo-controls">
+              <div class="demo-bar">
+                <div class="demo-chapters" role="group" aria-label="Recording chapters">
+                  <button class="demo-chapter" type="button" data-chapter="circle" aria-pressed="true">Circle Save</button>
+                  <button class="demo-chapter" type="button" data-chapter="saved" aria-pressed="false">Click Save</button>
+                  <button class="demo-chapter" type="button" data-chapter="arrow" aria-pressed="false">Arrow Search</button>
+                  <button class="demo-chapter" type="button" data-chapter="box" aria-pressed="false">Box Search</button>
+                </div>
+                <button class="demo-toggle" type="button" data-demo-toggle aria-label="Play app recording">Play</button>
+              </div>
+              <p class="demo-caption" id="demo-caption" data-demo-caption>Circle Save draws a ring, arrow and Save label around Save.</p>
+            </div>
+            <p class="stage-caption">
+              Native app recording on macOS, with a synthetic desktop and practice note. The recording uses the solid surface; macOS 26+ can use system glass when available.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="commands" aria-labelledby="commands-title">
+        <div class="wrap split">
+          <div>
+            <h2 id="commands-title">Short commands, plain results.</h2>
+            <p class="section-lead">
+              Switch themes, mute the clap, minimise the bar or open settings. Guide does not answer open questions or control other apps yet.
+            </p>
+            <ul class="command-examples">
+              <li><code>switch to light mode</code><span>Use the light theme</span></li>
+              <li><code>dark mode</code><span>Use the dark theme</span></li>
+              <li><code>mute clap</code><span>Turn the clap sound off</span></li>
+              <li><code>minimise Guide</code><span>Minimise to the hands chip</span></li>
+              <li><code>voice settings</code><span>Open the voice panel</span></li>
+              <li><code>practice</code><span>Open the practice note</span></li>
+            </ul>
+            <p class="section-link"><a href="docs/index.html#commands">See all commands</a></p>
+          </div>
+          <figure class="media-panel app-card">
+            <img
+              src="assets/app-help.png"
+              width="640"
+              height="526"
+              alt="The Commands panel in Guide showing Switch to light mode, Switch to dark mode, Mute clap and Minimise Guide."
+              loading="lazy"
+            >
+            <figcaption>The Commands panel in the app. It shows a few examples; the docs list them all.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section reveal" id="voice" aria-labelledby="voice-title">
+        <div class="wrap voice-layout">
+          <div>
+            <h2 id="voice-title">Add voice if you want it.</h2>
+            <p class="section-lead">
+              Download a 672 MB model once, then speak commands locally. Typing always works without it.
+            </p>
+            <dl class="voice-metrics">
+              <div><dt>672 MB</dt><dd>one-time model download</dd></div>
+              <div><dt>15 seconds</dt><dd>maximum recording</dd></div>
+              <div><dt>On device</dt><dd>speech transcribed locally</dd></div>
+            </dl>
+            <p class="section-link"><a href="docs/index.html#voice">Set up voice</a></p>
+          </div>
+          <figure class="voice-bar">
+            <img
+              data-theme-image
+              data-dark="assets/app-bar.png"
+              data-light="assets/app-bar-light.png"
+              src="assets/app-bar.png"
+              width="640"
+              height="96"
+              alt="The Guide bar with the hands mark, Type a command field, amber microphone button and options dots."
+              loading="lazy"
+            >
+            <figcaption>The Guide bar. Tap the microphone to set up voice, or type straight away.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section reveal" id="practice" aria-labelledby="practice-title">
+        <div class="wrap">
+          <div class="center-head">
+            <h2 id="practice-title">Try ink on a practice note.</h2>
+            <p class="section-lead">
+              Type <code>practice</code> to open a note with two sample buttons. Guide circles Save, and you can still click through the ring.
+            </p>
+          </div>
+          <div class="practice-gallery">
+            <figure class="practice-shot">
+              <img
+                src="assets/app-note-circle-light.png"
+                width="640"
+                height="418"
+                alt="Guide in the light theme circling Save on the practice note, with the ring, arrow and Save label visible."
+                loading="lazy"
+              >
+              <figcaption>Circle Save, light theme. The ink sits above the note; the Save button underneath still works.</figcaption>
+            </figure>
+            <figure class="practice-shot">
+              <img
+                src="assets/app-note-arrow-dark.png"
+                width="640"
+                height="418"
+                alt="Guide in the dark theme drawing an arrow to Search on the practice note."
+                loading="lazy"
+              >
+              <figcaption>Arrow Search, dark theme. Ink clears on Escape or after 30 seconds.</figcaption>
+            </figure>
+          </div>
+          <ul class="practice-commands" aria-label="Practice commands">
+            <li><code>practice</code></li>
+            <li><code>circle save</code></li>
+            <li><code>arrow search</code></li>
+            <li><code>box save</code></li>
+            <li><code>highlight search</code></li>
+            <li><code>undo</code></li>
+            <li><code>clear</code></li>
+          </ul>
+          <p class="section-link center-link"><a href="docs/index.html#practice">How the practice note works</a></p>
+        </div>
+      </section>
+
+      <section class="section reveal" id="bar" aria-labelledby="bar-title">
+        <div class="wrap bar-layout">
+          <figure class="media-panel app-card">
+            <img
+              src="assets/app-options.png"
+              width="640"
+              height="378"
+              alt="Guide options panel showing Commands, Voice settings, Light theme, Clap sound, Minimise and Quit Supahand."
+              loading="lazy"
+            >
+            <figcaption>Guide options, opened from the three dots.</figcaption>
+          </figure>
+          <div>
+            <h2 id="bar-title">A small bar that folds away.</h2>
+            <p class="section-lead">
+              Drag the dotted grip to move Guide. Tap the hands to fold it to a 60 × 48 chip, or use the keyboard shortcut.
+            </p>
+            <ul class="bar-points">
+              <li><strong>Minimise</strong><span><kbd>Cmd</kbd>+<kbd>K</kbd> on macOS or <kbd>Ctrl</kbd>+<kbd>K</kbd> on Windows and Linux. Tapping the hands also claps.</span></li>
+              <li><strong>Theme</strong><span>Light or dark from Guide options. Temporary ink redraws in the current theme.</span></li>
+              <li><strong>Surface</strong><span>System glass on macOS 26+ when available. Elsewhere, and with Reduce Transparency, the bar is solid.</span></li>
+            </ul>
+            <div class="hands-demo-row">
+              <button class="hands-demo" type="button" data-clap aria-label="Clap the hands">
+                <svg class="fold-hands" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
+                  <defs>
+                    <mask id="hands-seam-demo" maskUnits="userSpaceOnUse" x="-16" y="-16" width="78" height="72">
+                      <rect x="-16" y="-16" width="78" height="72" fill="white" />
+                      <g data-palm="front"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" stroke="black" stroke-width="4" fill="black" /></g>
+                    </mask>
+                  </defs>
+                  <g mask="url(#hands-seam-demo)">
+                    <g data-palm="back"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)" /></g>
+                  </g>
+                  <g data-palm="front"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" /></g>
+                  <path class="fold-impact" d="M17 -5l-3 -4 M24 -6v-5 M31 -4l4 -4" />
+                </svg>
+                <span>Tap the hands</span>
+              </button>
+              <p class="hands-demo-note">The same 220 ms clap plays in Guide. Sound stays off on this site.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="access" aria-labelledby="access-title">
+        <div class="wrap narrow">
+          <h2 id="access-title">What Guide can reach.</h2>
+          <p class="section-lead">
+            No account, screen recording or accessibility permission. The microphone is used only when you record. Guide cannot click or type for you.
+          </p>
+          <div class="scope-grid">
+            <div class="scope-item">
+              <h3>Commands and knowledge</h3>
+              <p>Typed or spoken phrases from a short local list. Guide does not answer open questions yet.</p>
+            </div>
+            <div class="scope-item">
+              <h3>Screen</h3>
+              <p>Guide cannot read other windows. Screen recording and accessibility access are not requested.</p>
+            </div>
+            <div class="scope-item">
+              <h3>Control</h3>
+              <p>Guide draws on its own practice note and has no path to click or type for you.</p>
+            </div>
+            <div class="scope-item">
+              <h3>Microphone and network</h3>
+              <p>The microphone opens only when you record. Network is used for setup and the voice download you start.</p>
+            </div>
+          </div>
+          <p class="section-link"><a href="privacy/index.html">Read the privacy policy</a></p>
+        </div>
+      </section>
+
+      <section class="section reveal" id="install" aria-labelledby="install-title">
+        <div class="wrap narrow">
+          <h2 id="install-title">Run locally.</h2>
+          <p class="section-lead">
+            You need Git, Bun 1.3.14 and Node.js 22 or later. Setup needs a network connection. After that, typed commands work offline.
+          </p>
+          <div class="install-block">
+            <div class="code-wrap">
+              <pre class="code-block"><code>git clone https://github.com/supaplane/supahand.git
+cd supahand
+bun install --frozen-lockfile
+bun start</code></pre>
+              <button class="copy-button" type="button" data-copy aria-label="Copy setup commands">Copy</button>
+            </div>
+            <p class="install-help"><a href="docs/index.html#help">Fix a setup problem</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="faq" aria-labelledby="faq-title">
+        <div class="wrap narrow">
+          <h2 id="faq-title">Questions</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Can Guide control my computer?</summary>
+              <div class="faq-body">
+                <p>No. Commands change Guide or draw on its own practice note. Guide cannot click or type for you.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Can Guide see my screen?</summary>
+              <div class="faq-body">
+                <p>No. This preview does not read other windows. Screen recording and accessibility access are not requested.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Do I need the voice download?</summary>
+              <div class="faq-body">
+                <p>No. Typing works without it. Voice is an optional 672 MB download that transcribes speech on your computer.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Does my audio leave my computer?</summary>
+              <div class="faq-body">
+                <p>No. Audio is held in memory, transcribed locally and not saved. The model download connects to the host named in the credits.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Is there a signed release?</summary>
+              <div class="faq-body">
+                <p>No. Run it from source. Packaging and signing are tracked separately.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a class="footer-brand" href="index.html">
+              <svg class="fold-hands" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
+                <g mask="url(#hands-seam)">
+                  <g data-palm="back"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)" /></g>
+                </g>
+                <g data-palm="front"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" /></g>
+                <path class="fold-impact" d="M17 -5l-3 -4 M24 -6v-5 M31 -4l4 -4" />
+              </svg>
+              Supahand
+            </a>
+            <p class="footer-note">A small desktop guide you can speak or type to. Early preview.</p>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <p class="footer-heading">Product</p>
+            <ul class="footer-links">
+              <li><a href="#commands">Commands</a></li>
+              <li><a href="#voice">Voice</a></li>
+              <li><a href="#practice">Practice note</a></li>
+              <li><a href="#bar">The bar</a></li>
+              <li><a href="#install">Run locally</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Docs and source">
+            <p class="footer-heading">Docs and source</p>
+            <ul class="footer-links">
+              <li><a href="docs/index.html#start">Quickstart</a></li>
+              <li><a href="docs/index.html#guide">Use the Guide bar</a></li>
+              <li><a href="docs/index.html#commands">Commands</a></li>
+              <li><a href="docs/index.html#voice">Set up voice</a></li>
+              <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/supaplane/supahand/issues" rel="noopener">Issues</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Trust and policies">
+            <p class="footer-heading">Trust and policies</p>
+            <ul class="footer-links">
+              <li><a href="privacy/index.html">Privacy</a></li>
+              <li><a href="terms/index.html">Terms</a></li>
+              <li><a href="security/index.html">Security</a></li>
+              <li><a href="accessibility/index.html">Accessibility</a></li>
+              <li><a href="credits/index.html">Credits</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>Preview build. Not signed or released.</span>
+          <span>No analytics cookies. <a href="#main">Back to top</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

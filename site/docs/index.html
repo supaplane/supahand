@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en-AU" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Guide docs - Supahand</title>
+    <meta
+      name="description"
+      content="Run the preview, type or say a command, and add on-device voice if you want it."
+    >
+    <meta name="theme-color" content="#121212">
+    <meta property="og:title" content="Guide docs - Supahand">
+    <meta
+      property="og:description"
+      content="Run the preview, type or say a command, and add on-device voice if you want it."
+    >
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://supaplane.github.io/supahand/docs/">
+    <meta property="og:image" content="https://supaplane.github.io/supahand/assets/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://supaplane.github.io/supahand/docs/">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../assets/fold.css">
+    <link rel="stylesheet" href="../assets/site.css">
+    <script src="../assets/site.js" defer></script>
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id="hands-seam" maskUnits="userSpaceOnUse" x="-16" y="-16" width="78" height="72">
+          <rect x="-16" y="-16" width="78" height="72" fill="white" />
+          <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" stroke="black" stroke-width="4" fill="black" />
+        </mask>
+      </defs>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../index.html" aria-label="Supahand home">
+          <svg class="fold-hands" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
+            <g mask="url(#hands-seam)">
+              <g data-palm="back"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)" /></g>
+            </g>
+            <g data-palm="front"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" /></g>
+            <path class="fold-impact" d="M17 -5l-3 -4 M24 -6v-5 M31 -4l4 -4" />
+          </svg>
+          <span>Supahand</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav-links">
+            <li><a href="index.html" aria-current="page">Docs</a></li>
+            <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
+            <li>
+              <button class="icon-button" type="button" data-theme-toggle aria-label="Switch to light theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z" />
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z" />
+                </svg>
+              </button>
+            </li>
+            <li class="nav-cta"><a class="btn btn-primary" href="../index.html#install">Run locally</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="docs-hero">
+        <div class="wrap">
+          <h1>Use Guide</h1>
+          <p class="lead">
+            Run the preview, type or say a command, and add on-device voice if you want it.
+          </p>
+        </div>
+      </div>
+
+      <div class="wrap docs-layout">
+        <aside class="docs-sidebar" aria-label="On this page">
+          <p class="sidebar-label">On this page</p>
+          <ul>
+            <li><a href="#start" aria-current="location">Run Guide</a></li>
+            <li><a href="#guide">Use the Guide bar</a></li>
+            <li><a href="#commands">Type or say a command</a></li>
+            <li><a href="#voice">Set up voice</a></li>
+            <li><a href="#clap">Clap the hands</a></li>
+            <li><a href="#appearance">Change the theme and surface</a></li>
+            <li><a href="#practice">Try ink on a practice note</a></li>
+            <li><a href="#help">Fix a problem</a></li>
+            <li><a href="#permissions">Permissions and privacy</a></li>
+            <li><a href="#developer">Developer resources</a></li>
+          </ul>
+        </aside>
+
+        <div class="docs-content">
+          <section class="doc-section" id="start" aria-labelledby="start-title">
+            <h2 id="start-title">Run Guide</h2>
+            <p>You need Git, Bun 1.3.14 and Node.js 22 or later.</p>
+            <div class="code-wrap">
+              <pre class="code-block"><code>git clone https://github.com/supaplane/supahand.git
+cd supahand
+bun install --frozen-lockfile
+bun start</code></pre>
+              <button class="copy-button" type="button" data-copy aria-label="Copy setup commands">Copy</button>
+            </div>
+            <p>
+              Guide opens near the top centre of your main screen. Setup needs a network connection. After that, typed commands work offline. No account is needed.
+            </p>
+            <figure class="doc-figure">
+              <img
+                data-theme-image
+                data-dark="../assets/app-bar.png"
+                data-light="../assets/app-bar-light.png"
+                src="../assets/app-bar.png"
+                width="640"
+                height="96"
+                alt="The Guide bar with the hands mark, Type a command field, amber microphone button and options dots."
+                loading="lazy"
+              >
+              <figcaption>Guide opens as a 320 × 48 floating bar.</figcaption>
+            </figure>
+          </section>
+
+          <section class="doc-section" id="guide" aria-labelledby="guide-title">
+            <h2 id="guide-title">Use the Guide bar</h2>
+            <p>
+              The bar has a drag grip, the hands, a command field, a microphone and options. Type a command, then press Enter or choose the send arrow. Press Up in an empty field to bring back your last command.
+            </p>
+            <h3 id="shortcuts">Move, minimise and quit</h3>
+            <p>
+              Drag the dotted grip to move Guide. Guide stays above other windows. Choose the hands to minimise or reopen it. To quit, open <strong>Guide options</strong>, then choose <strong>Quit Supahand</strong>.
+            </p>
+            <div class="table-wrap" role="region" aria-label="Keyboard shortcuts" tabindex="0">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Action</th>
+                    <th scope="col">Keys, with Guide focused</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Send</td><td><kbd>Enter</kbd></td></tr>
+                  <tr><td>Recall the last command</td><td><kbd>Up</kbd>, in an empty field</td></tr>
+                  <tr><td>Minimise or reopen</td><td><kbd>Cmd</kbd>+<kbd>K</kbd> on macOS, <kbd>Ctrl</kbd>+<kbd>K</kbd> elsewhere</td></tr>
+                  <tr><td>Hold to talk</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd>, in an empty field</td></tr>
+                  <tr><td>Cancel, close panels and clear ink</td><td><kbd>Escape</kbd></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="doc-section" id="commands" aria-labelledby="commands-title">
+            <h2 id="commands-title">Type or say a command</h2>
+            <p>
+              Guide understands a short list of English commands. Use the whole phrase. Capitals, a closing full stop and a leading "please" are fine. Anything else stays in the field so you can correct it.
+            </p>
+            <div class="table-wrap" role="region" aria-label="Command reference" tabindex="0">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">To</th>
+                    <th scope="col">Type or say</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Use the light theme</td><td><code>switch to light mode</code></td></tr>
+                  <tr><td>Use the dark theme</td><td><code>switch to dark mode</code></td></tr>
+                  <tr><td>Minimise Guide</td><td><code>minimise Guide</code></td></tr>
+                  <tr><td>Open options</td><td><code>open settings</code></td></tr>
+                  <tr><td>Open voice settings</td><td><code>voice settings</code></td></tr>
+                  <tr><td>Show command help</td><td><code>help</code></td></tr>
+                  <tr><td>Turn the clap sound off or on</td><td><code>mute clap</code> or <code>unmute clap</code></td></tr>
+                  <tr><td>Open the practice note</td><td><code>practice</code></td></tr>
+                  <tr><td>Undo or clear ink</td><td><code>undo</code> or <code>clear</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              To draw, say one of <code>circle</code>, <code>show</code>, <code>box</code>, <code>highlight</code>, <code>label</code>, <code>arrow</code>, <code>step</code> or <code>path</code>, followed by <code>Save</code> or <code>Search</code>. These refer only to the buttons on the practice note.
+            </p>
+            <h3 id="command-help">Find commands in the app</h3>
+            <p>
+              Type <code>help</code>, or open <strong>Guide options</strong>, then <strong>Commands</strong>. The panel shows a few examples. This page has the full list.
+            </p>
+            <figure class="doc-figure">
+              <img
+                src="../assets/app-help.png"
+                width="640"
+                height="526"
+                alt="The Commands panel in Guide showing Switch to light mode, Switch to dark mode, Mute clap and Minimise Guide."
+                loading="lazy"
+              >
+              <figcaption>The Commands panel in Guide.</figcaption>
+            </figure>
+          </section>
+
+          <section class="doc-section" id="voice" aria-labelledby="voice-title">
+            <h2 id="voice-title">Set up voice</h2>
+            <p>Voice is optional. It turns speech into text on your computer.</p>
+            <h3 id="voice-download">Download the model</h3>
+            <ol>
+              <li>Choose the microphone to open <strong>Voice settings</strong>.</li>
+              <li>Choose <strong>Download · 672 MB</strong>. Keep at least that much disk space free.</li>
+              <li>Wait while Guide downloads and checks four files.</li>
+            </ol>
+            <p>
+              Choose <strong>Pause</strong> to stop and <strong>Resume</strong> to continue. <strong>Discard</strong> deletes a paused or failed download. If you quit part way, the button says Download again and reuses what was saved.
+            </p>
+            <h3 id="voice-use">Record a command</h3>
+            <p>
+              Choose the microphone, wait for <strong>Listening…</strong>, speak, then choose stop. Or hold <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> in an empty field and release when you finish.
+            </p>
+            <p>
+              The command runs as soon as it is transcribed. Recording stops at 15 seconds. Escape cancels, and so does switching to another window while recording. Guide uses your system's default microphone.
+            </p>
+            <h3 id="voice-remove">Remove the model</h3>
+            <p>Open <strong>Voice settings</strong>, then choose <strong>Remove model</strong>. Typed commands keep working.</p>
+          </section>
+
+          <section class="doc-section" id="clap" aria-labelledby="clap-title">
+            <h2 id="clap-title">Clap the hands</h2>
+            <p>
+              Click or tap the hands to minimise or reopen Guide with a clap. Keyboard activation and <kbd>Cmd</kbd>+<kbd>K</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd> fold without one.
+            </p>
+            <p>
+              To change the sound, use <strong>Guide options</strong>, then <strong>Clap sound</strong>, or type <code>mute clap</code>. Guide remembers this choice. Reduced motion stops the animation but not the sound.
+            </p>
+            <figure class="doc-figure">
+              <img
+                src="../assets/app-options.png"
+                width="640"
+                height="378"
+                alt="Guide options panel showing Commands, Voice settings, Light theme, Clap sound, Minimise and Quit Supahand."
+                loading="lazy"
+              >
+              <figcaption>Guide options, including the Clap sound switch.</figcaption>
+            </figure>
+          </section>
+
+          <section class="doc-section" id="appearance" aria-labelledby="appearance-title">
+            <h2 id="appearance-title">Change the theme and surface</h2>
+            <p>
+              Open <strong>Guide options</strong> and choose <strong>Light theme</strong> or <strong>Dark theme</strong>. Guide starts dark each time.
+            </p>
+            <p>
+              On macOS 26 or later, Guide can use the system glass material if the optional component installed. Otherwise the bar is solid. Reduce Transparency and increased contrast also make it solid.
+            </p>
+          </section>
+
+          <section class="doc-section" id="practice" aria-labelledby="practice-title">
+            <h2 id="practice-title">Try ink on a practice note</h2>
+            <p>
+              Type <code>practice</code>. A note opens below the bar with <strong>Search</strong> and <strong>Save</strong> buttons, and Guide circles Save. Click Save through the circle. The note shows <strong>Notes saved</strong>.
+            </p>
+            <p>
+              Try <code>arrow Search</code>, <code>box Save</code> or <code>highlight Search</code>. Ink appears only on this note, not on other apps.
+            </p>
+            <figure class="doc-figure">
+              <img
+                data-theme-image
+                data-dark="../assets/app-note-circle-dark.png"
+                data-light="../assets/app-note-circle-light.png"
+                src="../assets/app-note-circle-dark.png"
+                width="640"
+                height="418"
+                alt="Guide circling Save on the practice note, with the ring, arrow and Save label visible."
+                loading="lazy"
+              >
+              <figcaption>Circle Save on the practice note.</figcaption>
+            </figure>
+            <h3 id="clear">Undo and clear</h3>
+            <p>
+              <strong>Undo</strong> appears after a second drawing and restores the previous one. Press Escape or choose <strong>Clear</strong> to remove all ink. Ink also clears 30 seconds after your latest drawing. The note closes when the ink clears.
+            </p>
+          </section>
+
+          <section class="doc-section" id="help" aria-labelledby="help-title">
+            <h2 id="help-title">Fix a problem</h2>
+            <h3 id="help-setup">Setup</h3>
+            <ul>
+              <li><strong>Install fails:</strong> check your Bun and Node.js versions, then run the install command again.</li>
+              <li><strong>Cannot see Guide:</strong> look near the top centre of your main screen. It may be minimised to the hands.</li>
+            </ul>
+            <h3 id="help-voice">Voice</h3>
+            <ul>
+              <li><strong>"Voice isn't available on this build":</strong> the speech component did not load. Run the install command again. If the message stays, use typing.</li>
+              <li><strong>"Download or verification failed":</strong> check your connection and choose <strong>Retry</strong>. One attempt stops after 30 minutes.</li>
+              <li><strong>"Free up space and retry":</strong> free disk space, then choose <strong>Retry</strong>.</li>
+              <li><strong>"Allow microphone access in system settings":</strong> allow access there, then try again. The system may list a name other than Supahand.</li>
+              <li><strong>Microphone unavailable or disconnected:</strong> check your default input.</li>
+              <li><strong>"No speech heard":</strong> move closer to the microphone and record again.</li>
+              <li><strong>The hold shortcut does nothing:</strong> focus Guide and empty the field first.</li>
+            </ul>
+            <h3 id="help-bar">Commands and ink</h3>
+            <ul>
+              <li><strong>"Unknown command":</strong> edit the text, or type <code>help</code>.</li>
+              <li><strong>The ink disappeared:</strong> run the command again. Ink lasts 30 seconds.</li>
+              <li><strong>The theme went back to dark:</strong> the preview does not save it yet.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section" id="permissions" aria-labelledby="permissions-title">
+            <h2 id="permissions-title">Permissions and privacy</h2>
+            <div class="table-wrap" role="region" aria-label="Permissions" tabindex="0">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Access</th>
+                    <th scope="col">When Guide uses it</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Microphone</td><td>Only when you start recording</td></tr>
+                  <tr><td>Network</td><td>Setup, and the voice download you start</td></tr>
+                  <tr><td>Screen recording</td><td>Not requested</td></tr>
+                  <tr><td>Accessibility access</td><td>Not requested</td></tr>
+                  <tr><td>Control of your mouse or keyboard</td><td>Not built into Guide</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Audio is transcribed on your computer and is not saved. See the <a href="../privacy/index.html">privacy policy</a> for what stays on disk.
+            </p>
+          </section>
+
+          <section class="doc-section" id="developer" aria-labelledby="developer-title">
+            <h2 id="developer-title">Developer resources</h2>
+            <p>
+              <a href="https://github.com/supaplane/supahand#readme">Read the project README</a> for build, test and design notes.
+            </p>
+            <ul>
+              <li><a href="https://github.com/supaplane/supahand/blob/main/docs/design.md">Design system notes</a></li>
+              <li><a href="https://github.com/supaplane/supahand/blob/main/docs/architecture.md">Architecture</a></li>
+              <li><a href="https://github.com/supaplane/supahand/blob/main/docs/validation.md">Validation</a></li>
+            </ul>
+            <nav class="doc-footer-nav" aria-label="Docs footer">
+              <a href="../index.html">Back to Supahand</a>
+              <a href="../index.html#install">Run locally</a>
+            </nav>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a class="footer-brand" href="../index.html">
+              <svg class="fold-hands" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
+                <g mask="url(#hands-seam)">
+                  <g data-palm="back"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)" /></g>
+                </g>
+                <g data-palm="front"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" /></g>
+                <path class="fold-impact" d="M17 -5l-3 -4 M24 -6v-5 M31 -4l4 -4" />
+              </svg>
+              Supahand
+            </a>
+            <p class="footer-note">A small desktop guide you can speak or type to. Early preview.</p>
+          </div>
+          <nav class="footer-col" aria-label="Product">
+            <p class="footer-heading">Product</p>
+            <ul class="footer-links">
+              <li><a href="../index.html#commands">Commands</a></li>
+              <li><a href="../index.html#voice">Voice</a></li>
+              <li><a href="../index.html#practice">Practice note</a></li>
+              <li><a href="../index.html#bar">The bar</a></li>
+              <li><a href="../index.html#install">Run locally</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Docs and source">
+            <p class="footer-heading">Docs and source</p>
+            <ul class="footer-links">
+              <li><a href="#start">Quickstart</a></li>
+              <li><a href="#guide">Use the Guide bar</a></li>
+              <li><a href="#commands">Commands</a></li>
+              <li><a href="#voice">Set up voice</a></li>
+              <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
+              <li><a href="https://github.com/supaplane/supahand/issues" rel="noopener">Issues</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Trust and policies">
+            <p class="footer-heading">Trust and policies</p>
+            <ul class="footer-links">
+              <li><a href="../privacy/index.html">Privacy</a></li>
+              <li><a href="../terms/index.html">Terms</a></li>
+              <li><a href="../security/index.html">Security</a></li>
+              <li><a href="../accessibility/index.html">Accessibility</a></li>
+              <li><a href="../credits/index.html">Credits</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>Preview build. Not signed or released.</span>
+          <span>No analytics cookies. <a href="#main">Back to top</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
