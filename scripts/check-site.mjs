@@ -24,6 +24,7 @@ for (const asset of [
   "accessibility/index.html",
   "credits/index.html",
   "assets/site.css",
+  "assets/lit.css",
   "assets/site.js",
   "assets/favicon.svg",
   "assets/app-bar.png",

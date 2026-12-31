@@ -352,15 +352,35 @@
   }
   applyTheme(savedTheme);
 
+  const preloaded = new Set();
+  const preloadTheme = (theme) => {
+    document.querySelectorAll("[data-theme-image]").forEach((image) => {
+      const source = theme === "light" ? image.dataset.light : image.dataset.dark;
+      if (!source || preloaded.has(source)) return;
+      preloaded.add(source);
+      const preload = new Image();
+      preload.src = source;
+    });
+  };
+  themeToggle?.addEventListener("pointerenter", () => preloadTheme(currentTheme === "dark" ? "light" : "dark"));
+  themeToggle?.addEventListener("focus", () => preloadTheme(currentTheme === "dark" ? "light" : "dark"));
+
   themeToggle?.addEventListener("click", () => {
     const next = currentTheme === "dark" ? "light" : "dark";
-    try {
-      window.localStorage.setItem(themeKey, next);
-    } catch {
-      /* The theme still applies for this page view when storage is unavailable. */
+    const swap = () => {
+      try {
+        window.localStorage.setItem(themeKey, next);
+      } catch {
+        /* The theme still applies for this page view when storage is unavailable. */
+      }
+      applyTheme(next);
+      announce(next === "dark" ? "Dark theme applied." : "Light theme applied.");
+    };
+    if (document.startViewTransition && !prefersReducedMotion?.matches) {
+      document.startViewTransition(swap);
+    } else {
+      swap();
     }
-    applyTheme(next);
-    announce(next === "dark" ? "Dark theme applied." : "Light theme applied.");
   });
 
   prefersLight?.addEventListener?.("change", (event) => {
@@ -410,25 +430,25 @@
     });
   });
 
-  /* Reveal on scroll: content is visible without JS; JS opts into the transition. */
+  /* Individual element reveals and the one-time ink ring. Content stays visible without JS. */
 
-  const reveals = [...document.querySelectorAll(".reveal")];
-  if (reveals.length) {
-    if ("IntersectionObserver" in window) {
-      const revealObserver = new IntersectionObserver(
+  const rises = [...document.querySelectorAll(".rise,.rise-media,.ring")];
+  if (rises.length) {
+    if (!("IntersectionObserver" in window)) {
+      rises.forEach((element) => element.classList.add("is-in"));
+    } else {
+      const riseObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              revealObserver.unobserve(entry.target);
+              entry.target.classList.add("is-in");
+              riseObserver.unobserve(entry.target);
             }
           });
         },
-        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+        { rootMargin: "0px 0px -12% 0px", threshold: 0 },
       );
-      reveals.forEach((element) => revealObserver.observe(element));
-    } else {
-      reveals.forEach((element) => element.classList.add("is-visible"));
+      rises.forEach((element) => riseObserver.observe(element));
     }
   }
 
