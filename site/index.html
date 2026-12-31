@@ -34,8 +34,9 @@
     <link rel="canonical" href="https://supaplane.github.io/supahand/">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/fold.css">
-    <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/lit.css">
+    <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/lit.css"><link rel="stylesheet" href="assets/desk.css">
     <script src="assets/site.js" defer></script>
+    <script src="assets/desk.js" defer></script>
   </head>
   <body>
     <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -99,19 +100,36 @@
         <div class="hero-stage-wrap" data-demo>
 
           <figure class="desktop-stage">
-            <video
-              muted
-              playsinline
-              loop
-              preload="metadata"
-              poster="assets/guide-poster-dark.png"
-              controls
-              aria-label="Native app window recording of the Supahand practice note. Type practice, click Save through the ring, then try Arrow Search and Box Search."
-              aria-describedby="demo-caption"
-            >
-              <source src="assets/guide-demo-dark.webm" type="video/webm">
-              <source src="assets/guide-demo-dark.mp4" type="video/mp4">
-            </video>
+            <div class="desk desk-view" data-desk data-os="mac" role="group" tabindex="0" aria-label="Desktop scene" aria-describedby="desk-help">
+              <div class="desk-world" data-desk-world>
+                <div class="desk-win" aria-hidden="true">
+                  <div class="desk-win-bar"><span class="desk-lights"><i></i><i></i><i></i></span><span class="desk-win-name">Untitled</span>
+                    <span class="desk-caps"><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg><svg viewBox="0 0 10 10"><path d="M.6.6h8.8v8.8H.6z"/></svg><svg viewBox="0 0 10 10"><path d="m.5.5 9 9m0-9-9 9"/></svg></span></div>
+                </div>
+                <div class="desk-menubar" aria-hidden="true"><b>Supahand</b><span class="opt">File</span><span class="opt">Edit</span><span class="opt">View</span><span class="opt">Window</span><span class="opt">Help</span>
+                  <span class="end"><svg viewBox="0 0 24 12"><rect x=".6" y=".6" width="20" height="10.8" rx="3"/><path d="M22.6 4v4"/><rect x="2.6" y="2.6" width="13" height="6.8" rx="1.4" fill="currentColor" stroke="none"/></svg><span>Thu 10:24</span></span></div>
+                <div class="desk-taskbar" aria-hidden="true">
+                  <span class="desk-task"><svg viewBox="0 0 22 22"><circle cx="9.5" cy="9.5" r="6"/><path d="m14 14 5 5"/></svg></span>
+                  <span class="desk-task"><svg viewBox="0 0 22 22"><path d="M2.5 6.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg></span>
+                  <span class="desk-task"><svg viewBox="0 0 22 22"><path d="M5 2.5h8l4 4v13H5zM8 10h6M8 13.5h6"/></svg></span>
+                  <span class="desk-task is-on"><img src="assets/favicon.svg" alt="" width="22" height="22"></span>
+                  <span class="desk-clock">10:24 am<br>31/12/2026</span></div>
+                <div class="desk-guide" data-desk-guide data-note="open"><video
+                    muted
+                    playsinline
+                    loop
+                    preload="metadata"
+                    poster="assets/guide-poster-dark.png"
+                    controls
+                    aria-label="Native app window recording of the Supahand practice note. Type practice, click Save through the ring, then try Arrow Search and Box Search."
+                    aria-describedby="demo-caption"
+                  >
+                    <source src="assets/guide-demo-dark.mp4" type="video/mp4">
+                    <source src="assets/guide-demo-dark.webm" type="video/webm">
+                  </video></div>
+              </div>
+            </div>
+            <p class="sr-only" id="desk-help">Press plus or minus to zoom and 0 to reset. Arrow keys pan when zoomed in.</p>
           </figure>
           <div class="demo-controls">
             <div class="demo-bar">
@@ -125,6 +143,18 @@
                 <button class="demo-toggle" type="button" data-demo-toggle aria-label="Play app recording">Play</button>
                 <button class="demo-fullscreen" type="button" data-demo-fullscreen aria-label="Fullscreen recording">Fullscreen</button>
               </div>
+            </div>
+            <div class="demo-tools" data-desk-tools>
+              <fieldset class="desk-os"><legend class="sr-only">Desktop frame</legend>
+                <label><input type="radio" name="desk-os" value="mac" checked>macOS</label><label><input type="radio" name="desk-os" value="win">Windows</label></fieldset>
+              <div class="desk-zoom" role="group" aria-label="Zoom">
+                <button type="button" data-nudge="-1" aria-label="Pan left"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+                <button type="button" data-zoom="out" aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+                <button type="button" data-zoom="reset" aria-label="100%, reset zoom">100%</button>
+                <button type="button" data-zoom="in" aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+                <button type="button" data-nudge="1" aria-label="Pan right"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+              </div>
+              <span class="sr-only" role="status" data-desk-status></span>
             </div>
             <div class="demo-scrub">
               <input
@@ -142,7 +172,7 @@
             <p class="demo-caption" id="demo-caption" data-demo-caption>Type practice to open the note. Guide circles Save with a ring, arrow and label.</p>
           </div>
           <p class="stage-caption">
-            Native app window recording on macOS with a synthetic practice note. Uses the solid surface; macOS 26+ can use system glass when available.
+            Real Guide window, recorded on macOS with a synthetic practice note. The desktop around it is an illustration, including the Windows frame. Uses the solid surface; macOS 26+ can use system glass when available.
           </p>
         </div>
         </div>
@@ -332,6 +362,107 @@
 
 
 
+      <section class="section reveal" id="models" aria-labelledby="models-title">
+        <div class="wrap">
+          <div class="center-head">
+            <h2 class="rise" id="models-title">Local models. Open tools. Your keys.</h2>
+            <p class="section-lead rise" style="--i:1">
+              The preview runs offline with NVIDIA Parakeet on sherpa-onnx and ships as an Electron and React app. Bring-your-own-provider routing is planned next.
+            </p>
+          </div>
+          <div class="logo-groups">
+            <div class="logo-group rise-media">
+              <h3>In this preview</h3>
+              <ul class="logo-grid" aria-label="Models and tools used in this preview">
+                <li class="logo-item">
+                  <span class="logo-mark" style="--logo:url('logos/nvidia.svg')" aria-hidden="true"></span>
+                  <span class="logo-name">NVIDIA Parakeet</span>
+                  <span class="logo-role">Speech model</span>
+                </li>
+                <li class="logo-item">
+                  <span class="logo-mark" style="--logo:url('logos/huggingface.svg')" aria-hidden="true"></span>
+                  <span class="logo-name">Hugging Face</span>
+                  <span class="logo-role">Model files</span>
+                </li>
+                <li class="logo-item">
+                  <span class="logo-mark" style="--logo:url('logos/electron.svg')" aria-hidden="true"></span>
+                  <span class="logo-name">Electron</span>
+                  <span class="logo-role">Desktop app</span>
+                </li>
+                <li class="logo-item">
+                  <span class="logo-mark" style="--logo:url('logos/react.svg')" aria-hidden="true"></span>
+                  <span class="logo-name">React</span>
+                  <span class="logo-role">Interface</span>
+                </li>
+                <li class="logo-item">
+                  <span class="logo-mark" style="--logo:url('logos/bun.svg')" aria-hidden="true"></span>
+                  <span class="logo-name">Bun</span>
+                  <span class="logo-role">Runtime</span>
+                </li>
+                <li class="logo-item">
+                  <span class="logo-mark" style="--logo:url('logos/nodejs.svg')" aria-hidden="true"></span>
+                  <span class="logo-name">Node.js</span>
+                  <span class="logo-role">Tooling</span>
+                </li>
+                <li class="logo-item">
+                  <span class="logo-mark" style="--logo:url('logos/github.svg')" aria-hidden="true"></span>
+                  <span class="logo-name">GitHub</span>
+                  <span class="logo-role">Source and issues</span>
+                </li>
+              </ul>
+            </div>
+            <div class="logo-group logo-group-planned rise-media">
+              <div class="logo-group-head">
+                <h3>Bring your own model</h3>
+                <span class="planned-badge">Planned</span>
+              </div>
+              <p class="logo-note">
+                Provider routing is not enabled in this preview and no hosted model is called. When it ships, you choose a provider and bring your own key.
+              </p>
+              <ul class="logo-grid logo-grid-providers" aria-label="Planned provider logos">
+                <li class="logo-item">
+                  <span class="logo-mark" style="--logo:url('logos/openai.svg')" aria-hidden="true"></span>
+                  <span class="logo-name">OpenAI</span>
+                </li>
+                <li class="logo-item">
+                  <span class="logo-mark" style="--logo:url('logos/anthropic.svg')" aria-hidden="true"></span>
+                  <span class="logo-name">Anthropic</span>
+                </li>
+                <li class="logo-item">
+                  <span class="logo-mark" style="--logo:url('logos/gemini.svg')" aria-hidden="true"></span>
+                  <span class="logo-name">Google Gemini</span>
+                </li>
+                <li class="logo-item">
+                  <span class="logo-mark" style="--logo:url('logos/openrouter.svg')" aria-hidden="true"></span>
+                  <span class="logo-name">OpenRouter</span>
+                </li>
+                <li class="logo-item">
+                  <span class="logo-mark" style="--logo:url('logos/deepseek.svg')" aria-hidden="true"></span>
+                  <span class="logo-name">DeepSeek</span>
+                </li>
+                <li class="logo-item">
+                  <span class="logo-mark" style="--logo:url('logos/mistral.svg')" aria-hidden="true"></span>
+                  <span class="logo-name">Mistral</span>
+                </li>
+                <li class="logo-item">
+                  <span class="logo-mark" style="--logo:url('logos/ollama.svg')" aria-hidden="true"></span>
+                  <span class="logo-name">Ollama</span>
+                </li>
+                <li class="logo-item">
+                  <span class="logo-mark" style="--logo:url('logos/lmstudio.svg')" aria-hidden="true"></span>
+                  <span class="logo-name">LM Studio</span>
+                </li>
+                <li class="logo-item">
+                  <span class="logo-mark" style="--logo:url('logos/vllm.svg')" aria-hidden="true"></span>
+                  <span class="logo-name">vLLM</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p class="logo-credit">Marks identify the named products only. <a href="credits/index.html#credits-5">Logo credits</a></p>
+        </div>
+      </section>
+
       <section class="section reveal" id="faq" aria-labelledby="faq-title">
         <div class="wrap narrow">
           <h2 class="rise" id="faq-title">Questions</h2>
@@ -414,6 +545,7 @@ bun start</code></pre>
               <li><a href="#voice">Voice</a></li>
               <li><a href="#practice">Practice note</a></li>
               <li><a href="#bar">The bar</a></li>
+              <li><a href="#models">Models and BYOK</a></li>
               <li><a href="#install">Run locally</a></li>
             </ul>
           </nav>

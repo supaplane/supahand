@@ -110,6 +110,7 @@
   };
 
   const demo = document.querySelector("[data-demo]");
+  const deskView = demo?.querySelector("[data-desk]");
   const video = demo?.querySelector("video");
   const demoToggle = demo?.querySelector("[data-demo-toggle]");
   const demoProgress = demo?.querySelector("[data-demo-progress]");
@@ -126,6 +127,12 @@
 
   const chapterList = () => chapters[currentTheme] ?? chapters.dark;
   const chapterById = (id) => chapterList().find((chapter) => chapter.id === id) ?? chapterList()[0];
+  const restingTime = () => (currentTheme === "light" ? 1.6 : 1.87);
+  const seekTarget = (chapterId) => {
+    const chapter = chapterById(chapterId);
+    if (chapter.id === "circle" && prefersReducedMotion?.matches) return restingTime();
+    return chapter.time;
+  };
   const formatTime = (value) => {
     const total = Math.max(0, Math.floor(value || 0));
     return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
@@ -168,7 +175,8 @@
     if (video && seek && metadataReady) {
       pendingChapter = null;
       const duration = Number.isFinite(video.duration) ? video.duration : 0;
-      video.currentTime = duration ? Math.min(chapter.time, Math.max(0, duration - 0.05)) : chapter.time;
+      const target = seekTarget(chapter.id);
+      video.currentTime = duration ? Math.min(target, Math.max(0, duration - 0.05)) : target;
       syncProgress();
     }
   };
@@ -213,11 +221,13 @@
     video.playsInline = true;
     const onReady = () => {
       metadataReady = true;
-      const chapter = chapterById(pendingChapter ?? activeChapter);
+      const wantedChapter = pendingChapter ?? activeChapter;
+      const chapter = chapterById(wantedChapter);
       pendingChapter = null;
       const duration = Number.isFinite(video.duration) ? video.duration : 0;
-      if (video.currentTime < chapter.time - 0.05 || video.currentTime > chapter.time + 3) {
-        video.currentTime = duration ? Math.min(chapter.time, Math.max(0, duration - 0.05)) : chapter.time;
+      const target = seekTarget(chapter.id);
+      if (target > 0 || video.currentTime < chapter.time - 0.05 || video.currentTime > chapter.time + 3) {
+        video.currentTime = duration ? Math.min(target, Math.max(0, duration - 0.05)) : target;
       }
       syncProgress();
       syncToggle();
@@ -238,12 +248,12 @@
       syncProgress();
     });
 
-    if (demoFullscreen && document.fullscreenEnabled && video.requestFullscreen) {
+    if (demoFullscreen && document.fullscreenEnabled && demo?.requestFullscreen) {
       demoFullscreen.addEventListener("click", () => {
         if (document.fullscreenElement) {
           document.exitFullscreen().catch(() => {});
         } else {
-          video.requestFullscreen().catch(() => {});
+          demo.requestFullscreen().catch(() => {});
         }
       });
       document.addEventListener("fullscreenchange", syncFullscreen);
@@ -271,7 +281,7 @@
         },
         { threshold: 0.35 },
       );
-      videoObserver.observe(video);
+      videoObserver.observe(deskView ?? video);
     } else {
       inView = true;
     }
@@ -289,6 +299,12 @@
       if (!video) return;
       if (prefersReducedMotion.matches) {
         if (!video.paused) video.pause();
+        if (metadataReady && activeChapter === "circle") {
+          const duration = Number.isFinite(video.duration) ? video.duration : 0;
+          const target = restingTime();
+          video.currentTime = duration ? Math.min(target, Math.max(0, duration - 0.05)) : target;
+          syncProgress();
+        }
       } else {
         attemptPlay();
       }
@@ -311,13 +327,13 @@
       if (background && background !== "rgba(0, 0, 0, 0)") themeMeta.setAttribute("content", background);
     }
     if (video) {
-      const wanted = [`assets/guide-demo-${currentTheme}.webm`, `assets/guide-demo-${currentTheme}.mp4`];
+      const wanted = [`assets/guide-demo-${currentTheme}.mp4`, `assets/guide-demo-${currentTheme}.webm`];
       const poster = currentTheme === "light" ? "assets/guide-poster-light.png" : "assets/guide-poster-dark.png";
       const sources = [...video.querySelectorAll("source")];
       const matches = sources[0]?.getAttribute("src") === wanted[0];
       if (!matches) {
         const wasPlaying = !video.paused && !video.ended;
-        const chapter = chapterById(pendingChapter ?? activeChapter);
+        const chapterId = pendingChapter ?? activeChapter;
         pendingChapter = null;
         sources.forEach((source, index) => {
           source.src = wanted[index];
@@ -328,7 +344,8 @@
         const restore = () => {
           metadataReady = true;
           const duration = Number.isFinite(video.duration) ? video.duration : 0;
-          video.currentTime = duration ? Math.min(chapter.time, Math.max(0, duration - 0.05)) : chapter.time;
+          const target = seekTarget(chapterId);
+          video.currentTime = duration ? Math.min(target, Math.max(0, duration - 0.05)) : target;
           syncProgress();
           syncToggle();
           if (wasPlaying || canAutoplay()) video.play().catch(() => syncToggle());
@@ -364,6 +381,7 @@
   };
   themeToggle?.addEventListener("pointerenter", () => preloadTheme(currentTheme === "dark" ? "light" : "dark"));
   themeToggle?.addEventListener("focus", () => preloadTheme(currentTheme === "dark" ? "light" : "dark"));
+  themeToggle?.addEventListener("pointerdown", () => preloadTheme(currentTheme === "dark" ? "light" : "dark"));
 
   themeToggle?.addEventListener("click", () => {
     const next = currentTheme === "dark" ? "light" : "dark";

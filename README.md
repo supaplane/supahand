@@ -33,7 +33,7 @@ The static website lives in `site/` and is published with GitHub Pages through `
 - Preview locally: run `python3 -m http.server --directory site`
 - Verify links, assets, Hands markup and Fold token sync: `node scripts/check-site.mjs`
 
-The landing page shows a real Electron recording of the practice note in dark and light themes, using the latest Hand/Fold tokens and the shared overlapping-hands mark. Supporting sections use captured app panels; the demo is not a website recreation of Guide. The site has no analytics cookies. Captures use synthetic notes as fixtures; no microphone or private screen data is included.
+The landing page shows a real Electron recording of the practice note in dark and light themes, cropped to its native window inside an illustrated macOS or Windows desktop with 100-200% zoom and pan. The desktop frame is a labelled illustration; the Guide window is the real recording. Supporting sections use captured app panels; the demo is not a website recreation of Guide. The site has no analytics cookies. Captures use synthetic notes as fixtures; no microphone or private screen data is included. The powered-by logo wall covers shipped models/tools and labels planned BYOK provider routing; marks are credited in [site/assets/logos/ATTRIBUTION.md](site/assets/logos/ATTRIBUTION.md) and on the Credits page. Scroll-linked transforms on large elements are intentionally omitted to keep scrolling at 60fps.
 
 ## Fold design system
 
