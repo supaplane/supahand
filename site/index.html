@@ -83,66 +83,65 @@
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <h1 id="hero-title">Speak or type to Guide.</h1>
-            <p class="hero-lead">
-              A small floating bar for local commands, on-device voice and ink on a practice note.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#install">Run locally</a>
-              <a class="btn btn-secondary" href="#commands">See commands</a>
-            </div>
+        <div class="hero-pattern" aria-hidden="true"></div>
+        <div class="wrap hero-center">
+          <h1 id="hero-title">Speak or type to Guide.</h1>
+          <p class="hero-lead">
+            A small floating bar for local commands, on-device voice and ink on a practice note.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#install">Run locally</a>
+            <a class="btn btn-secondary" href="#commands">See commands</a>
           </div>
-          <div class="hero-stage-wrap" data-demo>
-            <div class="hero-backdrop" aria-hidden="true"></div>
-            <figure class="desktop-stage">
-              <video
-                muted
-                playsinline
-                loop
-                preload="metadata"
-                poster="assets/guide-poster-dark.png"
-                controls
-                aria-label="Native app window recording of the Supahand practice note. Type practice, click Save through the ring, then try Arrow Search and Box Search."
-                aria-describedby="demo-caption"
+        </div>
+        <div class="hero-stage-wrap" data-demo>
+          <div class="hero-backdrop" aria-hidden="true"></div>
+          <figure class="desktop-stage">
+            <video
+              muted
+              playsinline
+              loop
+              preload="metadata"
+              poster="assets/guide-poster-dark.png"
+              controls
+              aria-label="Native app window recording of the Supahand practice note. Type practice, click Save through the ring, then try Arrow Search and Box Search."
+              aria-describedby="demo-caption"
+            >
+              <source src="assets/guide-demo-dark.webm" type="video/webm">
+              <source src="assets/guide-demo-dark.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <div class="demo-controls">
+            <div class="demo-bar">
+              <div class="demo-chapters" role="group" aria-label="Recording chapters">
+                <button class="demo-chapter" type="button" data-chapter="circle" aria-current="true">Practice note</button>
+                <button class="demo-chapter" type="button" data-chapter="saved">Click Save</button>
+                <button class="demo-chapter" type="button" data-chapter="arrow">Arrow Search</button>
+                <button class="demo-chapter" type="button" data-chapter="box">Box Search</button>
+              </div>
+              <div class="demo-transport">
+                <button class="demo-toggle" type="button" data-demo-toggle aria-label="Play app recording">Play</button>
+                <button class="demo-fullscreen" type="button" data-demo-fullscreen aria-label="Fullscreen recording">Fullscreen</button>
+              </div>
+            </div>
+            <div class="demo-scrub">
+              <input
+                class="demo-progress"
+                type="range"
+                data-demo-progress
+                min="0"
+                max="13"
+                step="0.05"
+                value="0"
+                aria-label="Recording position"
               >
-                <source src="assets/guide-demo-dark.webm" type="video/webm">
-                <source src="assets/guide-demo-dark.mp4" type="video/mp4">
-              </video>
-            </figure>
-            <div class="demo-controls">
-              <div class="demo-bar">
-                <div class="demo-chapters" role="group" aria-label="Recording chapters">
-                  <button class="demo-chapter" type="button" data-chapter="circle" aria-current="true">Practice note</button>
-                  <button class="demo-chapter" type="button" data-chapter="saved">Click Save</button>
-                  <button class="demo-chapter" type="button" data-chapter="arrow">Arrow Search</button>
-                  <button class="demo-chapter" type="button" data-chapter="box">Box Search</button>
-                </div>
-                <div class="demo-transport">
-                  <button class="demo-toggle" type="button" data-demo-toggle aria-label="Play app recording">Play</button>
-                  <button class="demo-fullscreen" type="button" data-demo-fullscreen aria-label="Fullscreen recording">Fullscreen</button>
-                </div>
-              </div>
-              <div class="demo-scrub">
-                <input
-                  class="demo-progress"
-                  type="range"
-                  data-demo-progress
-                  min="0"
-                  max="13"
-                  step="0.05"
-                  value="0"
-                  aria-label="Recording position"
-                >
-                <span class="demo-time" data-demo-time>0:00 / 0:13</span>
-              </div>
-              <p class="demo-caption" id="demo-caption" data-demo-caption>Type practice to open the note. Guide circles Save with a ring, arrow and label.</p>
+              <span class="demo-time" data-demo-time>0:00 / 0:13</span>
             </div>
-            <p class="stage-caption">
-              Native app window recording on macOS with a synthetic practice note. Uses the solid surface; macOS 26+ can use system glass when available.
-            </p>
+            <p class="demo-caption" id="demo-caption" data-demo-caption>Type practice to open the note. Guide circles Save with a ring, arrow and label.</p>
           </div>
+          <p class="stage-caption">
+            Native app window recording on macOS with a synthetic practice note. Uses the solid surface; macOS 26+ can use system glass when available.
+          </p>
         </div>
       </section>
 

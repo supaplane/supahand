@@ -372,34 +372,72 @@ html.js .reveal[data-delay="2"] {
 /* Hero */
 
 .hero {
-  padding: clamp(36px, 5vw, 68px) 0 clamp(52px, 6.5vw, 88px);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(28px, 3.8vw, 48px) 0 clamp(56px, 7vw, 96px);
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: clamp(30px, 4.5vw, 56px);
-  align-items: center;
+.hero-pattern {
+  position: absolute;
+  inset: -12% -4% -8%;
+  z-index: -3;
+  background-image:
+    radial-gradient(circle, color-mix(in srgb, var(--fold-text-primary) 20%, transparent) 1px, transparent 1.3px),
+    radial-gradient(circle, color-mix(in srgb, var(--fold-text-primary) 7%, transparent) 1px, transparent 1.2px);
+  background-position: 0 0, 13px 13px;
+  background-size: 26px 26px, 104px 104px;
+  mask-image: radial-gradient(ellipse 82% 68% at 50% 28%, #000 12%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse 82% 68% at 50% 28%, #000 12%, transparent 76%);
+  opacity: 0.85;
+  pointer-events: none;
 }
 
-.hero-copy {
-  min-width: 0;
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(
+    ellipse 62% 42% at 50% 20%,
+    var(--fold-bg-app) 0%,
+    color-mix(in srgb, var(--fold-bg-app) 72%, transparent) 48%,
+    transparent 80%
+  );
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 38%;
+  background: linear-gradient(to bottom, transparent, var(--fold-bg-app));
+  pointer-events: none;
+}
+
+.hero-center {
+  position: relative;
+  z-index: 1;
+  max-width: 880px;
+  text-align: center;
 }
 
 .hero h1 {
-  max-width: 11ch;
-  margin: 0 0 18px;
+  max-width: 15ch;
+  margin: 0 auto 14px;
   color: var(--fold-text-primary);
-  font-size: clamp(2.55rem, 4.9vw, 4.35rem);
+  font-size: clamp(2.65rem, 5vw, 4.25rem);
   font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 0.99;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
   text-wrap: balance;
 }
 
 .hero-lead {
-  max-width: 34ch;
-  margin: 0 0 28px;
+  max-width: 48ch;
+  margin: 0 auto 22px;
   color: var(--fold-text-secondary);
   font-size: clamp(1.04rem, 1.3vw, 1.17rem);
   line-height: 1.55;
@@ -408,14 +446,16 @@ html.js .reveal[data-delay="2"] {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
 }
 
 .hero-stage-wrap {
   position: relative;
   isolation: isolate;
+  width: min(calc(100% - var(--site-gutter) * 2), 700px);
   min-width: 0;
-  margin: 0;
+  margin: clamp(22px, 3vw, 30px) auto 0;
 }
 
 .hero-backdrop {
@@ -1567,27 +1607,26 @@ html.js .reveal[data-delay="2"] {
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
-    .hero-backdrop {
-      animation: backdrop-drift linear both;
+    .hero-pattern {
+      animation: pattern-drift linear both;
       animation-timeline: view();
       animation-range: entry 0% exit 100%;
     }
   }
 }
 
-@keyframes backdrop-drift {
+@keyframes pattern-drift {
   from {
-    transform: translateY(12px);
+    transform: translateY(16px);
   }
   to {
-    transform: translateY(-18px);
+    transform: translateY(-22px);
   }
 }
 
 /* Responsive */
 
 @media (max-width: 960px) {
-  .hero-grid,
   .split,
   .voice-layout,
   .bar-layout,
@@ -1595,7 +1634,6 @@ html.js .reveal[data-delay="2"] {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero-copy,
   .hero-stage-wrap,
   .media-panel,
   .docs-content,
@@ -1680,7 +1718,7 @@ html.js .reveal[data-delay="2"] {
   }
 
   .hero {
-    padding-top: 30px;
+    padding-top: 32px;
   }
 
   .hero h1 {
@@ -1689,6 +1727,10 @@ html.js .reveal[data-delay="2"] {
 
   .hero-backdrop {
     display: none;
+  }
+
+  .hero-stage-wrap {
+    width: 100%;
   }
 
   .voice-layout {
@@ -1819,7 +1861,7 @@ html.js .reveal[data-delay="2"] {
     transition: none;
   }
 
-  .hero-backdrop {
+  .hero-pattern {
     animation: none;
     transform: none;
   }
@@ -1849,6 +1891,10 @@ html.js .reveal[data-delay="2"] {
   .site-header {
     background: var(--fold-bg-app);
     backdrop-filter: none;
+  }
+
+  .hero-pattern {
+    opacity: 0.35;
   }
 }
 
@@ -1886,5 +1932,9 @@ html.js .reveal[data-delay="2"] {
 
   .fold-hands {
     color: CanvasText;
+  }
+
+  .hero-pattern {
+    display: none;
   }
 }
