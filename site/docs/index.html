@@ -17,13 +17,13 @@
     <title>Guide docs - Supahand</title>
     <meta
       name="description"
-      content="Run the preview, type or say a command, and add on-device voice if you want it."
+      content="Run the preview, ask a question, and add a model or on-device voice if you want them."
     >
     <meta name="theme-color" content="#121212">
     <meta property="og:title" content="Guide docs - Supahand">
     <meta
       property="og:description"
-      content="Run the preview, type or say a command, and add on-device voice if you want it."
+      content="Run the preview, ask a question, and add a model or on-device voice if you want them."
     >
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://supaplane.github.io/supahand/docs/">
@@ -86,7 +86,7 @@
         <div class="wrap">
           <h1>Use Guide</h1>
           <p class="lead">
-            Run the preview, type or say a command, and add on-device voice if you want it.
+            Run the preview, ask a question, and add a model or on-device voice if you want them.
           </p>
         </div>
       </div>
@@ -97,7 +97,8 @@
           <ul>
             <li><a href="#start" aria-current="location">Run Guide</a></li>
             <li><a href="#guide">Use the Guide bar</a></li>
-            <li><a href="#commands">Type or say a command</a></li>
+            <li><a href="#commands">Ask Guide</a></li>
+            <li><a href="#models">Choose a model</a></li>
             <li><a href="#voice">Set up voice</a></li>
             <li><a href="#clap">Clap the hands</a></li>
             <li><a href="#appearance">Change the theme and surface</a></li>
@@ -120,17 +121,17 @@ bun install --frozen-lockfile
 bun start</code></pre>
             </div>
             <p>
-              Guide opens near the top centre of your main screen. Setup needs a network connection. After that, typed commands work offline. No account is needed.
+              Guide opens near the top centre of your main screen. Setup needs a network connection. After that, typing and local models work offline. You don't need a Supahand account.
             </p>
             <figure class="doc-figure">
               <img
                 data-theme-image
-                data-dark="../assets/app-bar.png"
+                data-dark="../assets/app-bar-dark.png"
                 data-light="../assets/app-bar-light.png"
-                src="../assets/app-bar.png"
+                src="../assets/app-bar-dark.png"
                 width="640"
                 height="96"
-                alt="The Guide bar with the hands mark, Type a command field, amber microphone button and options dots."
+                alt="The Guide bar with the hands mark, an Ask Guide field, amber microphone button and options dots."
                 loading="lazy"
               >
               <figcaption>Guide opens as a 320 × 48 floating bar.</figcaption>
@@ -140,7 +141,7 @@ bun start</code></pre>
           <section class="doc-section" id="guide" aria-labelledby="guide-title">
             <h2 id="guide-title">Use the Guide bar</h2>
             <p>
-              The bar has a drag grip, the hands, a command field, a microphone and options. Type a command, then press Enter or choose the send arrow. Press Up in an empty field to bring back your last command.
+              The bar has a drag grip, the hands, a question field, a microphone and options. Type a question, then press Enter or choose the send arrow. Press Up in an empty field to bring back your last one.
             </p>
             <h3 id="shortcuts">Move, minimise and quit</h3>
             <p>
@@ -156,60 +157,87 @@ bun start</code></pre>
                 </thead>
                 <tbody>
                   <tr><td>Send</td><td><kbd>Enter</kbd></td></tr>
-                  <tr><td>Recall the last command</td><td><kbd>Up</kbd>, in an empty field</td></tr>
+                  <tr><td>Recall the last question</td><td><kbd>Up</kbd>, in an empty field</td></tr>
                   <tr><td>Minimise or reopen</td><td><kbd>Cmd</kbd>+<kbd>K</kbd> on macOS, <kbd>Ctrl</kbd>+<kbd>K</kbd> elsewhere</td></tr>
                   <tr><td>Hold to talk</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd>, in an empty field</td></tr>
-                  <tr><td>Cancel, close panels and clear ink</td><td><kbd>Escape</kbd></td></tr>
+                  <tr><td>Stop an answer, close panels and clear ink</td><td><kbd>Escape</kbd></td></tr>
                 </tbody>
               </table>
             </div>
           </section>
 
           <section class="doc-section" id="commands" aria-labelledby="commands-title">
-            <h2 id="commands-title">Type or say a command</h2>
+            <h2 id="commands-title">Ask Guide</h2>
             <p>
-              Guide understands a short list of English commands. Use the whole phrase. Capitals, a closing full stop and a leading "please" are fine. Anything else stays in the field so you can correct it.
+              Ask in your own words. You don't need the name of a control or a set phrase. Try "Where is the save button?", "Which one keeps what I just wrote?" or "Explain what these buttons do".
             </p>
-            <div class="table-wrap" role="region" aria-label="Command reference" tabindex="0">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">To</th>
-                    <th scope="col">Type or say</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>Use the light theme</td><td><code>switch to light mode</code></td></tr>
-                  <tr><td>Use the dark theme</td><td><code>switch to dark mode</code></td></tr>
-                  <tr><td>Minimise Guide</td><td><code>minimise Guide</code></td></tr>
-                  <tr><td>Open options</td><td><code>open settings</code></td></tr>
-                  <tr><td>Open voice settings</td><td><code>voice settings</code></td></tr>
-                  <tr><td>Show command help</td><td><code>help</code></td></tr>
-                  <tr><td>Turn the clap sound off or on</td><td><code>mute clap</code> or <code>unmute clap</code></td></tr>
-                  <tr><td>Open the practice note</td><td><code>practice</code></td></tr>
-                  <tr><td>Undo or clear ink</td><td><code>undo</code> or <code>clear</code></td></tr>
-                </tbody>
-              </table>
-            </div>
             <p>
-              To draw, say one of <code>circle</code>, <code>show</code>, <code>box</code>, <code>highlight</code>, <code>label</code>, <code>arrow</code>, <code>step</code> or <code>path</code>, followed by <code>Save</code> or <code>Search</code>. These refer only to the buttons on the practice note.
-            </p>
-            <h3 id="command-help">Find commands in the app</h3>
-            <p>
-              Type <code>help</code>, or open <strong>Guide options</strong>, then <strong>Commands</strong>. The panel shows a few examples. This page has the full list.
+              Guide opens a small practice note and draws on it with rings, boxes, arrows, labels, highlights and numbered steps. In this preview it can only see and mark the controls on that note.
             </p>
             <figure class="doc-figure">
               <img
                 data-theme-image
-                data-dark="../assets/app-help.png"
-                data-light="../assets/app-help-light.png"
-                src="../assets/app-help.png"
+                data-dark="../assets/app-answer-dark.png"
+                data-light="../assets/app-answer-light.png"
+                src="../assets/app-answer-dark.png"
                 width="640"
-                height="526"
-                alt="The Commands panel in Guide showing Switch to light mode, Switch to dark mode, Mute clap and Minimise Guide."
+                height="518"
+                alt="Guide explaining that Save keeps this note, with a ring around Save, an arrow and a label reading Keeps it."
                 loading="lazy"
               >
-              <figcaption>The Commands panel in Guide.</figcaption>
+              <figcaption>An answer on the practice note, with a sample model reply.</figcaption>
+            </figure>
+            <h3 id="how-answers">How Guide finds the answer</h3>
+            <ul>
+              <li><strong>You name a control:</strong> Guide matches it on your computer. No model is used.</li>
+              <li><strong>Two controls match:</strong> Guide numbers them and asks which one you mean.</li>
+              <li><strong>Anything else:</strong> Guide sends your question and a list of control names and positions to the model you chose.</li>
+              <li><strong>Questions about how something looks:</strong> Guide tells you it can't see the window yet. It never guesses.</li>
+            </ul>
+            <p>Password and PIN fields are left out of the list. To stop an answer, press Escape or choose the stop button.</p>
+            <h3 id="command-help">Change Guide itself</h3>
+            <p>
+              These work without a model: <code>switch to light mode</code>, <code>dark mode</code>, <code>mute clap</code>, <code>minimise Guide</code>, <code>open models</code>, <code>voice settings</code>, <code>undo</code>, <code>clear</code> and <code>help</code>.
+            </p>
+          </section>
+
+          <section class="doc-section" id="models" aria-labelledby="models-title">
+            <h2 id="models-title">Choose a model</h2>
+            <p>Open <strong>Guide options</strong>, then <strong>Models &amp; plans</strong>, or type <code>open models</code>.</p>
+            <ul>
+              <li><strong>Local:</strong> start Ollama, LM Studio or MLX, then choose <strong>Scan</strong>. Guide looks only on your own computer.</li>
+              <li><strong>Plans:</strong> use a subscription you already have, through its signed-in command-line tool or a plan token.</li>
+              <li><strong>Keys:</strong> paste an API key. Guide stores it in your system keychain, or for this session only if there isn't one.</li>
+            </ul>
+            <figure class="doc-figure">
+              <img
+                data-theme-image
+                data-dark="../assets/app-models-dark.png"
+                data-light="../assets/app-models-light.png"
+                src="../assets/app-models-dark.png"
+                width="640"
+                height="758"
+                alt="The Models and plans panel with Local only switched on, tabs for Plans, Local and Keys, and Ollama with qwen3-vl 2b selected."
+                loading="lazy"
+              >
+              <figcaption>Models &amp; plans in Guide.</figcaption>
+            </figure>
+            <h3 id="local-only">Local only and approval</h3>
+            <p>
+              <strong>Local only</strong> is on by default and blocks hosted models. If you turn it off, Guide still asks before it shares a control list, and names the provider and model. Choose <strong>Allow once</strong> or <strong>Cancel</strong>. Your provider's own terms and charges apply.
+            </p>
+            <figure class="doc-figure">
+              <img
+                data-theme-image
+                data-dark="../assets/app-consent-dark.png"
+                data-light="../assets/app-consent-light.png"
+                src="../assets/app-consent-dark.png"
+                width="640"
+                height="306"
+                alt="Guide asking: Share 2 practice controls, names and positions, no screenshot, with Anthropic? The choices are Allow once and Cancel."
+                loading="lazy"
+              >
+              <figcaption>Guide asks before it shares anything with a hosted model.</figcaption>
             </figure>
           </section>
 
@@ -225,15 +253,15 @@ bun start</code></pre>
             <p>
               Choose <strong>Pause</strong> to stop and <strong>Resume</strong> to continue. <strong>Discard</strong> deletes a paused or failed download. If you quit part way, the button says Download again and reuses what was saved.
             </p>
-            <h3 id="voice-use">Record a command</h3>
+            <h3 id="voice-use">Ask out loud</h3>
             <p>
               Choose the microphone, wait for <strong>Listening…</strong>, speak, then choose stop. Or hold <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> in an empty field and release when you finish.
             </p>
             <p>
-              The command runs as soon as it is transcribed. Recording stops at 15 seconds. Escape cancels, and so does switching to another window while recording. Guide uses your system's default microphone.
+              Guide answers as soon as it has the text. Recording stops at 15 seconds. Escape cancels, and so does switching to another window while recording. Guide uses your system's default microphone.
             </p>
             <h3 id="voice-remove">Remove the model</h3>
-            <p>Open <strong>Voice settings</strong>, then choose <strong>Remove model</strong>. Typed commands keep working.</p>
+            <p>Open <strong>Voice settings</strong>, then choose <strong>Remove model</strong>. Typing keeps working.</p>
           </section>
 
           <section class="doc-section" id="clap" aria-labelledby="clap-title">
@@ -247,12 +275,12 @@ bun start</code></pre>
             <figure class="doc-figure">
               <img
                 data-theme-image
-                data-dark="../assets/app-options.png"
+                data-dark="../assets/app-options-dark.png"
                 data-light="../assets/app-options-light.png"
-                src="../assets/app-options.png"
+                src="../assets/app-options-dark.png"
                 width="640"
-                height="378"
-                alt="Guide options panel showing Commands, Voice settings, Light theme, Clap sound, Minimise and Quit Supahand."
+                height="466"
+                alt="Guide options panel showing Models and plans, Voice settings, Examples, theme, Clap sound, Minimise and Quit Supahand."
                 loading="lazy"
               >
               <figcaption>Guide options, including the Clap sound switch.</figcaption>
@@ -272,24 +300,11 @@ bun start</code></pre>
           <section class="doc-section" id="practice" aria-labelledby="practice-title">
             <h2 id="practice-title">Try ink on a practice note</h2>
             <p>
-              Type <code>practice</code>. A note opens below the bar with <strong>Search</strong> and <strong>Save</strong> buttons, and Guide circles Save. Click Save through the circle. The note shows <strong>Notes saved</strong>.
+              Ask "Where is the save button?" A note opens below the bar with <strong>Search</strong> and <strong>Save</strong> buttons, and Guide circles Save. Click Save through the circle. The note shows <strong>Notes saved</strong>.
             </p>
             <p>
-              Try <code>arrow Search</code>, <code>box Save</code> or <code>highlight Search</code>. Ink appears only on this note, not on other apps.
+              Then try "Connect Search to Save". Ink appears only on this note, not on other apps.
             </p>
-            <figure class="doc-figure">
-              <img
-                data-theme-image
-                data-dark="../assets/app-note-circle-dark.png"
-                data-light="../assets/app-note-circle-light.png"
-                src="../assets/app-note-circle-dark.png"
-                width="640"
-                height="418"
-                alt="Guide circling Save on the practice note, with the ring, arrow and Save label visible."
-                loading="lazy"
-              >
-              <figcaption>Circle Save on the practice note.</figcaption>
-            </figure>
             <h3 id="clear">Undo and clear</h3>
             <p>
               <strong>Undo</strong> appears after a second drawing and restores the previous one. Press Escape or choose <strong>Clear</strong> to remove all ink. Ink also clears 30 seconds after your latest drawing. The note closes when the ink clears.
@@ -313,10 +328,12 @@ bun start</code></pre>
               <li><strong>"No speech heard":</strong> move closer to the microphone and record again.</li>
               <li><strong>The hold shortcut does nothing:</strong> focus Guide and empty the field first.</li>
             </ul>
-            <h3 id="help-bar">Commands and ink</h3>
+            <h3 id="help-bar">Answers and ink</h3>
             <ul>
-              <li><strong>"Unknown command":</strong> edit the text, or type <code>help</code>.</li>
-              <li><strong>The ink disappeared:</strong> run the command again. Ink lasts 30 seconds.</li>
+              <li><strong>Guide mentions local-only mode:</strong> choose <strong>Models</strong>, then pick a local model or turn off Local only.</li>
+              <li><strong>No local models found:</strong> start Ollama, LM Studio or MLX, then choose <strong>Scan</strong>.</li>
+              <li><strong>"I can't see this window yet":</strong> ask about a control by name. Guide can't look at pixels in this preview.</li>
+              <li><strong>The ink disappeared:</strong> ask again. Ink lasts 30 seconds.</li>
               <li><strong>The theme went back to dark:</strong> the preview does not save it yet.</li>
             </ul>
           </section>
@@ -333,7 +350,7 @@ bun start</code></pre>
                 </thead>
                 <tbody>
                   <tr><td>Microphone</td><td>Only when you start recording</td></tr>
-                  <tr><td>Network</td><td>Setup, and the voice download you start</td></tr>
+                  <tr><td>Network</td><td>Setup, the voice download you start, and hosted models you allow</td></tr>
                   <tr><td>Screen recording</td><td>Not requested</td></tr>
                   <tr><td>Accessibility access</td><td>Not requested</td></tr>
                   <tr><td>Control of your mouse or keyboard</td><td>Not built into Guide</td></tr>
@@ -378,14 +395,15 @@ bun start</code></pre>
               </svg>
               Supahand
             </a>
-            <p class="footer-note">A small desktop guide you can speak or type to. Early preview.</p>
+            <p class="footer-note">Ask a question and see the answer drawn. Early preview.</p>
           </div>
           <nav class="footer-col" aria-label="Product">
             <p class="footer-heading">Product</p>
             <ul class="footer-links">
-              <li><a href="../index.html#commands">Commands</a></li>
+              <li><a href="../index.html#how">How it works</a></li>
+              <li><a href="../index.html#sharing">Sharing</a></li>
+              <li><a href="../index.html#models">Models</a></li>
               <li><a href="../index.html#voice">Voice</a></li>
-              <li><a href="../index.html#practice">Practice note</a></li>
               <li><a href="../index.html#bar">The bar</a></li>
               <li><a href="../index.html#install">Run locally</a></li>
             </ul>
@@ -395,7 +413,7 @@ bun start</code></pre>
             <ul class="footer-links">
               <li><a href="#start">Quickstart</a></li>
               <li><a href="#guide">Use the Guide bar</a></li>
-              <li><a href="#commands">Commands</a></li>
+              <li><a href="#commands">Ask Guide</a></li>
               <li><a href="#voice">Set up voice</a></li>
               <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
               <li><a href="https://github.com/supaplane/supahand/issues" rel="noopener">Issues</a></li>

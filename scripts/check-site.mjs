@@ -25,25 +25,20 @@ for (const asset of [
   "credits/index.html",
   "assets/site.css",
   "assets/lit.css",
-  "assets/desk.css",
+  "assets/scene.css",
   "assets/site.js",
-  "assets/desk.js",
+  "assets/scene.js",
   "assets/favicon.svg",
-  "assets/app-bar.png",
+  "assets/app-bar-dark.png",
   "assets/app-bar-light.png",
-  "assets/app-help.png",
-  "assets/app-help-light.png",
-  "assets/app-options.png",
+  "assets/app-answer-dark.png",
+  "assets/app-answer-light.png",
+  "assets/app-consent-dark.png",
+  "assets/app-consent-light.png",
+  "assets/app-models-dark.png",
+  "assets/app-models-light.png",
+  "assets/app-options-dark.png",
   "assets/app-options-light.png",
-  "assets/app-note-circle-dark.png",
-  "assets/app-note-circle-light.png",
-  "assets/app-note-arrow-dark.png",
-  "assets/guide-demo-dark.webm",
-  "assets/guide-demo-dark.mp4",
-  "assets/guide-demo-light.webm",
-  "assets/guide-demo-light.mp4",
-  "assets/guide-poster-dark.png",
-  "assets/guide-poster-light.png",
   "assets/og-card.png",
   "assets/logos/ATTRIBUTION.md",
   "assets/logos/nvidia.svg",
@@ -53,11 +48,14 @@ for (const asset of [
   "assets/logos/openrouter.svg",
   "assets/logos/ollama.svg",
   "assets/logos/lmstudio.svg",
-  "assets/logos/vllm.svg",
   "assets/logos/deepseek.svg",
   "assets/logos/huggingface.svg",
-  "assets/logos/github.svg",
-  "assets/logos/mistral.svg",
+  "assets/logos/githubcopilot.svg",
+  "assets/logos/qwen.svg",
+  "assets/logos/kimi.svg",
+  "assets/logos/minimax.svg",
+  "assets/logos/grok.svg",
+  "assets/logos/apple.svg",
   "assets/logos/electron.svg",
   "assets/logos/react.svg",
   "assets/logos/bun.svg",
@@ -124,8 +122,10 @@ for (const file of files) {
   }
 }
 
-const script = readFileSync(join(site, "assets", "site.js"), "utf8");
-if (/[—–]/.test(script)) errors.push("site/assets/site.js contains an em dash or en dash");
+for (const name of ["site.js", "scene.js"]) {
+  const script = readFileSync(join(site, "assets", name), "utf8");
+  if (/[—–]/.test(script)) errors.push(`site/assets/${name} contains an em dash or en dash`);
+}
 
 const expectedPages = 8;
 if (files.length < expectedPages) {

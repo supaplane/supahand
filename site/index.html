@@ -14,16 +14,16 @@
               : "dark";
       } catch (error) {}
     </script>
-    <title>Supahand - Speak or type to Guide</title>
+    <title>Supahand - Ask, and it draws the answer</title>
     <meta
       name="description"
-      content="An early desktop preview: a small floating bar for typed and on-device voice commands."
+      content="Ask a question by voice or text. Supahand works out what you mean and marks the answer on screen. An early desktop preview that runs with your own model."
     >
     <meta name="theme-color" content="#121212">
-    <meta property="og:title" content="Supahand - Speak or type to Guide">
+    <meta property="og:title" content="Supahand - Ask, and it draws the answer">
     <meta
       property="og:description"
-      content="An early desktop preview: a small floating bar for typed and on-device voice commands."
+      content="Ask a question by voice or text. Supahand works out what you mean and marks the answer on screen. An early desktop preview that runs with your own model."
     >
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://supaplane.github.io/supahand/">
@@ -34,9 +34,9 @@
     <link rel="canonical" href="https://supaplane.github.io/supahand/">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/fold.css">
-    <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/lit.css"><link rel="stylesheet" href="assets/desk.css">
+    <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/lit.css"><link rel="stylesheet" href="assets/scene.css">
     <script src="assets/site.js" defer></script>
-    <script src="assets/desk.js" defer></script>
+    <script src="assets/scene.js" defer></script>
   </head>
   <body>
     <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -85,216 +85,306 @@
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-shell lit"><div class="lit-planes" aria-hidden="true"><i class="p4"></i><i class="p1"></i><i class="p2"></i><i class="p3"></i></div>
-
-
           <div class="wrap hero-center">
-          <h1 id="hero-title">Speak or type to Guide.</h1>
-          <p class="hero-lead">
-            A small floating bar for local commands, on-device voice and ink on a practice note.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#install">Run locally</a>
-            <a class="btn btn-secondary" href="#commands">See commands</a>
+            <h1 id="hero-title">Ask, and it draws the answer.</h1>
+            <p class="hero-lead">
+              Speak or type a question. Supahand works out what you mean and marks it on your screen. You do the clicking.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#install">Run locally</a>
+              <a class="btn btn-secondary" href="#how">How it works</a>
+            </div>
           </div>
-        </div>
-        <div class="hero-stage-wrap" data-demo>
 
-          <figure class="desktop-stage">
-            <div class="desk desk-view" data-desk data-os="mac" role="group" tabindex="0" aria-label="Desktop scene" aria-describedby="desk-help">
-              <div class="desk-world" data-desk-world>
-                <div class="desk-win" aria-hidden="true">
-                  <div class="desk-win-bar"><span class="desk-lights"><i></i><i></i><i></i></span><span class="desk-win-name">Untitled</span>
-                    <span class="desk-caps"><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg><svg viewBox="0 0 10 10"><path d="M.6.6h8.8v8.8H.6z"/></svg><svg viewBox="0 0 10 10"><path d="m.5.5 9 9m0-9-9 9"/></svg></span></div>
+          <div class="stage-wrap" data-stage>
+            <p class="sr-only" id="stage-text">
+              Illustrated demo. Someone asks why a spreadsheet total is so low. Guide boxes the rows the sum counts, rings the two it misses and points to the formula. They correct it and the total updates. Two more examples show blurring a photo background and turning off an orange screen tint.
+            </p>
+            <div class="stage" role="img" aria-labelledby="stage-text">
+              <div class="stage-view" data-view aria-hidden="true" inert>
+                <div class="world" data-world data-os="mac">
+                  <svg class="wall" viewBox="0 0 1120 590" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <rect class="w0" width="1120" height="590" />
+                    <path class="w1" d="M0 0h470L250 590H0z" />
+                    <path class="w2" d="M470 0h330L560 590H250z" />
+                    <path class="w3" d="M800 0h320v330L690 590H560z" />
+                    <path class="w4" d="M1120 330v260H690z" />
+                    <path class="w5" d="M0 420 420 590H0z" />
+                  </svg>
+
+                  <div class="menubar"><b data-appname>Sheets</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><span class="end">Sat 2 Jan&nbsp;&nbsp;10:24</span></div>
+                  <div class="taskbar">
+                    <i></i><i></i><i class="on"></i><i></i><span>10:24 am</span>
+                  </div>
+
+                  <!-- Scene 1: a total that misses two rows -->
+                  <div class="app sheet" data-scene="sheet">
+                    <div class="bar-t"><span class="lights"><i></i><i></i><i></i></span><b>Studio fit-out</b></div>
+                    <div class="fx"><span class="cell-ref">D10</span><span class="fx-sign">fx</span><span class="formula" data-t="formula">=SUM(D2:<span data-range>D7</span>)</span></div>
+                    <div class="grid">
+                      <div class="gr gh"><span></span><span>A</span><span>B</span><span>C</span><span>D</span></div>
+                      <div class="gr head"><span>1</span><span>Item</span><span>Room</span><span>Status</span><span>Cost</span></div>
+                      <div class="gr"><span>2</span><span>Desk and chairs</span><span>Office</span><span>Paid</span><span data-t="first">1,240</span></div>
+                      <div class="gr"><span>3</span><span>Shelving</span><span>Office</span><span>Paid</span><span>385</span></div>
+                      <div class="gr"><span>4</span><span>Window blinds</span><span>Studio</span><span>Quoted</span><span>610</span></div>
+                      <div class="gr"><span>5</span><span>Rug</span><span>Studio</span><span>Paid</span><span>290</span></div>
+                      <div class="gr"><span>6</span><span>Speakers</span><span>Studio</span><span>Paid</span><span>545</span></div>
+                      <div class="gr"><span>7</span><span>Plants</span><span>Entry</span><span>Paid</span><span data-t="last">160</span></div>
+                      <div class="gr"><span>8</span><span>Paint and labour</span><span>All</span><span>Quoted</span><span data-t="miss1">1,870</span></div>
+                      <div class="gr"><span>9</span><span>Lighting</span><span>All</span><span>Quoted</span><span data-t="miss2">725</span></div>
+                      <div class="gr total"><span>10</span><span>Total</span><span></span><span></span><span class="sel" data-total>3,230</span></div>
+                    </div>
+                  </div>
+
+                  <!-- Scene 2: blur the background, keep the plant -->
+                  <div class="app photo" data-scene="photo" hidden>
+                    <div class="bar-t"><span class="lights"><i></i><i></i><i></i></span><b>Window sill</b></div>
+                    <div class="photo-body">
+                      <div class="canvas">
+                        <svg class="pic" viewBox="0 0 560 400" aria-hidden="true">
+                          <defs>
+                            <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bcd3d6"/><stop offset="1" stop-color="#f0e2c4"/></linearGradient>
+                            <g id="pic-bg">
+                              <rect x="-20" y="-20" width="600" height="440" fill="#d9cdb8"/>
+                              <path d="M60 28h440v262H60z" fill="url(#sky)"/>
+                              <circle cx="404" cy="104" r="30" fill="#fbf0d2"/>
+                              <path d="M60 206 170 120l92 78 78-52 160 106v38H60z" fill="#8ea79b"/>
+                              <path d="M60 252 190 190l120 58 92-36 98 42v36H60z" fill="#5f7f70"/>
+                              <path d="M60 28h440v262H60zM280 28v262M60 150h440" fill="none" stroke="#f7f0e2" stroke-width="12"/>
+                              <path d="M-20 296h600v124H-20z" fill="#b98e5d"/><path d="M-20 296h600v14H-20z" fill="#d3ab78"/>
+                              <path d="M396 224h74v72h-74z" fill="#35586a"/><path d="M410 212h74v84h-74z" fill="#c46f4d"/><path d="M424 230h46v6h-46z" fill="#f2dfc3"/>
+                            </g>
+                          </defs>
+                          <use href="#pic-bg"/>
+                          <g class="soft"><use href="#pic-bg"/></g>
+                          <g class="plant" data-t="plant">
+                            <path d="M214 232C168 214 132 168 128 118c48 8 88 50 96 104z" fill="#3c7a58"/>
+                            <path d="M228 226C214 166 232 106 272 76c22 50 10 112-30 152z" fill="#4e956d"/>
+                            <path d="M238 236c12-46 52-80 100-84-4 46-44 86-92 92z" fill="#2f6548"/>
+                            <path d="M220 236C190 236 152 226 130 200c36-10 78 4 96 30z" fill="#5faa7e"/>
+                            <path d="M172 240h120l-16 96a10 10 0 0 1-10 8h-68a10 10 0 0 1-10-8z" fill="#e9dcc6"/><path d="M164 230h136v22H164z" fill="#f6ecd9"/>
+                          </g>
+                          <path class="ants a1" d="M164 230h42C168 210 132 166 128 118c44 7 80 40 93 84 2-50 20-98 51-126 17 40 14 86-7 122 20-26 45-44 73-46-3 36-26 66-57 82h19v22h-9l-15 84a10 10 0 0 1-10 8h-68a10 10 0 0 1-10-8l-15-84h-9z"/>
+                          <path class="ants a2" d="M3 3h554v394H3z"/>
+                        </svg>
+                      </div>
+                      <div class="panel">
+                        <p>Selection</p>
+                        <span class="btn-s" data-t="subject">Select subject</span>
+                        <span class="btn-s" data-t="invert">Invert</span>
+                        <p>Adjust</p>
+                        <span class="slide"><em>Light</em><i style="--v:.5"></i></span>
+                        <span class="slide" data-t="blur"><em>Blur</em><i data-blur style="--v:0"></i></span>
+                        <span class="slide"><em>Warmth</em><i style="--v:.42"></i></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Scene 3: night light, on a Windows-style frame -->
+                  <div class="app prefs" data-scene="prefs" hidden>
+                    <div class="bar-t"><b>Settings</b><span class="caps"><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg><svg viewBox="0 0 10 10"><path d="M.6.6h8.8v8.8H.6z"/></svg><svg viewBox="0 0 10 10"><path d="m.5.5 9 9m0-9-9 9"/></svg></span></div>
+                    <div class="prefs-body">
+                      <div class="side"><span class="on">System</span><span>Devices</span><span>Network</span><span>Personal</span><span>Accounts</span><span>Updates</span></div>
+                      <div class="pane p-sys">
+                        <h4>System</h4>
+                        <span class="row" data-t="display"><b>Display</b><em>Brightness, night light, scale</em></span>
+                        <span class="row"><b>Sound</b><em>Volume, output, input</em></span>
+                        <span class="row"><b>Notifications</b><em>Alerts and quiet hours</em></span>
+                        <span class="row"><b>Power</b><em>Sleep, battery use</em></span>
+                      </div>
+                      <div class="pane p-dis">
+                        <h4>Display</h4>
+                        <span class="row"><b>Brightness</b><em>Changes the built-in screen</em><i class="bar-v"></i></span>
+                        <span class="row"><b>Night light</b><em data-night-text>On until 7:00 am</em><i class="tog" data-t="night"></i></span>
+                        <span class="row"><b>Scale</b><em>150%, recommended</em></span>
+                        <span class="row"><b>Resolution</b><em>2560 × 1600</em></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <svg class="ink-layer" data-ink viewBox="0 0 1120 590" aria-hidden="true"></svg>
+                  <div class="ptr" data-ptr><svg viewBox="0 0 20 24"><path d="M2 2v17.5l4.6-4.2 3 6.9 3.2-1.4-3-6.7h6.4z"/></svg><span>You</span></div>
                 </div>
-                <div class="desk-menubar" aria-hidden="true"><b>Supahand</b><span class="opt">File</span><span class="opt">Edit</span><span class="opt">View</span><span class="opt">Window</span><span class="opt">Help</span>
-                  <span class="end"><svg viewBox="0 0 24 12"><rect x=".6" y=".6" width="20" height="10.8" rx="3"/><path d="M22.6 4v4"/><rect x="2.6" y="2.6" width="13" height="6.8" rx="1.4" fill="currentColor" stroke="none"/></svg><span>Thu 10:24</span></span></div>
-                <div class="desk-taskbar" aria-hidden="true">
-                  <span class="desk-task"><svg viewBox="0 0 22 22"><circle cx="9.5" cy="9.5" r="6"/><path d="m14 14 5 5"/></svg></span>
-                  <span class="desk-task"><svg viewBox="0 0 22 22"><path d="M2.5 6.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg></span>
-                  <span class="desk-task"><svg viewBox="0 0 22 22"><path d="M5 2.5h8l4 4v13H5zM8 10h6M8 13.5h6"/></svg></span>
-                  <span class="desk-task is-on"><img src="assets/favicon.svg" alt="" width="22" height="22"></span>
-                  <span class="desk-clock">10:24 am<br>31/12/2026</span></div>
-                <div class="desk-guide" data-desk-guide data-note="open"><video
-                    muted
-                    playsinline
-                    loop
-                    preload="metadata"
-                    poster="assets/guide-poster-dark.png"
-                    controls
-                    aria-label="Native app window recording of the Supahand practice note. Type practice, click Save through the ring, then try Arrow Search and Box Search."
-                    aria-describedby="demo-caption"
-                  >
-                    <source src="assets/guide-demo-dark.mp4" type="video/mp4">
-                    <source src="assets/guide-demo-dark.webm" type="video/webm">
-                  </video></div>
+
+                <div class="gbar" data-guide data-mode="idle">
+                  <div class="gbar-row">
+                    <span class="grip-d"></span>
+                    <span class="g-hands" data-hands><svg class="fold-hands" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor"><g mask="url(#hands-seam)"><g data-palm="back"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)" /></g></g><g data-palm="front"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" /></g><path class="fold-impact" d="M17 -5l-3 -4 M24 -6v-5 M31 -4l4 -4" /></svg></span>
+                    <span class="g-field"><span class="g-wave"><i></i><i></i><i></i><i></i><i></i></span><span data-q>Why is this total so low?</span></span>
+                    <span class="g-act"><svg class="i-mic" viewBox="0 0 24 24"><path d="M8 6a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0V6ZM5 11v1a7 7 0 0 0 14 0v-1M12 19v3"/></svg><svg class="i-stop" viewBox="0 0 24 24"><path d="M6 5h12q1 0 1 1v12q0 1-1 1H6q-1 0-1-1V6q0-1 1-1Z"/></svg></span>
+                    <span class="g-dots"><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="gbar-more"><div><p data-a>The sum stops at row 7. Paint and lighting come after it, so they're not counted.</p></div></div>
+                </div>
+                <div class="tint"></div>
               </div>
             </div>
-            <p class="sr-only" id="desk-help">Press plus or minus to zoom and 0 to reset. Arrow keys pan when zoomed in.</p>
-          </figure>
-          <div class="demo-controls">
-            <div class="demo-bar">
-              <div class="demo-chapters" role="group" aria-label="Recording chapters">
-                <button class="demo-chapter" type="button" data-chapter="circle" aria-current="true">Practice note</button>
-                <button class="demo-chapter" type="button" data-chapter="saved">Click Save</button>
-                <button class="demo-chapter" type="button" data-chapter="arrow">Arrow Search</button>
-                <button class="demo-chapter" type="button" data-chapter="box">Box Search</button>
+
+            <div class="asks">
+              <div class="ask-list" role="group" aria-label="Choose a question for the demo">
+                <button type="button" class="ask" data-ask="sheet" aria-pressed="true">Why is this total so low?</button>
+                <button type="button" class="ask" data-ask="photo" aria-pressed="false">Blur behind the plant?</button>
+                <button type="button" class="ask" data-ask="prefs" aria-pressed="false">Why's my screen orange?</button>
               </div>
-              <div class="demo-transport">
-                <button class="demo-toggle" type="button" data-demo-toggle aria-label="Play app recording">Play</button>
-                <button class="demo-fullscreen" type="button" data-demo-fullscreen aria-label="Fullscreen recording">Fullscreen</button>
-              </div>
+              <button type="button" class="ask-pause" data-pause aria-label="Pause demo"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
             </div>
-            <div class="demo-tools" data-desk-tools>
-              <fieldset class="desk-os"><legend class="sr-only">Desktop frame</legend>
-                <label><input type="radio" name="desk-os" value="mac" checked>macOS</label><label><input type="radio" name="desk-os" value="win">Windows</label></fieldset>
-              <div class="desk-zoom" role="group" aria-label="Zoom">
-                <button type="button" data-nudge="-1" aria-label="Pan left"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
-                <button type="button" data-zoom="out" aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
-                <button type="button" data-zoom="reset" aria-label="100%, reset zoom">100%</button>
-                <button type="button" data-zoom="in" aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
-                <button type="button" data-nudge="1" aria-label="Pan right"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
-              </div>
-              <span class="sr-only" role="status" data-desk-status></span>
-            </div>
-            <div class="demo-scrub">
-              <input
-                class="demo-progress"
-                type="range"
-                data-demo-progress
-                min="0"
-                max="13"
-                step="0.05"
-                value="0"
-                aria-label="Recording position"
-              >
-              <span class="demo-time" data-demo-time>0:00 / 0:13</span>
-            </div>
-            <p class="demo-caption" id="demo-caption" data-demo-caption>Type practice to open the note. Guide circles Save with a ring, arrow and label.</p>
+            <p class="stage-note">Illustrated demo with made-up data. Today's preview draws on its own practice note. Drawing over other apps is still being built.</p>
           </div>
-          <p class="stage-caption">
-            Real Guide window, recorded on macOS with a synthetic practice note. The desktop around it is an illustration, including the Windows frame. Uses the solid surface; macOS 26+ can use system glass when available.
-          </p>
-        </div>
         </div>
       </section>
 
       <div class="frame">
-      <section class="section reveal" id="commands" aria-labelledby="commands-title">
+      <section class="section reveal" id="how" aria-labelledby="how-title">
         <div class="wrap split">
           <div>
-            <h2 class="rise" id="commands-title">Short commands, plain results.</h2>
+            <h2 class="rise" id="how-title">Ask it like you'd ask a person.</h2>
             <p class="section-lead rise" style="--i:1">
-              Switch themes, mute the clap, minimise the bar or open settings. Guide does not answer open questions or control other apps yet.
+              You don't need to know what the button is called. Say what you're stuck on and Guide works out which control helps.
             </p>
-            <ul class="command-examples">
-              <li><code>switch to light mode</code><span>Use the light theme</span></li>
-              <li><code>dark mode</code><span>Use the dark theme</span></li>
-              <li><code>mute clap</code><span>Turn the clap sound off</span></li>
-              <li><code>minimise Guide</code><span>Minimise to the hands chip</span></li>
-              <li><code>voice settings</code><span>Open the voice panel</span></li>
-              <li><code>practice</code><span>Open the practice note</span></li>
-            </ul>
-            <p class="section-link"><a href="docs/index.html#commands">See all commands</a></p>
+            <dl class="how-points">
+              <div class="rise" style="--i:1"><dt>It hears you</dt><dd>Type, or tap the microphone. Speech is turned into text on your computer.</dd></div>
+              <div class="rise" style="--i:2"><dt>It works out the answer</dt><dd>If you name a control, Guide finds it without a model. Anything else goes to the model you picked.</dd></div>
+              <div class="rise" style="--i:3"><dt>It draws while it explains</dt><dd>Rings, arrows, labels and numbered steps appear as the answer comes in.</dd></div>
+              <div class="rise" style="--i:4"><dt>You click</dt><dd>The ink sits on top, so the button underneath still works. Guide never clicks for you.</dd></div>
+            </dl>
           </div>
           <figure class="rise-media media-panel app-card">
             <img
               data-theme-image
-              data-dark="assets/app-help.png"
-              data-light="assets/app-help-light.png"
-              src="assets/app-help.png"
+              data-dark="assets/app-answer-dark.png"
+              data-light="assets/app-answer-light.png"
+              src="assets/app-answer-dark.png"
               width="640"
-              height="526"
-              alt="The Commands panel in Guide showing Switch to light mode, Switch to dark mode, Mute clap and Minimise Guide."
+              height="518"
+              alt="Guide explaining that Save keeps this note, with a ring around Save, an arrow and a label reading Keeps it."
               loading="lazy"
             >
-            <figcaption>The Commands panel in the app. It shows a few examples; the docs list them all.</figcaption>
+            <figcaption>The real app on its practice note, asked "Which one keeps what I just wrote?" The model reply is a sample.</figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section class="section reveal section-panel" id="sharing" aria-labelledby="sharing-title">
+        <div class="lit lit-quiet"><div class="lit-planes" aria-hidden="true"><i class="p4"></i><i class="p1"></i><i class="p2"></i><i class="p3"></i></div><div class="wrap">
+          <div class="center-head">
+            <h2 class="rise" id="sharing-title">It asks before it shares.</h2>
+            <p class="section-lead rise" style="--i:1">
+              A hosted model gets your question and a list of control names and positions, not a screenshot. Guide shows where it's going and waits for your OK.
+            </p>
+          </div>
+          <figure class="rise-media consent-shot">
+            <img
+              data-theme-image
+              data-dark="assets/app-consent-dark.png"
+              data-light="assets/app-consent-light.png"
+              src="assets/app-consent-dark.png"
+              width="640"
+              height="306"
+              alt="Guide asking: Share 2 practice controls, names and positions, no screenshot, with Anthropic? The choices are Allow once and Cancel."
+              loading="lazy"
+            >
+            <figcaption>Local only is on by default. It blocks hosted models until you turn it off.</figcaption>
+          </figure>
+        </div></div></section>
+
+      <section class="section reveal" id="models" aria-labelledby="models-title">
+        <div class="wrap bar-layout models-layout">
+          <figure class="rise-media media-panel app-card">
+            <img
+              data-theme-image
+              data-dark="assets/app-models-dark.png"
+              data-light="assets/app-models-light.png"
+              src="assets/app-models-dark.png"
+              width="640"
+              height="758"
+              alt="The Models and plans panel with Local only switched on, tabs for Plans, Local and Keys, and Ollama with qwen3-vl 2b selected."
+              loading="lazy"
+            >
+            <figcaption>Models &amp; plans, opened from Guide options.</figcaption>
+          </figure>
+          <div>
+            <h2 class="rise" id="models-title">Bring the model you already have.</h2>
+            <p class="section-lead rise" style="--i:1">
+              Run one on your own machine, use a plan you already pay for, or add an API key.
+            </p>
+            <div class="model-sets">
+              <div class="rise" style="--i:1">
+                <h3>On your machine</h3>
+                <ul class="marks" aria-label="Local model runtimes">
+                  <li><span class="logo-mark" style="--logo:url('logos/ollama.svg')" aria-hidden="true"></span>Ollama</li>
+                  <li><span class="logo-mark" style="--logo:url('logos/lmstudio.svg')" aria-hidden="true"></span>LM Studio</li>
+                  <li><span class="logo-mark" style="--logo:url('logos/apple.svg')" aria-hidden="true"></span>MLX</li>
+                </ul>
+              </div>
+              <div class="rise" style="--i:2">
+                <h3>With your plan</h3>
+                <ul class="marks" aria-label="Subscription plans">
+                  <li><span class="logo-mark" style="--logo:url('logos/openai.svg')" aria-hidden="true"></span>ChatGPT</li>
+                  <li><span class="logo-mark" style="--logo:url('logos/anthropic.svg')" aria-hidden="true"></span>Claude</li>
+                  <li><span class="logo-mark" style="--logo:url('logos/githubcopilot.svg')" aria-hidden="true"></span>Copilot</li>
+                  <li><span class="logo-mark" style="--logo:url('logos/qwen.svg')" aria-hidden="true"></span>Qwen</li>
+                  <li><span class="logo-mark" style="--logo:url('logos/kimi.svg')" aria-hidden="true"></span>Kimi</li>
+                  <li><span class="logo-mark" style="--logo:url('logos/minimax.svg')" aria-hidden="true"></span>MiniMax</li>
+                  <li><span class="logo-mark" style="--logo:url('logos/grok.svg')" aria-hidden="true"></span>Grok</li>
+                </ul>
+              </div>
+              <div class="rise" style="--i:3">
+                <h3>With your key</h3>
+                <ul class="marks" aria-label="API key providers">
+                  <li><span class="logo-mark" style="--logo:url('logos/openai.svg')" aria-hidden="true"></span>OpenAI</li>
+                  <li><span class="logo-mark" style="--logo:url('logos/anthropic.svg')" aria-hidden="true"></span>Anthropic</li>
+                  <li><span class="logo-mark" style="--logo:url('logos/gemini.svg')" aria-hidden="true"></span>Gemini</li>
+                  <li><span class="logo-mark" style="--logo:url('logos/deepseek.svg')" aria-hidden="true"></span>DeepSeek</li>
+                  <li><span class="logo-mark" style="--logo:url('logos/openrouter.svg')" aria-hidden="true"></span>OpenRouter</li>
+                </ul>
+              </div>
+            </div>
+            <p class="section-link"><a href="docs/index.html#models">Set up a model</a></p>
+          </div>
         </div>
       </section>
 
       <section class="section reveal" id="voice" aria-labelledby="voice-title">
         <div class="wrap voice-layout">
           <div>
-            <h2 class="rise" id="voice-title">Add voice if you want it.</h2>
+            <h2 class="rise" id="voice-title">Say it out loud if you'd rather.</h2>
             <p class="section-lead rise" style="--i:1">
-              Download a 672 MB model once, then speak commands locally. Typing always works without it.
+              NVIDIA Parakeet turns your speech into text on your computer. Download it once. Typing always works without it.
             </p>
             <dl class="voice-metrics">
-              <div><dt>672 MB</dt><dd>one-time model download</dd></div>
-              <div><dt>15 seconds</dt><dd>maximum recording</dd></div>
-              <div><dt>On device</dt><dd>speech transcribed locally</dd></div>
+              <div><dt>672 MB</dt><dd>one-time download</dd></div>
+              <div><dt>15 seconds</dt><dd>longest recording</dd></div>
+              <div><dt>On device</dt><dd>audio is never uploaded</dd></div>
             </dl>
             <p class="section-link"><a href="docs/index.html#voice">Set up voice</a></p>
           </div>
           <figure class="rise-media voice-bar">
             <img
               data-theme-image
-              data-dark="assets/app-bar.png"
+              data-dark="assets/app-bar-dark.png"
               data-light="assets/app-bar-light.png"
-              src="assets/app-bar.png"
+              src="assets/app-bar-dark.png"
               width="640"
               height="96"
-              alt="The Guide bar with the hands mark, Type a command field, amber microphone button and options dots."
+              alt="The Guide bar with the hands mark, an Ask Guide field, an amber microphone button and options dots."
               loading="lazy"
             >
-            <figcaption>The Guide bar. Tap the microphone to set up voice, or type straight away.</figcaption>
+            <figcaption>The Guide bar. Tap the microphone or just start typing.</figcaption>
           </figure>
         </div>
       </section>
-
-      <section class="section reveal section-panel" id="practice" aria-labelledby="practice-title">
-        <div class="lit lit-quiet"><div class="lit-planes" aria-hidden="true"><i class="p4"></i><i class="p1"></i><i class="p2"></i><i class="p3"></i></div><div class="wrap">
-          <div class="center-head">
-            <h2 class="rise" id="practice-title">Try ink on a practice note.</h2>
-            <p class="section-lead rise" style="--i:1">
-              Type <code>practice</code> to open a note with two sample buttons. Guide circles Save, and you can still click through the ring.
-            </p>
-          </div>
-          <div class="practice-gallery">
-            <figure class="rise-media practice-shot">
-              <img
-                src="assets/app-note-circle-light.png"
-                width="640"
-                height="418"
-                alt="Guide in the light theme circling Save on the practice note, with the ring, arrow and Save label visible."
-                loading="lazy"
-              >
-              <figcaption>Circle Save, light theme. The ink sits above the note; the Save button underneath still works.</figcaption>
-            </figure>
-            <figure class="rise-media practice-shot">
-              <img
-                src="assets/app-note-arrow-dark.png"
-                width="640"
-                height="418"
-                alt="Guide in the dark theme drawing an arrow to Search on the practice note."
-                loading="lazy"
-              >
-              <figcaption>Arrow Search, dark theme. Ink clears on Escape or after 30 seconds.</figcaption>
-            </figure>
-          </div>
-          <ul class="practice-commands" aria-label="Practice commands">
-            <li><code>practice</code></li>
-            <li><code>circle save</code></li>
-            <li><code>arrow search</code></li>
-            <li><code>box save</code></li>
-            <li><code>highlight search</code></li>
-            <li><code>undo</code></li>
-            <li><code>clear</code></li>
-          </ul>
-          <p class="section-link center-link"><a href="docs/index.html#practice">How the practice note works</a></p>
-        </div></div></section>
 
       <section class="section reveal" id="bar" aria-labelledby="bar-title">
         <div class="wrap bar-layout">
           <figure class="rise-media media-panel app-card">
             <img
               data-theme-image
-              data-dark="assets/app-options.png"
+              data-dark="assets/app-options-dark.png"
               data-light="assets/app-options-light.png"
-              src="assets/app-options.png"
+              src="assets/app-options-dark.png"
               width="640"
-              height="378"
-              alt="Guide options panel showing Commands, Voice settings, Light theme, Clap sound, Minimise and Quit Supahand."
+              height="466"
+              alt="Guide options panel showing Models and plans, Voice settings, Examples, theme, Clap sound, Minimise and Quit Supahand."
               loading="lazy"
             >
             <figcaption>Guide options, opened from the three dots.</figcaption>
@@ -334,132 +424,40 @@
 
       <section class="section reveal" id="access" aria-labelledby="access-title">
         <div class="wrap narrow">
-          <h2 class="rise" id="access-title">What Guide can reach.</h2>
+          <h2 class="rise" id="access-title">What works today, and what's next.</h2>
           <p class="section-lead rise" style="--i:1">
-            No account, screen recording or accessibility permission. The microphone is used only when you record. Guide cannot click or type for you.
+            This is an early preview. The demo at the top shows where it's heading.
           </p>
           <div class="scope-grid">
             <div class="scope-item">
-              <h3>Commands and knowledge</h3>
-              <p>Typed or spoken phrases from a short local list. Guide does not answer open questions yet.</p>
+              <h3>Today: the practice note</h3>
+              <p>Guide answers questions and draws on a small note it opens below the bar. It can't see or mark other apps yet.</p>
             </div>
             <div class="scope-item">
-              <h3>Screen</h3>
-              <p>Guide cannot read other windows. Screen recording and accessibility access are not requested.</p>
+              <h3>Next: your other apps</h3>
+              <p>Reading controls and drawing over other windows is being built for macOS, Windows and Linux. Each permission will be asked for separately.</p>
             </div>
             <div class="scope-item">
-              <h3>Control</h3>
-              <p>Guide draws on its own practice note and has no path to click or type for you.</p>
+              <h3>Your mouse and keyboard</h3>
+              <p>Guide points and explains. It has no way to click or type for you.</p>
             </div>
             <div class="scope-item">
               <h3>Microphone and network</h3>
-              <p>The microphone opens only when you record. Network is used for setup and the voice download you start.</p>
+              <p>The microphone opens only when you record. Guide goes online only for the voice download and the hosted models you allow.</p>
             </div>
           </div>
-          <p class="section-link"><a href="privacy/index.html">Read the privacy policy</a></p>
-        </div>
-      </section>
-
-
-
-      <section class="section reveal" id="models" aria-labelledby="models-title">
-        <div class="wrap">
-          <div class="center-head">
-            <h2 class="rise" id="models-title">Local models. Open tools. Your keys.</h2>
-            <p class="section-lead rise" style="--i:1">
-              The preview runs offline with NVIDIA Parakeet on sherpa-onnx and ships as an Electron and React app. Bring-your-own-provider routing is planned next.
-            </p>
+          <div class="built rise-media">
+            <h3>Built with</h3>
+            <ul class="marks" aria-label="Models and tools used in the app">
+              <li><span class="logo-mark" style="--logo:url('logos/nvidia.svg')" aria-hidden="true"></span>Parakeet</li>
+              <li><span class="logo-mark" style="--logo:url('logos/huggingface.svg')" aria-hidden="true"></span>Hugging Face</li>
+              <li><span class="logo-mark" style="--logo:url('logos/electron.svg')" aria-hidden="true"></span>Electron</li>
+              <li><span class="logo-mark" style="--logo:url('logos/react.svg')" aria-hidden="true"></span>React</li>
+              <li><span class="logo-mark" style="--logo:url('logos/bun.svg')" aria-hidden="true"></span>Bun</li>
+              <li><span class="logo-mark" style="--logo:url('logos/nodejs.svg')" aria-hidden="true"></span>Node.js</li>
+            </ul>
           </div>
-          <div class="logo-groups">
-            <div class="logo-group rise-media">
-              <h3>In this preview</h3>
-              <ul class="logo-grid" aria-label="Models and tools used in this preview">
-                <li class="logo-item">
-                  <span class="logo-mark" style="--logo:url('logos/nvidia.svg')" aria-hidden="true"></span>
-                  <span class="logo-name">NVIDIA Parakeet</span>
-                  <span class="logo-role">Speech model</span>
-                </li>
-                <li class="logo-item">
-                  <span class="logo-mark" style="--logo:url('logos/huggingface.svg')" aria-hidden="true"></span>
-                  <span class="logo-name">Hugging Face</span>
-                  <span class="logo-role">Model files</span>
-                </li>
-                <li class="logo-item">
-                  <span class="logo-mark" style="--logo:url('logos/electron.svg')" aria-hidden="true"></span>
-                  <span class="logo-name">Electron</span>
-                  <span class="logo-role">Desktop app</span>
-                </li>
-                <li class="logo-item">
-                  <span class="logo-mark" style="--logo:url('logos/react.svg')" aria-hidden="true"></span>
-                  <span class="logo-name">React</span>
-                  <span class="logo-role">Interface</span>
-                </li>
-                <li class="logo-item">
-                  <span class="logo-mark" style="--logo:url('logos/bun.svg')" aria-hidden="true"></span>
-                  <span class="logo-name">Bun</span>
-                  <span class="logo-role">Runtime</span>
-                </li>
-                <li class="logo-item">
-                  <span class="logo-mark" style="--logo:url('logos/nodejs.svg')" aria-hidden="true"></span>
-                  <span class="logo-name">Node.js</span>
-                  <span class="logo-role">Tooling</span>
-                </li>
-                <li class="logo-item">
-                  <span class="logo-mark" style="--logo:url('logos/github.svg')" aria-hidden="true"></span>
-                  <span class="logo-name">GitHub</span>
-                  <span class="logo-role">Source and issues</span>
-                </li>
-              </ul>
-            </div>
-            <div class="logo-group logo-group-planned rise-media">
-              <div class="logo-group-head">
-                <h3>Bring your own model</h3>
-                <span class="planned-badge">Planned</span>
-              </div>
-              <p class="logo-note">
-                Provider routing is not enabled in this preview and no hosted model is called. When it ships, you choose a provider and bring your own key.
-              </p>
-              <ul class="logo-grid logo-grid-providers" aria-label="Planned provider logos">
-                <li class="logo-item">
-                  <span class="logo-mark" style="--logo:url('logos/openai.svg')" aria-hidden="true"></span>
-                  <span class="logo-name">OpenAI</span>
-                </li>
-                <li class="logo-item">
-                  <span class="logo-mark" style="--logo:url('logos/anthropic.svg')" aria-hidden="true"></span>
-                  <span class="logo-name">Anthropic</span>
-                </li>
-                <li class="logo-item">
-                  <span class="logo-mark" style="--logo:url('logos/gemini.svg')" aria-hidden="true"></span>
-                  <span class="logo-name">Google Gemini</span>
-                </li>
-                <li class="logo-item">
-                  <span class="logo-mark" style="--logo:url('logos/openrouter.svg')" aria-hidden="true"></span>
-                  <span class="logo-name">OpenRouter</span>
-                </li>
-                <li class="logo-item">
-                  <span class="logo-mark" style="--logo:url('logos/deepseek.svg')" aria-hidden="true"></span>
-                  <span class="logo-name">DeepSeek</span>
-                </li>
-                <li class="logo-item">
-                  <span class="logo-mark" style="--logo:url('logos/mistral.svg')" aria-hidden="true"></span>
-                  <span class="logo-name">Mistral</span>
-                </li>
-                <li class="logo-item">
-                  <span class="logo-mark" style="--logo:url('logos/ollama.svg')" aria-hidden="true"></span>
-                  <span class="logo-name">Ollama</span>
-                </li>
-                <li class="logo-item">
-                  <span class="logo-mark" style="--logo:url('logos/lmstudio.svg')" aria-hidden="true"></span>
-                  <span class="logo-name">LM Studio</span>
-                </li>
-                <li class="logo-item">
-                  <span class="logo-mark" style="--logo:url('logos/vllm.svg')" aria-hidden="true"></span>
-                  <span class="logo-name">vLLM</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <p class="logo-credit">Marks identify the named products only. <a href="credits/index.html#credits-5">Logo credits</a></p>
+          <p class="section-link"><a href="privacy/index.html">Read the privacy policy</a> <a class="link-2" href="credits/index.html#credits-5">Logo credits</a></p>
         </div>
       </section>
 
@@ -468,33 +466,39 @@
           <h2 class="rise" id="faq-title">Questions</h2>
           <div class="faq-list">
             <details class="faq-item">
-              <summary>Can Guide control my computer?</summary>
+              <summary>Can Supahand control my computer?</summary>
               <div class="faq-body">
-                <p>No. Commands change Guide or draw on its own practice note. Guide cannot click or type for you.</p>
+                <p>No. It points and explains, and you do the clicking. It has no way to move your mouse or type for you.</p>
               </div>
             </details>
             <details class="faq-item">
-              <summary>Can Guide see my screen?</summary>
+              <summary>Does the demo show what I'll get today?</summary>
               <div class="faq-body">
-                <p>No. This preview does not read other windows. Screen recording and accessibility access are not requested.</p>
+                <p>Not all of it. Today Guide draws on its own practice note. Drawing over other apps is still being built.</p>
               </div>
             </details>
             <details class="faq-item">
-              <summary>Do I need the voice download?</summary>
+              <summary>Which model does it use?</summary>
               <div class="faq-body">
-                <p>No. Typing works without it. Voice is an optional 672 MB download that transcribes speech on your computer.</p>
+                <p>Yours. Use Ollama, LM Studio or MLX on your machine, sign in with a plan you have, or add an API key. Nothing hosted is used until you turn off Local only.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>What gets sent to a hosted model?</summary>
+              <div class="faq-body">
+                <p>Your question, plus the names and positions of the controls Guide can see. No screenshot. Guide shows the provider and model first and waits for you to allow it.</p>
               </div>
             </details>
             <details class="faq-item">
               <summary>Does my audio leave my computer?</summary>
               <div class="faq-body">
-                <p>No. Audio is held in memory, transcribed locally and not saved. The model download connects to the host named in the credits.</p>
+                <p>No. Audio is held in memory, turned into text locally and not saved.</p>
               </div>
             </details>
             <details class="faq-item">
               <summary>Is there a signed release?</summary>
               <div class="faq-body">
-                <p>No. Run it from source. Packaging and signing are tracked separately.</p>
+                <p>No. Run it from source for now.</p>
               </div>
             </details>
           </div>
@@ -506,7 +510,7 @@
         <div class="lit-planes" aria-hidden="true"><i class="p4"></i><i class="p1"></i><i class="p2"></i><i class="p3"></i></div><div class="wrap narrow">
           <h2 class="rise" id="install-title">Run locally.</h2>
           <p class="section-lead rise" style="--i:1">
-            You need Git, Bun 1.3.14 and Node.js 22 or later. Setup needs a network connection. After that, typed commands work offline.
+            You need Git, Bun 1.3.14 and Node.js 22 or later. Setup needs a network connection. After that, local models and typing work offline.
           </p>
           <div class="install-block">
             <div class="code-wrap">
@@ -516,7 +520,7 @@ cd supahand
 bun install --frozen-lockfile
 bun start</code></pre>
             </div>
-            <p class="install-help">Then type <code>practice</code> and click <span class="ring">Save<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 2C22 1 2 9 2 20s20 18 49 18 47-8 47-18S80 3 46 3"/></svg></span> through the ring.</p><p class="install-help"><a href="docs/index.html#help">Fix a setup problem</a></p>
+            <p class="install-help">Then ask <code>Where is the save button?</code> and click <span class="ring">Save<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 2C22 1 2 9 2 20s20 18 49 18 47-8 47-18S80 3 46 3"/></svg></span> through the ring.</p><p class="install-help"><a href="docs/index.html#help">Fix a setup problem</a></p>
           </div>
         </div>
       </section>
@@ -536,16 +540,16 @@ bun start</code></pre>
               </svg>
               Supahand
             </a>
-            <p class="footer-note">A small desktop guide you can speak or type to. Early preview.</p>
+            <p class="footer-note">Ask a question and see the answer drawn. Early preview.</p>
           </div>
           <nav class="footer-col" aria-label="Product">
             <p class="footer-heading">Product</p>
             <ul class="footer-links">
-              <li><a href="#commands">Commands</a></li>
+              <li><a href="#how">How it works</a></li>
+              <li><a href="#sharing">Sharing</a></li>
+              <li><a href="#models">Models</a></li>
               <li><a href="#voice">Voice</a></li>
-              <li><a href="#practice">Practice note</a></li>
               <li><a href="#bar">The bar</a></li>
-              <li><a href="#models">Models and BYOK</a></li>
               <li><a href="#install">Run locally</a></li>
             </ul>
           </nav>
@@ -554,7 +558,7 @@ bun start</code></pre>
             <ul class="footer-links">
               <li><a href="docs/index.html#start">Quickstart</a></li>
               <li><a href="docs/index.html#guide">Use the Guide bar</a></li>
-              <li><a href="docs/index.html#commands">Commands</a></li>
+              <li><a href="docs/index.html#commands">Ask Guide</a></li>
               <li><a href="docs/index.html#voice">Set up voice</a></li>
               <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
               <li><a href="https://github.com/supaplane/supahand/issues" rel="noopener">Issues</a></li>
