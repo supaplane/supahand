@@ -1,5 +1,21 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Button, Wordmark, Field, Keycap, Status } from "./index";
+import {
+  AppTile,
+  Button,
+  defaultVideoModels,
+  defaultVisionModels,
+  Field,
+  Keycap,
+  ProviderLogo,
+  providerIds,
+  providerLogos,
+  Select,
+  SettingsMenu,
+  Status,
+  Switch,
+  Wordmark,
+} from "./index";
 import { Ink } from "../packages/ink";
 
 const meta = {
@@ -74,6 +90,133 @@ export const Practice: Story = {
         />
       </div>
       <Status tone="success">Circled Save</Status>
+    </div>
+  ),
+};
+
+export const Logos: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: 24 }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 20,
+          flexWrap: "wrap",
+        }}
+      >
+        <AppTile size={56} />
+        <Wordmark />
+      </div>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fill, minmax(128px, 1fr))",
+          gap: 12,
+        }}
+      >
+        {providerIds.map((id) => (
+          <div
+            key={id}
+            style={{
+              display: "grid",
+              gap: 8,
+              padding: 12,
+              borderRadius: "var(--fold-radius-md)",
+              border: "1px solid var(--fold-border-hairline)",
+              background: "var(--fold-bg-panel)",
+            }}
+          >
+            <ProviderLogo provider={id} size="md" />
+            <span style={{ fontSize: "var(--fold-font-size-label)" }}>
+              {providerLogos[id].name}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  ),
+};
+
+export const Dropdown: Story = {
+  render: () => {
+    const [vision, setVision] = useState("qwen3-vl-2b-ollama");
+    const [video, setVideo] = useState("gemini-live");
+    return (
+      <div
+        style={{
+          display: "grid",
+          gap: 20,
+          maxWidth: 460,
+          paddingBottom: 310,
+        }}
+      >
+        <Select
+          id="story-vision"
+          label="Vision model"
+          options={defaultVisionModels}
+          value={vision}
+          onChange={setVision}
+          hint="On-device models run locally without uploading crops."
+        />
+        <Select
+          id="story-video"
+          label="Video and live stream model"
+          options={defaultVideoModels}
+          value={video}
+          onChange={setVideo}
+          hint="Live video stays off until started."
+        />
+      </div>
+    );
+  },
+};
+
+export const SwitchControl: Story = {
+  render: () => {
+    const [localOnly, setLocalOnly] = useState(false);
+    return (
+      <div style={{ maxWidth: 460 }}>
+        <Switch
+          id="story-local"
+          label="Local-only mode"
+          description="Keep screen captures and audio on this device."
+          checked={localOnly}
+          onChange={setLocalOnly}
+        />
+      </div>
+    );
+  },
+};
+
+export const Settings: Story = {
+  render: () => (
+    <div style={{ maxWidth: 820 }}>
+      <SettingsMenu idPrefix="story-settings" initialTab="models" />
+    </div>
+  ),
+};
+
+export const SettingsPlans: Story = {
+  render: () => (
+    <div style={{ maxWidth: 820 }}>
+      <SettingsMenu idPrefix="story-plans" initialTab="plans" />
+    </div>
+  ),
+};
+
+export const SettingsKeybinds: Story = {
+  render: () => (
+    <div style={{ maxWidth: 820 }}>
+      <SettingsMenu idPrefix="story-keybinds" initialTab="keybinds" />
+    </div>
+  ),
+};
+
+export const SettingsGuide: Story = {
+  render: () => (
+    <div style={{ maxWidth: 820 }}>
+      <SettingsMenu idPrefix="story-guide" initialTab="guide" />
     </div>
   ),
 };

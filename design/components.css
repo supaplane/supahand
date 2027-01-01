@@ -7,6 +7,14 @@
   gap: var(--fold-space-4);
   font-family: var(--fold-font-ui);
 }
+.fold-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
 .fold-brand {
   gap: var(--fold-space-6);
   font-size: var(--fold-font-size-heading);
@@ -33,16 +41,17 @@
   flex: none;
 }
 .fold-button,
-.fold-entry input {
+.fold-entry input,
+.fold-inline-input {
   box-sizing: border-box;
-  min-height: var(--fold-control-min-height);
-  padding: var(--fold-space-4) var(--fold-space-7);
-  border-radius: var(--fold-radius-md);
+  min-height: var(--fold-control-height);
+  padding: var(--fold-space-2) var(--fold-space-6);
+  border-radius: var(--fold-radius-sm);
   border: var(--fold-stroke-hairline) solid var(--fold-border-control);
   background: var(--fold-bg-control);
   color: var(--fold-text-control);
   font: var(--fold-font-weight-medium)
-    var(--fold-font-size-control)/var(--fold-line-height-control)
+    var(--fold-font-size-label)/var(--fold-line-height-control)
     var(--fold-font-ui);
   transition:
     transform var(--fold-motion-control) var(--fold-ease-out),
@@ -54,6 +63,11 @@
   justify-content: center;
   cursor: pointer;
 }
+.fold-button[data-size="compact"] {
+  min-height: var(--fold-control-compact-height);
+  padding: var(--fold-space-1) var(--fold-space-5);
+  font-size: var(--fold-font-size-caption);
+}
 @media (prefers-reduced-motion: no-preference) {
   .fold-button:enabled:active:not(:focus-visible, :has(.fold-hands)) {
     transform: scale(0.97);
@@ -62,7 +76,7 @@
 .fold-button[data-variant="quiet"] {
   background: transparent;
   border-color: transparent;
-  padding-inline: var(--fold-space-6);
+  padding-inline: var(--fold-space-4);
 }
 .fold-button:enabled:hover {
   background: var(--fold-bg-hover);
@@ -91,8 +105,9 @@
 .fold-button[aria-pressed="true"] {
   background: var(--fold-bg-selected);
   color: var(--fold-text-on-selected);
-  border-color: var(--fold-accent);
+  border-color: var(--fold-border-control);
   text-decoration: underline;
+  text-decoration-color: var(--fold-accent);
   text-underline-offset: var(--fold-space-2);
 }
 .fold-button:disabled {
@@ -105,15 +120,16 @@
   cursor: progress;
 }
 .fold-button:focus-visible,
-.fold-entry input:focus-visible {
+.fold-entry input:focus-visible,
+.fold-inline-input:focus-visible {
   outline: var(--fold-outline-focus);
   outline-offset: var(--fold-focus-offset);
 }
 .fold-field {
   display: grid;
-  gap: var(--fold-space-4);
+  gap: var(--fold-space-3);
   min-width: 0;
-  font: var(--fold-font-size-control)/var(--fold-line-height-body)
+  font: var(--fold-font-size-label)/var(--fold-line-height-body)
     var(--fold-font-ui);
   color: var(--fold-text-primary);
 }
@@ -121,31 +137,43 @@
   font-weight: var(--fold-font-weight-semibold);
 }
 .fold-entry {
-  gap: var(--fold-space-6);
+  gap: var(--fold-space-4);
   min-width: 0;
 }
-.fold-entry input {
+.fold-entry input,
+.fold-inline-input {
   flex: 1;
   min-width: 0;
+  padding-inline: var(--fold-space-5);
   color: var(--fold-text-field);
   background: var(--fold-bg-field);
-  font-size: var(--fold-font-size-body);
+  font-size: var(--fold-font-size-label);
   font-weight: var(--fold-font-weight-regular);
 }
-.fold-entry input::placeholder {
+.fold-inline-input {
+  width: 100%;
+  font-family: var(--fold-font-mono);
+  font-size: var(--fold-font-size-caption);
+}
+.fold-entry input::placeholder,
+.fold-inline-input::placeholder {
   color: var(--fold-text-subtle);
   opacity: 1;
 }
 .fold-field small,
 .fold-status {
-  font-size: var(--fold-font-size-label);
+  font-size: var(--fold-font-size-caption);
   color: var(--fold-text-secondary);
+}
+.fold-status {
+  gap: var(--fold-space-3);
+  white-space: nowrap;
 }
 .fold-status::before {
   content: "";
   flex: none;
-  width: var(--fold-space-4);
-  height: var(--fold-space-4);
+  width: 7px;
+  height: 7px;
   background: var(--fold-text-muted);
   border-radius: 50%;
 }
@@ -159,19 +187,761 @@
   background: var(--fold-state-error);
 }
 .fold-key {
-  font: var(--fold-font-size-caption)/var(--fold-line-height-body)
-    var(--fold-font-mono);
-  color: var(--fold-text-secondary);
-  padding: 0 var(--fold-space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 22px;
+  min-width: 22px;
+  font: var(--fold-font-size-caption)/1 var(--fold-font-mono);
+  color: var(--fold-text-primary);
+  background: var(--fold-bg-inset);
+  padding: 0 var(--fold-space-3);
   border: var(--fold-stroke-hairline) solid var(--fold-border-control);
   border-radius: var(--fold-space-2);
 }
+
+/* Provider and brand logos */
+.fold-logo {
+  width: var(--fold-icon-size);
+  height: var(--fold-icon-size);
+  flex: none;
+  color: var(--fold-text-primary);
+}
+.fold-logo[data-size="md"] {
+  width: var(--fold-space-8);
+  height: var(--fold-space-8);
+}
+.fold-logo[data-size="lg"] {
+  width: var(--fold-space-10);
+  height: var(--fold-space-10);
+}
+.fold-app-tile {
+  display: block;
+  flex: none;
+}
+.fold-tile-bg {
+  fill: var(--fold-charcoal-800);
+  stroke: var(--fold-border-hairline);
+  stroke-width: var(--fold-stroke-hairline);
+}
+.fold-tile-back {
+  fill: var(--fold-chassis-deep);
+}
+.fold-tile-front {
+  fill: var(--fold-chassis-paper);
+}
+
+/* Dropdown (Select) */
+.fold-select[data-inline="true"] {
+  gap: 0;
+}
+.fold-select-anchor {
+  position: relative;
+}
+.fold-select-trigger {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--fold-control-height);
+  padding: var(--fold-space-2) var(--fold-space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fold-space-4);
+  border-radius: var(--fold-radius-sm);
+  border: var(--fold-stroke-hairline) solid var(--fold-border-control);
+  background: var(--fold-bg-field);
+  color: var(--fold-text-field);
+  font: var(--fold-font-weight-medium)
+    var(--fold-font-size-label)/var(--fold-line-height-control)
+    var(--fold-font-ui);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--fold-motion-control) var(--fold-ease-out),
+    border-color var(--fold-motion-control) var(--fold-ease-out);
+}
+.fold-select-trigger:enabled:hover {
+  background: var(--fold-bg-hover);
+  border-color: var(--fold-border-control-hover);
+}
+.fold-select-trigger:focus-visible {
+  outline: var(--fold-outline-focus);
+  outline-offset: var(--fold-focus-offset);
+}
+.fold-select-trigger[aria-expanded="true"] {
+  border-color: var(--fold-border-control-hover);
+}
+.fold-select-trigger[aria-invalid="true"] {
+  border-color: var(--fold-text-error);
+  background: var(--fold-bg-error);
+}
+.fold-select-trigger:disabled {
+  background: var(--fold-bg-disabled);
+  border-color: var(--fold-border-disabled);
+  color: var(--fold-text-disabled);
+  cursor: default;
+}
+.fold-select-value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fold-space-4);
+  min-width: 0;
+  flex: 1;
+}
+.fold-select-title {
+  color: var(--fold-text-primary);
+  font-weight: var(--fold-font-weight-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fold-select-placeholder {
+  color: var(--fold-text-subtle);
+  font-weight: var(--fold-font-weight-regular);
+}
+.fold-select-end {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fold-space-3);
+  flex: none;
+}
+.fold-select-meta {
+  font: var(--fold-font-size-caption)/1 var(--fold-font-mono);
+  color: var(--fold-text-muted);
+}
+.fold-select-chevron {
+  display: inline-flex;
+  color: var(--fold-text-secondary);
+  transition: transform var(--fold-motion-control) var(--fold-ease-out);
+}
+.fold-select[data-open="true"] .fold-select-chevron {
+  transform: rotate(180deg);
+}
+.fold-select-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + var(--fold-space-2));
+  z-index: 20;
+  max-height: 340px;
+  overflow-y: auto;
+  padding: var(--fold-space-2);
+  border-radius: var(--fold-radius-md);
+  border: var(--fold-stroke-hairline) solid var(--fold-border-control);
+  background: var(--fold-bg-elevated);
+  box-shadow: var(--fold-shadow-floating);
+}
+.fold-select-menu:focus {
+  outline: none;
+}
+.fold-select-group + .fold-select-group {
+  margin-top: var(--fold-space-2);
+  padding-top: var(--fold-space-2);
+  border-top: var(--fold-stroke-hairline) solid var(--fold-border-hairline);
+}
+.fold-select-group-label {
+  padding: var(--fold-space-2) var(--fold-space-4);
+  font: var(--fold-font-weight-medium)
+    var(--fold-font-size-caption)/var(--fold-line-height-tight)
+    var(--fold-font-mono);
+  letter-spacing: var(--fold-letter-spacing-label);
+  color: var(--fold-text-muted);
+}
+.fold-select-option {
+  box-sizing: border-box;
+  min-height: var(--fold-control-height);
+  padding: var(--fold-space-3) var(--fold-space-4);
+  border-radius: var(--fold-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fold-space-4);
+  cursor: pointer;
+  transition: background-color var(--fold-motion-control) var(--fold-ease-out);
+}
+.fold-select-option[data-active="true"] {
+  background: var(--fold-bg-hover);
+}
+.fold-select-option[aria-selected="true"] {
+  background: var(--fold-bg-selected);
+}
+.fold-select-option[aria-disabled="true"] {
+  color: var(--fold-text-disabled);
+  cursor: default;
+}
+.fold-select-option[aria-disabled="true"] .fold-select-option-label,
+.fold-select-option[aria-disabled="true"] .fold-select-option-desc,
+.fold-select-option[aria-disabled="true"] .fold-logo {
+  color: var(--fold-text-disabled);
+}
+.fold-select-option-lead {
+  display: flex;
+  align-items: center;
+  gap: var(--fold-space-4);
+  min-width: 0;
+  flex: 1;
+}
+.fold-select-option-text {
+  display: grid;
+  gap: var(--fold-space-1);
+  min-width: 0;
+}
+.fold-select-option-label {
+  font: var(--fold-font-weight-medium)
+    var(--fold-font-size-label)/var(--fold-line-height-tight)
+    var(--fold-font-ui);
+  color: var(--fold-text-primary);
+}
+.fold-select-option-desc {
+  font: var(--fold-font-weight-regular)
+    var(--fold-font-size-caption)/var(--fold-line-height-control)
+    var(--fold-font-ui);
+  color: var(--fold-text-secondary);
+}
+.fold-select-option-trail {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fold-space-3);
+  flex: none;
+}
+.fold-select-badge {
+  font: var(--fold-font-size-caption)/1 var(--fold-font-mono);
+  color: var(--fold-text-muted);
+}
+.fold-select-check {
+  width: var(--fold-icon-size);
+  height: var(--fold-icon-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fold-accent);
+}
+
+/* Compact monochrome Switch (flat hairline row) */
+.fold-switch {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: var(--fold-space-5) 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--fold-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fold-space-7);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--fold-font-ui);
+  transition: background-color var(--fold-motion-control) var(--fold-ease-out);
+}
+.fold-switch:focus-visible {
+  outline: var(--fold-outline-focus);
+  outline-offset: var(--fold-focus-offset);
+  border-radius: var(--fold-radius-sm);
+}
+.fold-switch:disabled {
+  color: var(--fold-text-disabled);
+  cursor: default;
+}
+.fold-switch-copy {
+  display: grid;
+  gap: var(--fold-space-1);
+}
+.fold-switch-label {
+  font: var(--fold-font-weight-medium)
+    var(--fold-font-size-label)/var(--fold-line-height-control)
+    var(--fold-font-ui);
+  color: var(--fold-text-primary);
+}
+.fold-switch-desc {
+  font: var(--fold-font-weight-regular)
+    var(--fold-font-size-caption)/var(--fold-line-height-body)
+    var(--fold-font-ui);
+  color: var(--fold-text-secondary);
+}
+.fold-switch-track {
+  flex: none;
+  width: 30px;
+  height: 17px;
+  padding: 2px;
+  border-radius: var(--fold-radius-pill);
+  border: var(--fold-stroke-hairline) solid var(--fold-border-control);
+  background: var(--fold-bg-inset);
+  display: inline-flex;
+  align-items: center;
+  transition:
+    background-color var(--fold-motion-control) var(--fold-ease-out),
+    border-color var(--fold-motion-control) var(--fold-ease-out);
+}
+.fold-switch-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: var(--fold-radius-pill);
+  background: var(--fold-text-secondary);
+  transition:
+    transform var(--fold-motion-settle) var(--fold-ease-out),
+    background-color var(--fold-motion-control) var(--fold-ease-out);
+}
+.fold-switch[aria-checked="true"] .fold-switch-track {
+  background: var(--fold-text-primary);
+  border-color: var(--fold-text-primary);
+}
+.fold-switch[aria-checked="true"] .fold-switch-thumb {
+  background: var(--fold-bg-app);
+  transform: translateX(13px);
+}
+
+/* Segmented control */
+.fold-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  border-radius: var(--fold-radius-sm);
+  border: var(--fold-stroke-hairline) solid var(--fold-border-hairline);
+  background: var(--fold-bg-inset);
+}
+.fold-segmented-item {
+  box-sizing: border-box;
+  min-height: calc(var(--fold-control-compact-height) - 4px);
+  padding: 0 var(--fold-space-5);
+  border: var(--fold-stroke-hairline) solid transparent;
+  border-radius: var(--fold-space-2);
+  background: transparent;
+  color: var(--fold-text-secondary);
+  font: var(--fold-font-weight-medium) var(--fold-font-size-caption)/1
+    var(--fold-font-ui);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--fold-motion-control) var(--fold-ease-out),
+    color var(--fold-motion-control) var(--fold-ease-out),
+    border-color var(--fold-motion-control) var(--fold-ease-out);
+}
+.fold-segmented-item:hover {
+  color: var(--fold-text-primary);
+}
+.fold-segmented-item[aria-checked="true"] {
+  background: var(--fold-bg-elevated);
+  border-color: var(--fold-border-hairline);
+  color: var(--fold-text-primary);
+}
+.fold-segmented-item:focus-visible {
+  outline: var(--fold-outline-focus);
+  outline-offset: var(--fold-focus-offset);
+}
+
+/* Folded Spec Sheet — Settings */
+.fold-settings {
+  border: var(--fold-stroke-hairline) solid var(--fold-border-hairline);
+  border-radius: var(--fold-radius-md);
+  background: var(--fold-bg-panel);
+  color: var(--fold-text-primary);
+  font-family: var(--fold-font-ui);
+}
+.fold-settings-header {
+  min-height: 48px;
+  padding: var(--fold-space-4) var(--fold-space-8);
+  border-bottom: var(--fold-stroke-hairline) solid var(--fold-border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fold-space-6);
+  flex-wrap: wrap;
+}
+.fold-settings-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fold-space-4);
+}
+.fold-settings-title .fold-hands {
+  width: 20px;
+}
+.fold-settings-title strong {
+  font-size: var(--fold-font-size-control);
+  font-weight: var(--fold-font-weight-semibold);
+  letter-spacing: var(--fold-letter-spacing-tight);
+}
+.fold-settings-slash,
+.fold-settings-sheet-label {
+  font: var(--fold-font-size-caption)/1 var(--fold-font-mono);
+  color: var(--fold-text-muted);
+}
+.fold-settings-posture {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fold-space-6);
+  flex-wrap: wrap;
+}
+.fold-settings-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: var(--fold-space-6);
+  padding: 0 var(--fold-space-8);
+  border-bottom: var(--fold-stroke-hairline) solid var(--fold-border-hairline);
+  overflow-x: auto;
+}
+.fold-settings-tab {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: var(--fold-space-3) var(--fold-space-1);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  color: var(--fold-text-secondary);
+  font: var(--fold-font-weight-medium)
+    var(--fold-font-size-label)/var(--fold-line-height-control)
+    var(--fold-font-ui);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fold-space-3);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--fold-motion-control) var(--fold-ease-out),
+    border-color var(--fold-motion-control) var(--fold-ease-out);
+}
+.fold-settings-tab-index {
+  font: var(--fold-font-size-caption)/1 var(--fold-font-mono);
+  color: var(--fold-text-muted);
+}
+.fold-settings-tab:hover {
+  color: var(--fold-text-primary);
+}
+.fold-settings-tab[aria-selected="true"] {
+  color: var(--fold-text-primary);
+  border-bottom-color: var(--fold-accent);
+}
+.fold-settings-tab[aria-selected="true"] .fold-settings-tab-index {
+  color: var(--fold-text-secondary);
+}
+.fold-settings-tab:focus-visible {
+  outline: var(--fold-outline-focus);
+  outline-offset: -2px;
+  border-radius: var(--fold-space-2);
+}
+.fold-settings-panel {
+  padding: var(--fold-space-7) var(--fold-space-8);
+  display: grid;
+  gap: var(--fold-space-8);
+  min-width: 0;
+}
+.fold-settings-section {
+  display: grid;
+  gap: var(--fold-space-3);
+  padding: 0;
+  border: 0;
+}
+.fold-settings-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--fold-space-5);
+  padding-bottom: var(--fold-space-3);
+  border-bottom: var(--fold-stroke-hairline) solid var(--fold-border-hairline);
+}
+.fold-settings-heading {
+  display: grid;
+  gap: var(--fold-space-1);
+}
+.fold-settings-heading h3,
+.fold-settings-heading p {
+  margin: 0;
+}
+.fold-settings-heading h3 {
+  font: var(--fold-font-weight-semibold)
+    var(--fold-font-size-caption)/var(--fold-line-height-tight)
+    var(--fold-font-mono);
+  letter-spacing: var(--fold-letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--fold-text-secondary);
+}
+.fold-settings-heading p {
+  font-size: var(--fold-font-size-caption);
+  line-height: var(--fold-line-height-body);
+  color: var(--fold-text-secondary);
+}
+.fold-settings-ledger {
+  display: grid;
+}
+.fold-settings-ledger > * + * {
+  border-top: var(--fold-stroke-hairline) solid var(--fold-border-hairline);
+}
+.fold-settings-row {
+  padding: var(--fold-space-5) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 288px);
+  align-items: center;
+  gap: var(--fold-space-7);
+}
+.fold-settings-row-copy {
+  display: grid;
+  gap: var(--fold-space-1);
+  min-width: 0;
+}
+.fold-settings-row-copy strong,
+.fold-settings-row-copy label {
+  font-size: var(--fold-font-size-label);
+  font-weight: var(--fold-font-weight-medium);
+  color: var(--fold-text-primary);
+}
+.fold-settings-row-copy span {
+  font-size: var(--fold-font-size-caption);
+  color: var(--fold-text-secondary);
+}
+.fold-settings-row-control {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.fold-settings-row-control > .fold-select,
+.fold-settings-row-control > .fold-inline-input {
+  width: 100%;
+}
+
+/* Flat hairline Plan rows */
+.fold-plan-row {
+  padding: var(--fold-space-5) 0;
+  display: grid;
+  gap: var(--fold-space-4);
+}
+.fold-plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fold-space-6);
+}
+.fold-plan-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fold-space-5);
+  flex: 1;
+  min-width: 0;
+}
+.fold-plan-glyph {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 1px;
+}
+.fold-plan-glyph .fold-logo {
+  width: 18px;
+  height: 18px;
+}
+.fold-plan-copy {
+  display: grid;
+  gap: var(--fold-space-1);
+  min-width: 0;
+}
+.fold-plan-title-line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--fold-space-4);
+  flex-wrap: wrap;
+}
+.fold-plan-title-line strong {
+  font-size: var(--fold-font-size-label);
+  font-weight: var(--fold-font-weight-semibold);
+  color: var(--fold-text-primary);
+}
+.fold-plan-tag {
+  font: var(--fold-font-size-caption)/1 var(--fold-font-mono);
+  color: var(--fold-text-muted);
+}
+.fold-plan-note {
+  font-size: var(--fold-font-size-caption);
+  color: var(--fold-text-secondary);
+}
+.fold-plan-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fold-space-5);
+  flex: none;
+}
+.fold-plan-usage {
+  margin-left: 32px;
+  display: flex;
+  align-items: center;
+  gap: var(--fold-space-5);
+}
+.fold-plan-usage-bar {
+  flex: 1;
+  max-width: 220px;
+  height: 4px;
+  border-radius: var(--fold-radius-pill);
+  background: var(--fold-bg-inset);
+  overflow: hidden;
+}
+.fold-plan-usage-bar span {
+  display: block;
+  height: 100%;
+  background: var(--fold-text-primary);
+  border-radius: var(--fold-radius-pill);
+}
+.fold-plan-usage-text {
+  font: var(--fold-font-size-caption)/1 var(--fold-font-mono);
+  color: var(--fold-text-secondary);
+}
+
+/* Editable keybind ledger rows (borderless at rest) */
+.fold-keybind-row {
+  padding: var(--fold-space-4) 0;
+  display: grid;
+  gap: var(--fold-space-2);
+}
+.fold-keybind-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fold-space-6);
+}
+.fold-keybind-copy {
+  display: grid;
+  gap: var(--fold-space-1);
+  flex: 1;
+  min-width: 0;
+}
+.fold-keybind-copy strong {
+  font-size: var(--fold-font-size-label);
+  font-weight: var(--fold-font-weight-medium);
+  color: var(--fold-text-primary);
+}
+.fold-keybind-copy span {
+  font-size: var(--fold-font-size-caption);
+  color: var(--fold-text-secondary);
+}
+.fold-keybind-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fold-space-3);
+  flex: none;
+}
+.fold-keybind-trigger {
+  box-sizing: border-box;
+  min-height: var(--fold-control-compact-height);
+  padding: 0 var(--fold-space-3);
+  border-radius: var(--fold-radius-sm);
+  border: var(--fold-stroke-hairline) solid transparent;
+  background: transparent;
+  color: var(--fold-text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: var(--fold-font-ui);
+  transition:
+    background-color var(--fold-motion-control) var(--fold-ease-out),
+    border-color var(--fold-motion-control) var(--fold-ease-out);
+}
+.fold-keybind-trigger:hover {
+  background: var(--fold-bg-hover);
+  border-color: var(--fold-border-hairline);
+}
+.fold-keybind-trigger:focus-visible {
+  outline: var(--fold-outline-focus);
+  outline-offset: var(--fold-focus-offset);
+}
+.fold-keybind-trigger[aria-pressed="true"] {
+  border-color: var(--fold-accent);
+  background: var(--fold-bg-selected);
+  padding-inline: var(--fold-space-5);
+}
+.fold-keybind-trigger[aria-invalid="true"] {
+  border-color: var(--fold-text-error);
+  background: var(--fold-bg-error);
+}
+.fold-keybind-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fold-space-2);
+}
+.fold-keybind-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fold-space-3);
+  font: var(--fold-font-weight-medium) var(--fold-font-size-caption)/1
+    var(--fold-font-mono);
+  color: var(--fold-text-primary);
+}
+.fold-keybind-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fold-state-live);
+}
+.fold-keybind-error {
+  font-size: var(--fold-font-size-caption);
+  color: var(--fold-text-error);
+}
+.fold-settings-notice {
+  padding-top: var(--fold-space-4);
+  border-top: var(--fold-stroke-hairline) solid var(--fold-border-hairline);
+}
+
+@media (max-width: 680px) {
+  .fold-settings-header,
+  .fold-settings-tabs,
+  .fold-settings-panel {
+    padding-inline: var(--fold-space-6);
+  }
+  .fold-settings-row {
+    grid-template-columns: 1fr;
+    gap: var(--fold-space-4);
+  }
+  .fold-settings-row-control {
+    justify-content: flex-start;
+  }
+  .fold-plan-head {
+    flex-wrap: wrap;
+  }
+}
+
 @media (forced-colors: active) {
-  .fold-button {
+  .fold-button,
+  .fold-select-trigger,
+  .fold-select-menu,
+  .fold-switch-track,
+  .fold-segmented,
+  .fold-segmented-item[aria-checked="true"],
+  .fold-settings,
+  .fold-keybind-trigger:hover,
+  .fold-keybind-trigger[aria-pressed="true"] {
     border-color: ButtonText;
   }
-  .fold-button:disabled {
+  .fold-button:disabled,
+  .fold-select-trigger:disabled,
+  .fold-switch:disabled {
     border-color: GrayText;
+  }
+  .fold-settings-tab[aria-selected="true"] {
+    border-bottom-color: Highlight;
+  }
+  .fold-switch-thumb {
+    background: ButtonText;
+  }
+  .fold-switch[aria-checked="true"] .fold-switch-track {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  .fold-switch[aria-checked="true"] .fold-switch-thumb {
+    background: HighlightText;
+  }
+  .fold-plan-usage-bar span {
+    background: Highlight;
+  }
+  .fold-tile-bg {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+  .fold-tile-back,
+  .fold-tile-front {
+    fill: CanvasText;
   }
   .fold-status::before {
     border: 1px solid CanvasText;

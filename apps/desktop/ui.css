@@ -54,7 +54,7 @@ input,
   display: grid;
   place-items: center;
   width: 12px;
-  height: var(--fold-control-min-height);
+  height: var(--fold-target-touch);
   cursor: grab;
 }
 .grip::before {
@@ -84,6 +84,7 @@ input,
   gap: 0;
 }
 .bar .fold-entry input {
+  min-height: var(--fold-target-touch);
   padding-inline: 3px;
   font-size: var(--fold-font-size-control);
   border-color: transparent;
@@ -131,6 +132,7 @@ main .fold-button[data-variant] {
   padding: 0 var(--fold-space-4);
   gap: var(--fold-space-3);
   min-width: var(--fold-target-touch);
+  min-height: var(--fold-target-touch);
   font-size: var(--fold-font-size-label);
   color: var(--fold-text-primary);
   text-decoration: none;

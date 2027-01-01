@@ -29,11 +29,15 @@ import { Button, Field } from "../../design";
 | `Field` | Requires a unique id and visible label. A supplied error replaces the hint, sets the invalid state and announces the message. |
 | `Status` | Pairs visible text with a neutral, live, success or error dot. Use an enclosing live region for changes that need announcing. |
 | `Keycap` | Shows a shortcut. The host owns the key handler. |
-| `Icon`, `Hands`, `Wordmark` | Decorative SVGs inherit colour. Keep a visible action name beside each icon. |
+| `Icon`, `Hands`, `Wordmark`, `AppTile`, `ProviderLogo` | Decorative SVGs inherit colour (`currentColor`). `AppTile` keeps the paper-on-charcoal silhouette. `ProviderLogo` renders monochrome `@lobehub/icons-static-svg` (MIT, LobeHub) provider marks beside visible names. |
+| `Select` | Accessible listbox dropdown with optional provider logos, grouped sections, metadata badges, hint and error states. Supports keyboard navigation (`ArrowUp`, `ArrowDown`, `Home`, `End`, `Enter`, `Escape`). |
+| `Switch` | Accessible `role="switch"` toggle with label, optional description and 44 px minimum target height. |
+| `KeybindRow` | Click-to-record keyboard shortcut control with `Keycap` display, conflict alerts (`role="alert"`), `Esc` cancel and single-click reset to default. |
+| `SettingsMenu`, `SettingsSection`, `SettingsRow`, `PlanRow` | Tabbed desktop settings layout covering offline-ready default models, opt-in live video streams, honest provider login plans vs OS keychain API keys, editable keybinds and Guide preferences. |
 | `ThemeButton` | Switches the document between explicit light and dark themes. A separate subtree can follow the system with `data-theme="system"`. |
 | [`Ink`](../packages/ink/index.tsx) | The SVG ignores pointer input. Guide uses measured CSS pixels. The catalogue supplies a view box to scale ink and the sketch together. |
 
-Set `data-theme="dark"` or `data-theme="light"` on the root or on a local preview. Dark is the default. Use semantic properties such as `--fold-bg-panel`, `--fold-text-primary` and `--fold-border-focus` in product styles. Choose `--fold-font-ui` for controls and `--fold-font-mono` for annotations and keys. Keep actionable targets at least 44 px high. Text needs 4.5:1 contrast, control boundaries and focus need 3:1. Use the motion tokens so reduced motion can remove transitions.
+Set `data-theme="dark"` or `data-theme="light"` on the root or on a local preview. Dark is the default. Use semantic properties such as `--fold-bg-panel`, `--fold-text-primary` and `--fold-border-focus` in product styles. Choose `--fold-font-ui` for controls and `--fold-font-mono` for annotations and keys. Desktop workbench controls use a 32 px visual face (`--fold-control-height`) and 28 px compact inline face (`--fold-control-compact-height`); coarse pointers and the floating Guide bar keep 44 px hit targets (`--fold-target-touch`). Text needs 4.5:1 contrast, control boundaries and focus need 3:1. Use the motion tokens so reduced motion can remove transitions.
 
 ## Scope
 
@@ -117,7 +121,7 @@ On `signal`, label text is `ink` in dark mode and `paper-white` in light mode.
 Rules:
 
 - Logo and brand chrome stay paper + charcoal.
-- Amber (`signal`) is for UI signal: buttons, focus rings, the active ink tip, "live" indicators. Not identity.
+- Amber (`signal`) is for UI signal: at most one primary button per view, focus rings, the active ink tip, the active tab crease, and live/recording states. Never repeat `primary` buttons across list rows or put a 4-sided `signal` border on resting selected items.
 - Errors use `crash` on UI chrome only. Never paint the hand red.
 - No cyan sky gradients, metallic silver, chrome, or sci-fi glow anywhere in brand or product chrome.
 
@@ -204,7 +208,7 @@ Gestures are recognised from dried-or-drying strokes only, never from UI clicks,
 | Composer and elevated surface | `bg-elevated`, `radius-lg` | 12 px radius around the composer group. Ink mode is suspended while typing. |
 | Inputs and code blocks | `bg-inset`, `border-control`, `radius-md` | Boundaries stay visible in both themes. Ink can annotate beside, never inside, a text field. |
 | Dialogs and drawers | `bg-panel`, `bg-overlay` | Dim the workbench underneath. The ink layer dims with it and accepts no new strokes until dismissal. |
-| Controls | `radius-md`, `control-min-height` | 8 px radius, 44 px minimum target. |
+| Controls | `radius-sm`, `control-height` | 6 px radius, 32 px desktop face (28 px compact inline); 44 px hit target on coarse pointers and the Guide bar. |
 
 At 1280 px and above the workbench has a 288 px navigation rail, a flexible canvas, and a 360–430 px inspection pane. Below 1280 px, navigation and inspection open as drawers over the canvas and the canvas stays visible. Below 768 px, use 16–24 px gutters and keep controls at least 44 px tall. Panes scroll independently; anchored ink scrolls with its pane.
 
@@ -263,6 +267,19 @@ Components are minimal and rely on token, hand, and ink primitives.
 - **Secondary.** `bg-elevated` with `border-control` — cancelling, clearing ink (with confirmation when ink is unsaved).
 - **Danger.** `text-error` label and border; hover uses `bg-error`.
 - Preserve the action label while busy. Disabled controls use `bg-disabled` and `text-disabled`.
+
+### Dropdowns, switches and segmented controls
+
+- `Select` pairs a 32 px trigger with a floating listbox (`bg-elevated`, `shadow-floating`, 6 px option radius inside a 10 px menu). Options display a monochrome `ProviderLogo`, description, mono metadata and a `tick` check on selection (no 4-sided `signal` border at rest).
+- `Switch` uses `role="switch"` with a compact 30 × 17 px monochrome track (`text-primary` active fill) so resting switches never compete with `signal` focus or live states.
+- `Segmented` offers an inline 28 px control (`bg-inset` tray) for two- or three-way choices such as posture (`Local only` / `Hybrid`) and appearance (`Charcoal` / `Paper` / `System`).
+
+### Settings sheet
+
+- `SettingsMenu` is structured as a flat Folded Spec Sheet rather than a boxed sidebar modal: a 44 px header strip with a live posture readout, a 34 px numbered folder-edge index (`01 Models` · `02 Plans & keys` · `03 Keybinds` · `04 Guide`) marked by a 2 px `signal` bottom crease, and a two-column 1 px hairline ledger using `SettingsRow`.
+- Provider marks come from `@lobehub/icons-static-svg` (MIT License, LobeHub) and stay monochrome (`currentColor`) across both themes and forced colours.
+- Provider rows use `28 px` secondary/quiet actions (zero repeated `primary` buttons). Keybind triggers stay borderless at rest and illuminate with `signal` only while recording.
+- **Local-only mode** is active by default so first-run controls never fail on missing cloud keys; switching to **Hybrid** unlocks hosted vision and live video choices and announces the change in a live status region.
 
 ### Empty state
 

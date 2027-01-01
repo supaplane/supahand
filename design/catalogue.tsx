@@ -1,6 +1,23 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Button, Field, Keycap, Status, ThemeButton, Wordmark } from "./index";
+import {
+  AppTile,
+  Button,
+  defaultVideoModels,
+  defaultVisionModels,
+  Field,
+  Hands,
+  Keycap,
+  ProviderLogo,
+  providerIds,
+  providerLogos,
+  Select,
+  SettingsMenu,
+  Status,
+  Switch,
+  ThemeButton,
+  Wordmark,
+} from "./index";
 import { Sketch } from "./Sketch";
 import { Ink } from "../packages/ink";
 import type { Mark } from "../packages/protocol";
@@ -52,6 +69,9 @@ function Catalogue() {
   const [text, setText] = useState("Bridge");
   const [caption, setCaption] = useState(text);
   const [error, setError] = useState("");
+  const [sampleVision, setSampleVision] = useState("qwen3-vl-2b-ollama");
+  const [sampleVideo, setSampleVideo] = useState("snapshots-only");
+  const [sampleLocal, setSampleLocal] = useState(true);
   function clear() {
     setActive([]);
     setError("");
@@ -169,6 +189,84 @@ function Catalogue() {
             <Status tone="error">Failed</Status>
           </div>
         </div>
+      </section>
+      <section className="logos">
+        <h2>Brand and provider logos</h2>
+        <div className="brand-marks">
+          <div className="mark-card">
+            <AppTile size={56} />
+            <div>
+              <strong>App tile</strong>
+              <code>&lt;AppTile /&gt;</code>
+            </div>
+          </div>
+          <div className="mark-card">
+            <Hands />
+            <div>
+              <strong>Mono mark</strong>
+              <code>&lt;Hands /&gt;</code>
+            </div>
+          </div>
+          <div className="mark-card">
+            <Wordmark />
+            <div>
+              <strong>Wordmark</strong>
+              <code>&lt;Wordmark /&gt;</code>
+            </div>
+          </div>
+        </div>
+        <div className="provider-grid" role="list" aria-label="Provider logos">
+          {providerIds.map((id) => (
+            <div key={id} className="provider-card" role="listitem">
+              <ProviderLogo provider={id} size="md" />
+              <strong>{providerLogos[id].name}</strong>
+              <code>{id}</code>
+            </div>
+          ))}
+        </div>
+        <p className="logo-credit">
+          Provider marks from <code>@lobehub/icons-static-svg</code> (MIT
+          License, LobeHub).
+        </p>
+      </section>
+      <section className="dropdowns">
+        <h2>Dropdowns and switches</h2>
+        <div className="controls">
+          <Select
+            id="catalogue-vision-model"
+            label="Vision model"
+            options={defaultVisionModels}
+            value={sampleVision}
+            onChange={setSampleVision}
+            hint="Grouped by on-device and hosted runtimes with provider marks."
+          />
+          <Select
+            id="catalogue-video-model"
+            label="Video model"
+            options={defaultVideoModels}
+            value={sampleVideo}
+            onChange={setSampleVideo}
+            hint="Choose snapshots only or an opt-in live video stream."
+          />
+        </div>
+        <div className="switch-sample">
+          <Switch
+            id="catalogue-local-only"
+            label="Local-only routing"
+            description="Block hosted vision and live video requests before any crop is captured."
+            checked={sampleLocal}
+            onChange={setSampleLocal}
+          />
+        </div>
+      </section>
+      <section className="settings-showcase">
+        <h2>Settings menu</h2>
+        <SettingsMenu
+          idPrefix="catalogue-settings"
+          onThemeChange={(next) => {
+            document.documentElement.dataset.theme = next;
+          }}
+        />
       </section>
       <section className="palette">
         <h2>Colour roles</h2>
