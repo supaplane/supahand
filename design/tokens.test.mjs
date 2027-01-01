@@ -22,15 +22,18 @@ test("all Fold references resolve to declared tokens", () => {
   }
 });
 
-test("controls use semantic colours and a 44px target", () => {
-  assert.match(css, /--fold-control-min-height:\s*44px;/);
+test("controls use semantic colours, desktop heights and 44px touch targets", () => {
+  assert.match(css, /--fold-control-height:\s*32px;/);
+  assert.match(css, /--fold-control-compact-height:\s*28px;/);
+  assert.match(css, /--fold-target-touch:\s*44px;/);
+  assert.match(css, /@media \(pointer: coarse\)/);
   assert.doesNotMatch(
     read("components.css"),
     /#[\da-f]{3,8}\b|(?:rgb|hsl)a?\(/i,
   );
   assert.match(
     read("components.css"),
-    /min-height:\s*var\(--fold-control-min-height\)/,
+    /min-height:\s*var\(--fold-control-height\)/,
   );
 });
 

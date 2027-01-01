@@ -93,8 +93,9 @@
   --fold-layout-rail-w: 52px;
   --fold-layout-topbar-h: 44px;
   --fold-layout-composer-h: 64px;
+  --fold-control-height: 32px;
+  --fold-control-compact-height: 28px;
   --fold-control-min-height: 44px;
-  --fold-control-compact-height: 36px;
   --fold-stroke-hairline: 1px;
   --fold-stroke-focus: 2px;
   --fold-focus-offset: 2px;
@@ -261,7 +262,7 @@
 
   --fold-bg-control: var(--fold-bg-elevated);
   --fold-text-control: var(--fold-text-primary);
-  --fold-bg-field: var(--fold-bg-inset);
+  --fold-bg-field: light-dark(var(--fold-paper-white), var(--fold-ink));
   --fold-text-field: var(--fold-text-primary);
   --fold-text-on-selected: var(--fold-text-primary);
   --fold-border-disabled: var(--fold-border-hairline);
@@ -286,6 +287,17 @@
     0 0 0 var(--fold-focus-offset) var(--fold-focus-halo),
     0 0 0 calc(var(--fold-focus-offset) + var(--fold-stroke-focus))
       var(--fold-border-focus);
+}
+
+/* Coarse-pointer touch target expansion */
+@media (pointer: coarse) {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"],
+  [data-theme="system"] {
+    --fold-control-height: var(--fold-target-touch);
+    --fold-control-compact-height: var(--fold-target-touch);
+  }
 }
 
 /* Reduced-motion semantic overrides (preserved across nested themes) */

@@ -95,24 +95,78 @@ h2 {
 .actions {
   min-height: 72px;
 }
-ul {
+.brand-marks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--fold-space-6);
+  margin-bottom: var(--fold-space-7);
+}
+.mark-card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--fold-space-6);
+  padding: var(--fold-space-6);
+  border: 1px solid var(--fold-border-hairline);
+  border-radius: var(--fold-radius-lg);
+  background: var(--fold-bg-panel);
+}
+.mark-card div {
+  display: grid;
+  gap: var(--fold-space-2);
+}
+.mark-card strong,
+.provider-card strong {
+  font-weight: var(--fold-font-weight-medium);
+  font-size: var(--fold-font-size-control);
+}
+.mark-card code,
+.provider-card code {
+  font-size: var(--fold-font-size-caption);
+  color: var(--fold-text-muted);
+}
+.provider-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--fold-space-5);
+}
+.logo-credit {
+  margin-top: var(--fold-space-6);
+  font-size: var(--fold-font-size-caption);
+  color: var(--fold-text-muted);
+}
+.provider-card {
+  display: grid;
+  justify-items: start;
+  gap: var(--fold-space-3);
+  padding: var(--fold-space-6);
+  border: 1px solid var(--fold-border-hairline);
+  border-radius: var(--fold-radius-md);
+  background: var(--fold-bg-panel);
+}
+.switch-sample {
+  margin-top: var(--fold-space-7);
+  border-top: 1px solid var(--fold-border-hairline);
+  border-bottom: 1px solid var(--fold-border-hairline);
+}
+.palette ul {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   padding: 0;
   list-style: none;
   gap: var(--fold-space-6);
 }
-li {
+.palette li {
   display: grid;
   gap: var(--fold-space-2);
 }
-li span {
+.palette li span {
   height: 50px;
   border: 1px solid var(--fold-border-control);
   border-radius: var(--fold-radius-md);
   margin-bottom: var(--fold-space-2);
 }
-li strong {
+.palette li strong {
   font-weight: var(--fold-font-weight-medium);
 }
 .paper-100 {
@@ -133,7 +187,7 @@ li strong {
 code {
   font-family: var(--fold-font-mono);
 }
-li code,
+.palette li code,
 .type small {
   font-size: var(--fold-font-size-caption);
   color: var(--fold-text-muted);
@@ -150,14 +204,16 @@ li code,
 }
 @media (max-width: 870px) {
   .specimen,
-  .controls {
+  .controls,
+  .brand-marks {
     grid-template-columns: 1fr;
     gap: var(--fold-space-9);
   }
   .specimen {
     padding-block: var(--fold-space-9);
   }
-  ul {
+  .palette ul,
+  .provider-grid {
     grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   }
   figure {

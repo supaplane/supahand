@@ -2,6 +2,37 @@ import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import "./fold.css";
 import "./components.css";
 export { clapHands } from "./clap";
+export {
+  AppTile,
+  ProviderLogo,
+  providerIds,
+  providerLogos,
+  type ProviderId,
+} from "./logos";
+export { Select, type SelectOption } from "./Select";
+export {
+  KeybindRow,
+  formatKeyEvent,
+  keybindSignature,
+  type KeybindSpec,
+} from "./Keybind";
+export {
+  PlanRow,
+  Segmented,
+  SettingsMenu,
+  SettingsRow,
+  SettingsSection,
+  Switch,
+  defaultAuthModes,
+  defaultKeybinds,
+  defaultPlans,
+  defaultSpeechModels,
+  defaultVideoModels,
+  defaultVisionModels,
+  type ProviderPlan,
+  type SegmentedOption,
+  type SettingsTab,
+} from "./Settings";
 
 const glyphs = {
   mic: "M8 6a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0V6ZM5 11v1a7 7 0 0 0 14 0v-1M12 19v3",
@@ -29,6 +60,15 @@ const glyphs = {
   arrow: "M3 17C12 17 16 12 20 5M11 7l9-2 1 9",
   ring: "M22 12a10 7.5 0 1 1-20 0 10 7.5 0 1 1 20 0Z",
   label: "M5 8V5h14v3M12 5v14M8 19h8",
+  chevron: "m6 9 6 6 6-6",
+  settings: "M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6",
+  video:
+    "M3 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Zm13 3.5 5-3v9l-5-3",
+  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0",
+  key: "M15 7a4 4 0 1 1-3.8 5.2L5 18.4V20h3v-2h2v-2h1.6l1.2-1.2A4 4 0 0 1 15 7Z",
+  keyboard:
+    "M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Zm4 3h.01M10 10h.01M14 10h.01M17 10h.01M8 14h8",
+  shield: "M12 3 5 6v5.5c0 4.5 3 8 7 9.5 4-1.5 7-5 7-9.5V6l-7-3Z",
 };
 
 export function Icon({ name }: { name: keyof typeof glyphs }) {
@@ -118,12 +158,14 @@ export function Wordmark() {
 
 type ButtonProps = ComponentProps<"button"> & {
   variant?: "primary" | "secondary" | "quiet" | "danger";
+  size?: "default" | "compact";
   icon?: keyof typeof glyphs;
   busy?: boolean;
 };
 
 export function Button({
   variant = "secondary",
+  size = "default",
   icon,
   busy,
   disabled,
@@ -136,6 +178,7 @@ export function Button({
       type="button"
       className={`fold-button ${className}`}
       data-variant={variant}
+      data-size={size === "compact" ? "compact" : undefined}
       aria-busy={busy || undefined}
       disabled={disabled || busy}
       {...props}
