@@ -154,7 +154,22 @@ async function discover(
                 messages: [{ role: "user", content: text, images: [pixel] }],
               }
             : {
-                response_format: { type: "json_object" },
+                response_format:
+                  providerId === "lmstudio"
+                    ? {
+                        type: "json_schema",
+                        json_schema: {
+                          name: "colour_probe",
+                          strict: true,
+                          schema: {
+                            type: "object",
+                            properties: { colour: { type: "string" } },
+                            required: ["colour"],
+                            additionalProperties: false,
+                          },
+                        },
+                      }
+                    : { type: "json_object" },
                 max_tokens: 16,
                 messages: [
                   {

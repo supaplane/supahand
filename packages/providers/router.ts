@@ -63,7 +63,7 @@ export type PlanConnection = {
   project?: string;
   getToken: (signal: AbortSignal) => Promise<string | null>;
 };
-export type GuideDeps = Pick<StreamOptions, "onMark" | "onReply"> & {
+export type GuideDeps = Pick<StreamOptions, "onMark" | "onReply" | "resolveTarget"> & {
   currentEpoch: () => number;
   fetch?: Fetch;
   getApiKey?: (id: ApiId) => Promise<string | null>;
@@ -264,6 +264,7 @@ export async function runGuideRequest(
             guard();
             deps.onReply?.(text);
           },
+          resolveTarget: deps.resolveTarget,
         });
         if (cli) {
           if (!deps.exec || !provider.cli)

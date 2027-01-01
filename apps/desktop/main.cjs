@@ -9,6 +9,7 @@ const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 
 const { attachVoice } = require("./voice.cjs");
+const { attachProviders } = require("./providers.cjs");
 
 const entry = path.join(__dirname, "index.html");
 const guideURL = pathToFileURL(entry).href;
@@ -80,7 +81,7 @@ app.whenReady().then(() => {
       width < 54 ||
       width > 400 ||
       height < 44 ||
-      height > 400
+      height > 480
     )
       return;
     const old = win.getBounds();
@@ -91,6 +92,7 @@ app.whenReady().then(() => {
     win.setBounds({ x, y, width, height });
   });
   attachVoice(win, guideURL);
+  attachProviders(win, guideURL);
   installGlass(win);
   win.once("ready-to-show", () => win.show());
   win.loadFile(entry);

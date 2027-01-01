@@ -356,6 +356,26 @@ describe("Guide-only output", () => {
     expect(replies).toEqual(["Continue"]);
   });
 
+  test("resolves control-index target events and skips markdown code fences", () => {
+    const drawn: Mark[] = [];
+    const replies: string[] = [];
+    const parser = new GuideStreamParser({
+      viewport,
+      onMark: (m) => drawn.push(m),
+      onReply: (t) => replies.push(t),
+      resolveTarget: (ref, style) =>
+        ref === 2
+          ? [{ id: `ref-${ref}-${style}`, kind: "ring", x: 200, y: 20, width: 80, height: 40 }]
+          : [],
+    });
+    parser.push('```ndjson\n{"type":"target","ref":2,"style":"ring"}\n{"type":"reply","text":"Click Save."}\n```\n');
+    parser.finish();
+    expect(drawn).toEqual([
+      { id: "ref-2-ring", kind: "ring", x: 200, y: 20, width: 80, height: 40 },
+    ]);
+    expect(replies).toEqual(["Click Save."]);
+  });
+
   test("rejects malformed output, out-of-viewport data and action injection", () => {
     const events = [
       "bad json",

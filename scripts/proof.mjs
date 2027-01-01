@@ -54,7 +54,7 @@ try {
       }
     });
   });
-  const input = page.getByLabel("Type a command");
+  const input = page.getByLabel("Ask Guide");
   const button = (name) => page.getByRole("button", { name, exact: true });
   const options = button("Guide options");
   const status = page.locator("output");
@@ -149,7 +149,7 @@ try {
     }
   });
   await button("Voice command").waitFor();
-  assert.equal(await input.getAttribute("placeholder"), "Type a command");
+  assert.equal(await input.getAttribute("placeholder"), "Ask Guide…");
   assert.equal(await input.inputValue(), "");
   assert.equal(
     await input.evaluate((el) => el === document.activeElement),
@@ -186,16 +186,16 @@ try {
   await input.press("Escape");
   await input.fill("Switch to light mode.");
   await screenshot("typed");
-  await button("Send command").click();
+  await button("Send prompt").click();
   assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
   await input.fill("Dark mode");
   await input.press("Enter");
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
   await input.fill("help");
   await input.press("Enter");
-  await page.getByText("Say or type a command").waitFor();
+  await page.getByText("Ask Guide or try an example").waitFor();
   await input.press("Escape");
-  await input.fill("practice");
+  await input.fill("Where is the save button?");
   await input.press("Enter");
   await waitForInk("Circle Save");
   await page.locator("svg ellipse").waitFor();
@@ -219,8 +219,20 @@ try {
   assert.equal(await input.inputValue(), "");
   await fit(320, 48);
   await options.click();
-  await fit(320, 189);
+  await button("Models & plans").waitFor();
   await screenshot("options");
+  await button("Models & plans").click();
+  await page.getByLabel("Provider", { exact: true }).waitFor();
+  const providerOptions = await page
+    .getByLabel("Provider", { exact: true })
+    .locator("option")
+    .allTextContents();
+  assert.ok(providerOptions.some((o) => /ChatGPT/i.test(o)));
+  assert.ok(providerOptions.some((o) => /Claude/i.test(o)));
+  assert.ok(providerOptions.some((o) => /Antigravity/i.test(o)));
+  await screenshot("models-plans");
+  await options.click();
+  await options.click();
   await button("Light theme").click();
   await options.click();
   await presented("Circle Save");
@@ -289,17 +301,17 @@ try {
   );
   await options.click();
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await input.fill("Invalid");
+  await input.fill("Explain what these buttons do");
   await input.press("Enter");
-  await page.getByText(/Unknown command/).waitFor();
-  assert.equal(await input.inputValue(), "Invalid");
-  await screenshot("error");
+  await page.getByText(/local-only mode/i).waitFor();
+  await button("Models").waitFor();
+  await screenshot("freeform-local-only");
   await presented("Circle Search");
   assert.equal(await input.getAttribute("aria-invalid"), null);
   await fit(320, 209);
-  await input.fill("something else");
+  await input.fill("Connect Search to Save");
   await input.press("Enter");
-  await page.getByText(/Unknown command/).waitFor();
+  await status.filter({ hasText: "Connected Search to Save." }).waitFor();
   await button("Clear ink").click();
   assert.equal(await page.locator("[data-mark-kind]").count(), 0);
   await fit(320, 48);

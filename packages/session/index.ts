@@ -1,4 +1,6 @@
 import { isGuideMessage, type Mark } from "../protocol/index";
+export * from "./resolver";
+export * from "./planner";
 
 /**
  * Guide-only session. Guide has no input/injection capability: only `draw`
