@@ -15,8 +15,25 @@
   const answer = $("[data-a]");
   const pauseButton = $("[data-pause]");
   const asks = [...stage.querySelectorAll("[data-ask]")];
+  const picks = [...stage.querySelectorAll("[data-os-pick]")];
+  const layer = $("[data-layer]");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const WORLD = { w: 1120, h: 590 };
+  const DESK = { w: 1120, h: 590 };
+
+  /* Two computers, each with its own copy of the three apps. */
+  const rigs = {};
+  for (const os of ["mac", "win"]) {
+    const rig = $(`[data-rig="${os}"]`);
+    rigs[os] = { rig, screen: rig.querySelector(".screen"), x: 0, y: 0 };
+  }
+  for (const app of rigs.mac.screen.querySelectorAll("[data-scene]")) {
+    rigs.win.screen.querySelector(".taskbar").before(app.cloneNode(true));
+  }
+  for (const [os, { screen }] of Object.entries(rigs)) {
+    for (const element of screen.querySelectorAll("[data-mac]")) element.textContent = element.dataset[os];
+  }
+  let os = "mac";
+  let live = null;
 
   /* Clock: every wait can be paused, resumed or dropped when the scene changes. */
   const timers = new Set();
@@ -59,33 +76,55 @@
   /* With reduced motion a scene stops here, with its marks on screen. */
   const hold = () => (still.matches ? new Promise(() => {}) : Promise.resolve());
 
-  /* The whole desktop stays in view and still on a wide screen. A phone only has
-     room for part of it, so there the view pans to the part being explained. */
-  let shot = [560, 295, 1];
+  /* Camera. Each beat of a scene gives two shots, [x, y, zoom] on the current desktop:
+     one for a wide screen, where Guide covers the right side, and one for a phone,
+     where Guide sits across the top. Far away, both computers are in view. */
+  let shots = [[560, 295, 1], [560, 295, 1]];
+  let far = false;
   const frame = (animate) => {
     const W = view.clientWidth;
     const H = view.clientHeight;
     const phone = W < 620;
-    const [cx, cy, zoom] = phone ? shot : [560, 295, 1];
-    const scale = Math.max(W / WORLD.w, H / WORLD.h) * zoom;
-    const top = phone ? 96 : 0;
+    const base = Math.max(W / DESK.w, H / DESK.h);
     const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
-    const x = clamp(W / 2 - cx * scale, W - WORLD.w * scale, 0);
-    const y = clamp((H + top) / 2 - cy * scale, H - WORLD.h * scale, top);
-    view.style.setProperty("--s", phone ? 1 : scale.toFixed(4));
+
+    /* Side by side on a wide screen, stacked on a phone. */
+    Object.assign(rigs.mac, { x: 0, y: phone ? 0 : 58 });
+    Object.assign(rigs.win, { x: phone ? 0 : 1260, y: phone ? 850 : 0 });
+    for (const { rig, x, y } of Object.values(rigs)) rig.style.cssText = `left:${x}px;top:${y}px`;
+    layer.style.cssText = `left:${rigs[os].x}px;top:${rigs[os].y}px`;
+
+    let scale;
+    let x;
+    let y;
+    if (far) {
+      const [left, top, right, bottom] = phone ? [-60, -40, 1180, 1650] : [-90, -60, 2450, 870];
+      scale = Math.min(W / (right - left), H / (bottom - top));
+      x = W / 2 - ((left + right) / 2) * scale;
+      y = H / 2 - ((top + bottom) / 2) * scale;
+    } else {
+      const [cx, cy, zoom] = phone ? shots[1] : still.matches ? [560, 295, 1] : shots[0];
+      const top = phone ? 96 : 0;
+      scale = base * zoom;
+      x = clamp(W * (phone ? 0.5 : 0.35) - cx * scale, W - DESK.w * scale, 0) - rigs[os].x * scale;
+      y = clamp((H + top) / 2 - cy * scale, H - DESK.h * scale, top) - rigs[os].y * scale;
+    }
+    view.toggleAttribute("data-far", far);
+    view.style.setProperty("--s", phone ? 1 : base.toFixed(4));
     world.classList.toggle("cam", animate);
     world.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${scale.toFixed(4)})`;
   };
-  const look = (next, animate = true) => {
-    shot = next;
+  const look = (wide, phone, animate = true) => {
+    shots = [wide, phone];
+    far = false;
     frame(animate);
   };
 
   /* Geometry in desktop coordinates, unaffected by the camera. */
   const rect = (name) => {
-    const element = typeof name === "string" ? $(`.app:not([hidden]) [data-t="${name}"]`) : name;
-    const scale = world.getBoundingClientRect().width / WORLD.w;
-    const base = world.getBoundingClientRect();
+    const element = typeof name === "string" ? live.querySelector(`[data-t="${name}"]`) : name;
+    const base = layer.getBoundingClientRect();
+    const scale = base.width / DESK.w;
     const box = element.getBoundingClientRect();
     return {
       x: (box.left - base.left) / scale,
@@ -264,7 +303,6 @@
 
   const scenes = {
     sheet: {
-      os: "mac",
       app: "Sheets",
       ask: "Why is this total so low?",
       steps: ["Heard the question", "Read the sheet", "Marked the gap", "You fixed it"],
@@ -277,7 +315,8 @@
       },
       start: [500, 300, 1],
       async play(app) {
-        look([506, 330, 1.02]);
+        look([610, 345, 1.4], [506, 330, 1.02]);
+        await wait(420);
         const counted = span(rect("first"), rect("last"));
         const missed = [rect("miss1"), rect("miss2")];
         const talk = say("The sum stops at row 7. Paint and lighting come after it, so they're not counted.");
@@ -294,7 +333,7 @@
         await wait(1700);
 
         wipe();
-        look([236, 250, 1]);
+        look([250, 170, 1.5], [236, 250, 1]);
         const formula = rect("formula");
         say("Change D7 to D9 here and both rows will count.");
         await wait(200);
@@ -322,7 +361,7 @@
         app.querySelector(".formula").classList.remove("edit");
         wipe();
         pointer.classList.remove("on");
-        look([506, 350, 1.02]);
+        look([610, 380, 1.4], [506, 350, 1.02]);
         await wait(420);
         const total = app.querySelector("[data-total]");
         total.textContent = "5,825";
@@ -335,7 +374,6 @@
     },
 
     photo: {
-      os: "mac",
       app: "Photos",
       ask: "Blur behind the plant?",
       steps: ["Heard the question", "Found the tools", "Numbered the steps", "You made the change"],
@@ -347,7 +385,8 @@
       },
       start: [330, 300, 1],
       async play(app) {
-        look([520, 280, 1]);
+        look([610, 276, 1.45], [520, 280, 1]);
+        await wait(420);
         const subject = rect("subject");
         const invert = rect("invert");
         const blur = rect("blur");
@@ -371,17 +410,18 @@
         place(430, 500);
         await moveTo(subject.x + subject.w / 2 + 20, subject.y + 18);
         await click();
-        $('[data-t="subject"]').classList.add("hit");
+        app.querySelector('[data-t="subject"]').classList.add("hit");
         app.dataset.sel = "subject";
+        look([300, 300, 1.18], [520, 280, 1]);
         wipe(numbers[0], circle);
-        await wait(420);
+        await wait(900);
         say("The plant is selected. Now invert it.");
         const circle2 = ring(invert, 4, 7);
         await draw(circle2);
         rest();
         await moveTo(invert.x + invert.w / 2 + 20, invert.y + 18);
         await click();
-        $('[data-t="invert"]').classList.add("hit");
+        app.querySelector('[data-t="invert"]').classList.add("hit");
         app.dataset.sel = "invert";
         wipe(numbers[1], circle2);
         await wait(420);
@@ -389,7 +429,7 @@
         const circle3 = ring(blur, 4, 7);
         await draw(circle3);
         rest();
-        const track = rect($("[data-blur]"));
+        const track = rect(app.querySelector("[data-blur]"));
         await moveTo(track.x + 6, track.y + 2);
         pointer.classList.add("down");
         point(track.x + track.w * 0.72, track.y + 2);
@@ -404,7 +444,7 @@
         wipe(numbers[2], circle3);
         await wait(420);
         pointer.classList.remove("on");
-        look([330, 300, 1]);
+        look([250, 292, 1.5], [330, 300, 1]);
         say("The background is blurred and the plant is still sharp.");
         tick(3);
         cheer();
@@ -413,8 +453,7 @@
     },
 
     prefs: {
-      os: "win",
-      app: "Settings",
+      app: "System Settings",
       ask: "Why's my screen orange?",
       steps: ["Heard the question", "Found the setting", "Showed the switch", "You turned it off"],
       tint: true,
@@ -425,9 +464,11 @@
       },
       start: [420, 290, 1],
       async play(app) {
-        look([430, 270, 1]);
+        look([400, 240, 1.4], [430, 270, 1]);
+        await wait(420);
+        const mac = os === "mac";
         const display = rect("display");
-        const talk = say("Night light came on at sunset. The switch is under Display.");
+        const talk = say(mac ? "Night Shift came on at sunset. The switch is under Displays." : "Night light came on at sunset. The switch is under Display.");
         await wait(260);
         await draw(ring({ ...display, w: 210 }, 4, 3));
         tick(1);
@@ -452,7 +493,7 @@
         app.dataset.page = "display";
         await wait(260);
         const night = rect("night");
-        look([520, 270, 1]);
+        look([435, 250, 1.45], [520, 270, 1]);
         say("Turn it off here, or change its hours.");
         await wait(200);
         await draw(ring(night, 10, 9));
@@ -464,11 +505,11 @@
         await click();
         app.dataset.night = "off";
         app.querySelector("[data-night-text]").textContent = "Off";
-        view.removeAttribute("data-tint");
+        tint(false);
         wipe();
         await wait(520);
         pointer.classList.remove("on");
-        look([430, 280, 1]);
+        look([435, 250, 1.2], [430, 280, 1]);
         say("Your colours are back to normal.");
         tick(3);
         cheer();
@@ -478,40 +519,74 @@
   };
 
   const order = Object.keys(scenes);
-  let run = 0;
-  const show = async (name) => {
-    const mine = ++run;
-    dropTimers();
-    asks.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.ask === name)));
+  const tint = (on) => {
+    rigs[os].screen.toggleAttribute("data-tint", on);
+    view.toggleAttribute("data-tint", on);
+  };
+  /* Puts an app on one of the computers, ready to start. */
+  const open = (name, { screen }) => {
     const scene = scenes[name];
-    const app = $(`[data-scene="${name}"]`);
-
-    world.setAttribute("data-swap", "");
-    pointer.classList.remove("on", "down");
-    hand.classList.remove("on");
-    at = null;
-    guide.dataset.shut = "";
-    await wait(210);
-    ink.replaceChildren();
-    stage.querySelectorAll("[data-scene]").forEach((element) => {
-      element.hidden = element !== app;
-    });
+    for (const app of screen.querySelectorAll("[data-scene]")) app.hidden = app.dataset.scene !== name;
+    for (const tile of screen.querySelectorAll("[data-tile]")) tile.classList.toggle("on", tile.dataset.tile === name);
+    screen.toggleAttribute("data-tint", Boolean(scene.tint));
+    const app = screen.querySelector(`[data-scene="${name}"]`);
     scene.reset(app);
-    world.dataset.os = scene.os;
-    $("[data-appname]").textContent = scene.app;
-    view.toggleAttribute("data-tint", Boolean(scene.tint));
-    question.textContent = "";
+    return app;
+  };
+
+  let run = 0;
+  let current = "sheet";
+  let chosen = false;
+  const show = async (name, next) => {
+    const mine = ++run;
+    const scene = scenes[name];
+    const travel = far || !live || next !== os;
+    dropTimers();
+    current = name;
+    asks.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.ask === name)));
+    picks.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.osPick === next)));
+
     log.forEach((item, i) => {
       item.lastElementChild.textContent = scene.steps[i];
     });
     tick(-1);
-    look(scene.start, false);
-    world.removeAttribute("data-swap");
-    await wait(320);
+    pointer.classList.remove("on", "down");
+    hand.classList.remove("on");
+    at = null;
+    guide.dataset.shut = "";
+    wipe();
+    if (travel) {
+      /* Pull back until both computers show, then move in on the other one. */
+      const first = !live;
+      const app = open(name, rigs[next]);
+      if (first && next === "mac") open("photo", rigs.win);
+      if (first && next === "win") open("sheet", rigs.mac);
+      far = true;
+      frame(!first);
+      await wait(first ? 1100 : 1650);
+      os = next;
+      live = app;
+    } else {
+      const { screen } = rigs[os];
+      screen.setAttribute("data-swap", "");
+      await wait(210);
+      live = open(name, rigs[os]);
+      screen.removeAttribute("data-swap");
+    }
+    ink.replaceChildren();
+    $("[data-appname]").textContent = scene.app;
+    view.toggleAttribute("data-tint", Boolean(scene.tint));
+    question.textContent = "";
+    guide.dataset.mode = "idle";
+    look([560, 295, 1], scene.start);
+    await wait(travel ? 1150 : 420);
     await hear(scene.ask);
     if (still.matches) question.textContent = scene.ask;
-    await scene.play(app);
-    if (mine === run) show(order[(order.indexOf(name) + 1) % order.length]);
+    await scene.play(live);
+    if (mine !== run) return;
+    /* The demo alternates between the two until the visitor picks one. */
+    const other = os === "mac" ? "win" : "mac";
+    show(order[(order.indexOf(name) + 1) % order.length], chosen ? os : other);
   };
 
   /* Playback: runs while visible, stops for the pause button, a hidden tab or scrolling away. */
@@ -529,12 +604,19 @@
     paintPause();
     sync();
   });
-  asks.forEach((button) =>
+  const start = (name, next) => {
+    userPaused = false;
+    paintPause();
+    sync();
+    show(name, next);
+  };
+  /* While the camera is between computers, "os" is still the one it left. */
+  const target = () => picks.find((button) => button.getAttribute("aria-pressed") === "true").dataset.osPick;
+  asks.forEach((button) => button.addEventListener("click", () => start(button.dataset.ask, target())));
+  picks.forEach((button) =>
     button.addEventListener("click", () => {
-      userPaused = false;
-      paintPause();
-      sync();
-      show(button.dataset.ask);
+      chosen = true;
+      start(current, button.dataset.osPick);
     }),
   );
   document.addEventListener("visibilitychange", sync);
@@ -545,9 +627,9 @@
   new ResizeObserver(() => frame(false)).observe(view);
   still.addEventListener("change", () => {
     paintPause();
-    show(asks.find((button) => button.getAttribute("aria-pressed") === "true").dataset.ask);
+    show(current, target());
   });
 
   paintPause();
-  show("sheet");
+  show("sheet", "mac");
 })();
