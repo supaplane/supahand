@@ -15,6 +15,7 @@
 /* The table they stand on. */
 .world::before{content:"";position:absolute;left:-1500px;top:694px;width:5400px;height:1400px;background:linear-gradient(light-dark(#c9b48c,#33271a),light-dark(#e0d0b1,#171411) 220px)}
 .screen{position:absolute;inset:0;overflow:clip;border-radius:20px;background:var(--wall-0)}
+.stage-view:not([data-far]) .screen{border-radius:12px}
 /* What the camera shows of each computer once it pulls back: a laptop and a monitor. */
 .case{position:absolute;inset:-16px;border-radius:36px;background:#15130f;box-shadow:0 0 0 2px light-dark(#8f866f,#57503f),0 60px 90px -40px rgb(0 0 0/.6)}
 .case::before,.case::after{content:"";position:absolute;left:50%;translate:-50% 0;background:linear-gradient(light-dark(#d9cfba,#5b5344),light-dark(#a89c80,#332e25))}
