@@ -1,7 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { Mark } from "../protocol";
-import { Ink } from "./index";
+import { Ink, LayeredInkStore, WalkthroughController } from "./index";
+import { ManualInkToolbar, WalkthroughControls } from "./toolbar";
 
 function render(marks: Mark[]): string {
   return renderToStaticMarkup(<Ink marks={marks} />);
@@ -202,5 +203,136 @@ describe("Ink", () => {
     expect(html).not.toContain('data-mark-id="label-blank"');
     expect(html).toContain('data-mark-id="step-wide"');
     expect(html).toContain(">123</text>");
+  });
+
+  test("renders separated assistant and user ink layers with Fold semantic colour tokens", () => {
+    const store = new LayeredInkStore();
+    store.setAssistantMarks([
+      { id: "guide-ring", kind: "ring", x: 10, y: 10, width: 80, height: 40 },
+    ]);
+    store.setColour("settled");
+    store.beginStroke({ x: 20, y: 80, pressure: 0.5 }, { now: 1 });
+    store.extendStroke({ x: 80, y: 90, pressure: 0.5 });
+    store.finishStroke({ dryImmediately: true });
+
+    store.setColour("strike");
+    store.stampStep({ x: 120, y: 80 }, { now: 2 });
+
+    store.setColour("paper");
+    store.addCaption({ x: 200, y: 80 }, "Check & confirm", { now: 3 });
+
+    // In-progress wet stroke
+    store.setColour("signal");
+    store.beginStroke({ x: 30, y: 120, pressure: 0.8 }, { now: 4 });
+    store.extendStroke({ x: 90, y: 120, pressure: 0.8 });
+
+    const snap = store.getSnapshot();
+    const html = renderToStaticMarkup(
+      <Ink
+        marks={snap.assistantMarks}
+        userMarks={snap.userMarks}
+        activeStroke={snap.activeStroke}
+      />,
+    );
+
+    expect(html).toContain('data-ink-layer="assistant"');
+    expect(html).toContain('data-ink-layer="user"');
+    expect(html).toContain('data-mark-id="guide-ring"');
+    expect(html).toContain('data-ink-colour="settled"');
+    expect(html).toContain('stroke="var(--ink-color-settled)"');
+    expect(html).toContain('stroke-opacity="var(--ink-dry-opacity)"');
+    expect(html).toContain('data-ink-colour="strike"');
+    expect(html).toContain('fill="var(--ink-color-strike)"');
+    expect(html).toContain('fill="var(--ink-text-on-strike)"');
+    expect(html).toContain('data-mark-kind="caption"');
+    expect(html).toContain('stroke="var(--ink-color)"');
+    expect(html).toContain("Check &amp; confirm");
+    expect(html).toContain('data-ink-state="wet"');
+    expect(html).toContain('stroke="var(--ink-color-signal)"');
+    expect(html).toContain('stroke-opacity="var(--ink-wet-opacity)"');
+  });
+
+  test("renders accessible Fold manual ink toolbar and walkthrough controls", () => {
+    const store = new LayeredInkStore();
+    store.setTool("pen");
+    store.setColour("signal");
+    store.stampStep({ x: 40, y: 40 }, { now: 1 });
+    store.setAssistantMarks([
+      { id: "g1", kind: "ring", x: 10, y: 10, width: 60, height: 40 },
+    ]);
+
+    const toolbarHtml = renderToStaticMarkup(
+      <ManualInkToolbar
+        snapshot={store.getSnapshot()}
+        onSelectTool={() => {}}
+        onSelectColour={() => {}}
+        onUndoUser={() => {}}
+        onClearUser={() => {}}
+        onUndoAssistant={() => {}}
+        onClearAssistant={() => {}}
+      />,
+    );
+
+    expect(toolbarHtml).toContain('role="toolbar"');
+    expect(toolbarHtml).toContain('aria-label="Manual ink tools"');
+    expect(toolbarHtml).toContain('role="radiogroup"');
+    expect(toolbarHtml).toContain('aria-label="Ink colour"');
+    expect(toolbarHtml).toContain('aria-checked="true"');
+    expect(toolbarHtml).toContain("Clear my ink");
+    expect(toolbarHtml).toContain("Clear Guide");
+    expect(toolbarHtml).toContain("My ink: 1 · Guide ink: 1");
+
+    const walkthrough = new WalkthroughController({
+      id: "wt-1",
+      title: "Save note",
+      steps: [
+        {
+          id: "step-1",
+          title: "Click Save",
+          caption: "Save",
+          anchor: {
+            windowId: "win-1",
+            controlId: "save",
+            signature: { role: "button", label: "Save" },
+          },
+        },
+        {
+          id: "step-2",
+          title: "Confirm",
+          caption: "Done",
+          anchor: {
+            windowId: "win-1",
+            controlId: "done",
+            signature: { role: "button", label: "Done" },
+          },
+        },
+      ],
+    });
+    walkthrough.updateObservation({
+      revision: 1,
+      viewport: { x: 0, y: 0, width: 640, height: 480 },
+      controls: [
+        {
+          windowId: "win-1",
+          controlId: "save",
+          role: "button",
+          label: "Save",
+          bounds: { x: 100, y: 100, width: 96, height: 44 },
+        },
+      ],
+    });
+
+    const controlsHtml = renderToStaticMarkup(
+      <WalkthroughControls
+        snapshot={walkthrough.getSnapshot()}
+        onPrevious={() => {}}
+        onNext={() => {}}
+        onReset={() => {}}
+      />,
+    );
+    expect(controlsHtml).toContain('aria-label="Walkthrough: Save note"');
+    expect(controlsHtml).toContain("Step 1 of 2");
+    expect(controlsHtml).toContain("Previous");
+    expect(controlsHtml).toContain("Next");
   });
 });

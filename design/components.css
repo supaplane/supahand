@@ -183,7 +183,8 @@
     fill: CanvasText;
   }
   [data-mark-kind="step"] circle,
-  [data-mark-kind="label"] rect {
+  [data-mark-kind="label"] rect,
+  [data-mark-kind="caption"] rect {
     fill: Canvas;
   }
 }
