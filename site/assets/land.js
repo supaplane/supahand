@@ -6,6 +6,31 @@
   });
   document.querySelectorAll("[data-loop]").forEach((element) => seen.observe(element));
 
+  /* Take the big hand with a mouse or finger: it closes while held, follows the drag
+     with some give, and springs back open. Decorative, so there is no keyboard version. */
+  const mascot = document.querySelector("[data-mascot]");
+  let from = null;
+  mascot?.addEventListener("pointerdown", (event) => {
+    if (event.button) return;
+    event.preventDefault();
+    from = { x: event.clientX, y: event.clientY };
+    mascot.setPointerCapture(event.pointerId);
+    mascot.classList.add("grab");
+  });
+  mascot?.addEventListener("pointermove", (event) => {
+    if (!from) return;
+    const give = (distance) => Math.sign(distance) * 130 * (1 - Math.exp(-Math.abs(distance) / 130));
+    mascot.style.translate = `${give(event.clientX - from.x).toFixed(1)}px ${give(event.clientY - from.y).toFixed(1)}px`;
+  });
+  const release = () => {
+    if (!from) return;
+    from = null;
+    mascot.classList.remove("grab");
+    mascot.style.translate = "";
+  };
+  mascot?.addEventListener("pointerup", release);
+  mascot?.addEventListener("pointercancel", release);
+
   const stage = document.querySelector("[data-s]");
   if (!stage) return;
   const bar = stage.querySelector(".gbar");
