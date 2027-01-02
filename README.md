@@ -23,6 +23,18 @@ Run `bun run check`, `bun test` and `bun run build` for the CI checks. On a grap
 
 For an optional offline voice check, run `node scripts/proof-voice.mjs <parakeet-v3-directory> <synthetic-clip.f32>` after building. Supply the directory containing the revision folder and a synthetic “Switch to light mode” clip in mono 16 kHz little-endian float32 format. The check simulates microphone input and window focus. It exercises the real recorder, offline recogniser and command handler without opening a physical microphone.
 
+## Website
+
+The static website lives in `site/` and is published with GitHub Pages through `.github/workflows/pages.yml`.
+
+- Landing page: [supaplane.github.io/supahand](https://supaplane.github.io/supahand/)
+- Docs: [supaplane.github.io/supahand/docs](https://supaplane.github.io/supahand/docs/)
+- Trust pages: [Privacy](https://supaplane.github.io/supahand/privacy/), [Terms](https://supaplane.github.io/supahand/terms/), [Security](https://supaplane.github.io/supahand/security/), [Accessibility](https://supaplane.github.io/supahand/accessibility/), [Credits & licences](https://supaplane.github.io/supahand/credits/)
+- Preview locally: run `python3 -m http.server --directory site`
+- Verify links, assets, Hands markup and Fold token sync: `node scripts/check-site.mjs`
+
+The landing page shows a real Electron recording of the practice note in dark and light themes, cropped to its native window inside an illustrated macOS or Windows desktop with 100-200% zoom and pan. The desktop frame is a labelled illustration; the Guide window is the real recording. Supporting sections use captured app panels; the demo is not a website recreation of Guide. The site has no analytics cookies. Captures use synthetic notes as fixtures; no microphone or private screen data is included. The powered-by logo wall covers shipped models/tools and labels planned BYOK provider routing; marks are credited in [site/assets/logos/ATTRIBUTION.md](site/assets/logos/ATTRIBUTION.md) and on the Credits page. Scroll-linked transforms on large elements are intentionally omitted to keep scrolling at 60fps.
+
 ## Fold design system
 
 Run `bun run design` and open [design/index.html](design/index.html) locally. Try the same buttons, command field, themes and ink renderer used by Guide. See the [component guide](docs/design.md) for the API and accessibility checks. Run `bun run proof:design` for the Electron checks and screenshots.

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-AU" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      try {
+        var saved = localStorage.getItem("supahand.site.theme");
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+      } catch (error) {}
+    </script>
+    <title>Credits and licences - Supahand</title>
+    <meta name="description" content="The software, model and services Supahand uses.">
+    <meta name="theme-color" content="#121212">
+    <meta property="og:title" content="Credits and licences - Supahand">
+    <meta property="og:description" content="The software, model and services Supahand uses.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://supaplane.github.io/supahand/credits/">
+    <link rel="canonical" href="https://supaplane.github.io/supahand/credits/">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../assets/fold.css">
+    <link rel="stylesheet" href="../assets/site.css">
+    <script src="../assets/site.js" defer></script>
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id="hands-seam" maskUnits="userSpaceOnUse" x="-16" y="-16" width="78" height="72">
+          <rect x="-16" y="-16" width="78" height="72" fill="white" />
+          <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" stroke="black" stroke-width="4" fill="black" />
+        </mask>
+      </defs>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../index.html" aria-label="Supahand home">
+          <svg class="fold-hands" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
+            <g mask="url(#hands-seam)">
+              <g data-palm="back"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)" /></g>
+            </g>
+            <g data-palm="front"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" /></g>
+            <path class="fold-impact" d="M17 -5l-3 -4 M24 -6v-5 M31 -4l4 -4" />
+          </svg>
+          <span>Supahand</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav-links">
+            <li><a href="../docs/index.html">Docs</a></li>
+            <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
+            <li>
+              <button class="icon-button" type="button" data-theme-toggle aria-label="Switch to light theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z" />
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z" />
+                </svg>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="docs-hero">
+        <div class="wrap">
+          <p class="doc-meta">Last updated 2 January 2027</p>
+          <h1>Credits and licences</h1>
+          <p class="lead">The software, model and services Supahand uses.</p>
+        </div>
+      </div>
+
+      <div class="wrap docs-layout">
+        <aside class="docs-sidebar" aria-label="Policies">
+          <p class="sidebar-label">Policies</p>
+          <ul>
+            <li><a href="../privacy/index.html">Privacy</a></li>
+            <li><a href="../terms/index.html">Terms</a></li>
+            <li><a href="../security/index.html">Security</a></li>
+            <li><a href="../accessibility/index.html">Accessibility</a></li>
+            <li><a href="../credits/index.html" aria-current="page">Credits and licences</a></li>
+          </ul>
+        </aside>
+
+        <div class="docs-content policy-content">
+          <section class="doc-section" id="credits-1" aria-labelledby="credits-1-title">
+            <h2 id="credits-1-title">Project</h2>
+            <p>The interface copy, Fold tokens and overlapping-hands mark are part of Supahand. No font files are bundled or downloaded.</p>
+          </section>
+          <section class="doc-section" id="credits-2" aria-labelledby="credits-2-title">
+            <h2 id="credits-2-title">Speech model</h2>
+            <p>Parakeet TDT 0.6B v3 by NVIDIA, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The sherpa-onnx project converted it to ONNX and quantised it to int8. Supahand uses those files unchanged. They are downloaded separately.</p>
+          <p><a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">Source model</a> and <a href="https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/tree/1b9656b62082e659d631466eedad15e7fa75b2e0">converted files</a>.</p>
+          </section>
+          <section class="doc-section" id="credits-3" aria-labelledby="credits-3-title">
+            <h2 id="credits-3-title">Software</h2>
+            <p>Electron (MIT), React (MIT), sherpa-onnx-node (Apache 2.0) and electron-liquid-glass (MIT). Other dependencies keep their own licences. See the <a href="https://github.com/supaplane/supahand/blob/main/package.json">package manifest</a> and <a href="https://github.com/supaplane/supahand/blob/main/bun.lock">lockfile</a>.</p>
+          </section>
+          <section class="doc-section" id="credits-4" aria-labelledby="credits-4-title">
+            <h2 id="credits-4-title">Services</h2>
+            <p>Voice files are hosted by Hugging Face. Source, issues and this website are hosted by GitHub.</p>
+          </section>
+          <section class="doc-section" id="credits-5" aria-labelledby="credits-5-title">
+            <h2 id="credits-5-title">Brand marks</h2>
+            <p>Model, tool and provider marks on the website come from <a href="https://github.com/lobehub/lobe-icons">LobeHub Icons</a> (MIT) for OpenAI, Anthropic, Gemini, GitHub Copilot, Qwen, Kimi, MiniMax, Grok, DeepSeek, OpenRouter, Ollama, LM Studio, Apple, NVIDIA and Hugging Face, and <a href="https://github.com/simple-icons/simple-icons">Simple Icons</a> (CC0 1.0) for Electron, React, Bun and Node.js. They identify the named products only; all trademarks remain with their owners. See the <a href="../assets/logos/ATTRIBUTION.md">logo attribution</a> for sources and versions.</p>
+          </section>
+          <section class="doc-section" id="credits-6" aria-labelledby="credits-6-title">
+            <h2 id="credits-6-title">Media</h2>
+            <p>Captures show the Supahand app with synthetic notes and sample model replies. The demo on the home page is an illustration with made-up data.</p>
+          </section>
+          <section class="doc-section" id="credits-7" aria-labelledby="credits-7-title">
+            <h2 id="credits-7-title">Licence status</h2>
+            <p>This repository does not currently include a licence file.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer footer-simple" data-theme="dark">
+      <div class="wrap footer-simple-inner">
+        <a class="footer-brand" href="../index.html">
+          <svg class="fold-hands" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
+            <g mask="url(#hands-seam)">
+              <g data-palm="back"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)" /></g>
+            </g>
+            <g data-palm="front"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" /></g>
+            <path class="fold-impact" d="M17 -5l-3 -4 M24 -6v-5 M31 -4l4 -4" />
+          </svg>
+          Supahand
+        </a>
+        <nav aria-label="Footer">
+          <ul class="footer-links footer-links-inline">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../docs/index.html">Docs</a></li>
+            <li><a href="../index.html#install">Run locally</a></li>
+            <li><a href="https://github.com/supaplane/supahand" rel="noopener">GitHub</a></li>
+            <li><a href="../privacy/index.html">Privacy</a></li>
+            <li><a href="../terms/index.html">Terms</a></li>
+            <li><a href="../security/index.html">Security</a></li>
+            <li><a href="../accessibility/index.html">Accessibility</a></li>
+            <li><a href="../credits/index.html">Credits</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>Preview build. Not signed or released.</span>
+        <span>No analytics or cookies.</span>
+      </div>
+    </footer>
+  </body>
+</html>
