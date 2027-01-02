@@ -34,6 +34,9 @@
     "packages/protocol": {
       "name": "@supahand/protocol",
     },
+    "packages/providers": {
+      "name": "@supahand/providers",
+    },
     "packages/session": {
       "name": "@supahand/session",
     },
@@ -233,6 +236,8 @@
     "@supahand/ink": ["@supahand/ink@workspace:packages/ink"],
 
     "@supahand/protocol": ["@supahand/protocol@workspace:packages/protocol"],
+
+    "@supahand/providers": ["@supahand/providers@workspace:packages/providers"],
 
     "@supahand/session": ["@supahand/session@workspace:packages/session"],
 

@@ -1,6 +1,6 @@
-import { useState, useLayoutEffect, useRef } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { GuideSession } from "../../packages/session";
+import { GuideSession, type ControlTarget } from "../../packages/session";
 import type { Mark } from "../../packages/protocol";
 import { Ink } from "../../packages/ink";
 import { Button } from "../../design";
@@ -9,8 +9,35 @@ import "./ui.css";
 
 const commands =
   /^(circle|box|highlight|label|arrow|step|path|show) (save|search)$/i;
-type Turn = { command: string; expires: number };
+type Turn =
+  | { kind: "command"; command: string; expires: number }
+  | {
+      kind: "marks";
+      turnKey?: string;
+      marks: Mark[];
+      summary: string;
+      expires: number;
+    };
+
 const guide = new GuideSession();
+
+const defaultControls: ControlTarget[] = [
+  {
+    id: "search",
+    name: "Search",
+    role: "button",
+    aliases: ["find", "search notes"],
+    bounds: { x: 24, y: 20, width: 82, height: 44 },
+  },
+  {
+    id: "save",
+    name: "Save",
+    role: "button",
+    aliases: ["save note", "save notes"],
+    bounds: { x: 214, y: 20, width: 82, height: 44 },
+  },
+];
+
 function draw(command: string, surface: HTMLElement): Mark[] {
   const [kind, name] = command.toLowerCase().split(" ");
   const base = surface.getBoundingClientRect();
@@ -67,6 +94,7 @@ function draw(command: string, surface: HTMLElement): Mark[] {
       return [outline, curve, label];
   }
 }
+
 function describe(command: string) {
   const [kind, name] = command.toLowerCase().split(" ");
   const target = name === "save" ? "Save" : "Search";
@@ -100,13 +128,15 @@ function App() {
   const surface = useRef<HTMLElement>(null);
   const [history, setHistory] = useState<Turn[]>([]);
   const turn = history.at(-1);
-  function clear() {
+
+  const clear = useCallback(() => {
     setPresented(undefined);
     guide.cancel();
     setMarks([]);
     setHistory([]);
     setStatus({ phase: "idle", text: "Ink cleared." });
-  }
+  }, []);
+
   useLayoutEffect(() => {
     guide.cancel();
     setMarks([]);
@@ -116,7 +146,10 @@ function App() {
     setPresented(undefined);
     setStatus({ phase: "drawing", text: "Drawing…" });
     const expiry = setTimeout(clear, Math.max(0, turn.expires - Date.now()));
-    const batch = draw(turn.command, surface.current!);
+    const batch =
+      turn.kind === "command"
+        ? draw(turn.command, surface.current!)
+        : turn.marks;
     if (
       guide.deliver({
         version: 1,
@@ -142,7 +175,8 @@ function App() {
       clearTimeout(expiry);
       clearTimeout(watchdog.current);
     };
-  }, [turn]);
+  }, [turn, clear]);
+
   useLayoutEffect(() => {
     if (!marks.length || !turn) return;
     const epoch = guide.epoch,
@@ -159,13 +193,19 @@ function App() {
           })
         ) {
           clearTimeout(watchdog.current);
-          setPresented(turn.command);
-          setStatus({ phase: "marked", text: describe(turn.command) });
+          const tag = turn.kind === "command" ? turn.command : turn.summary;
+          setPresented(tag);
+          setStatus({
+            phase: "marked",
+            text:
+              turn.kind === "command" ? describe(turn.command) : turn.summary,
+          });
         }
       });
     });
     return () => cancelAnimationFrame(frame);
-  }, [marks]);
+  }, [marks, turn]);
+
   function undo() {
     const previous = history
       .slice(0, -1)
@@ -173,26 +213,59 @@ function App() {
     if (previous.length) setHistory(previous);
     else clear();
   }
+
+  // Collapse streaming mark updates for the same turnKey into a single Undo entry.
+  const presentMarks = useCallback(
+    (incoming: Mark[], summary: string, turnKey?: string) => {
+      if (!incoming.length) return;
+      setFixture("Practice");
+      const next: Turn = {
+        kind: "marks",
+        turnKey,
+        marks: incoming,
+        summary,
+        expires: Date.now() + 30000,
+      };
+      setHistory((prev) => {
+        const last = prev.at(-1);
+        if (
+          turnKey &&
+          last &&
+          last.kind === "marks" &&
+          last.turnKey === turnKey
+        ) {
+          return [...prev.slice(0, -1), next];
+        }
+        return [...prev.slice(-19), next];
+      });
+    },
+    [],
+  );
+
   function submit(value: string) {
     if (/^clear$/i.test(value)) clear();
     else if (/^undo$/i.test(value)) undo();
-    else if (!commands.test(value)) return false;
-    else {
+    else if (commands.test(value)) {
       setFixture("Practice");
-      setHistory([
-        ...history.slice(-19),
-        { command: value, expires: Date.now() + 30000 },
+      setHistory((prev) => [
+        ...prev.slice(-19),
+        { kind: "command", command: value, expires: Date.now() + 30000 },
       ]);
+    } else {
+      return false;
     }
     return true;
   }
+
   return (
     <main data-phase={status.phase}>
       <GuideBar
         active={Boolean(turn)}
         canUndo={history.length > 1}
         status={status}
+        controls={defaultControls}
         submit={submit}
+        presentMarks={presentMarks}
         undo={undo}
         clear={clear}
       />

@@ -29,6 +29,8 @@ const glyphs = {
   arrow: "M3 17C12 17 16 12 20 5M11 7l9-2 1 9",
   ring: "M22 12a10 7.5 0 1 1-20 0 10 7.5 0 1 1 20 0Z",
   label: "M5 8V5h14v3M12 5v14M8 19h8",
+  spark: "M12 3l2.2 6.2L20 12l-5.8 2.8L12 21l-2.2-6.2L4 12l5.8-2.8Z",
+  lock: "M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3",
 };
 
 export function Icon({ name }: { name: keyof typeof glyphs }) {

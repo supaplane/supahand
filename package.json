@@ -6,7 +6,7 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "bun build apps/desktop/ui.tsx --outdir dist --target browser --production",
+    "build": "bun build apps/desktop/ui.tsx --outdir dist --target browser --production && bun build packages/providers/index.ts --outdir dist --target node --format cjs --entry-naming providers-runtime.cjs",
     "check": "tsc --noEmit",
     "start": "bun run build && node scripts/start.cjs apps/desktop/main.cjs",
     "proof": "bun run build && node scripts/proof.mjs",
