@@ -1,0 +1,35 @@
+/* No animation, so reduced motion needs no override. */
+.live-indicator {
+  display: grid;
+  gap: var(--fold-space-4);
+  max-width: var(--fold-layout-inspect-w);
+  margin: 0;
+  padding: var(--fold-space-6);
+  background: var(--fold-bg-panel);
+  color: var(--fold-text-primary);
+  border: var(--fold-stroke-hairline) solid var(--fold-border-control);
+  border-radius: var(--fold-radius-lg);
+  font-family: var(--fold-font-ui);
+  font-size: var(--fold-font-size-body);
+  line-height: var(--fold-line-height-body);
+}
+.live-indicator[data-indicator="sharing"] {
+  border-color: var(--fold-state-live);
+  border-width: var(--fold-stroke-focus);
+}
+.live-indicator p {
+  margin: 0;
+}
+.live-indicator meter {
+  width: 100%;
+}
+.live-indicator div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fold-space-4);
+}
+@media (forced-colors: active) {
+  .live-indicator {
+    border-color: CanvasText;
+  }
+}
