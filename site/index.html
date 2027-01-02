@@ -34,9 +34,10 @@
     <link rel="canonical" href="https://supaplane.github.io/supahand/">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/fold.css">
-    <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/lit.css"><link rel="stylesheet" href="assets/scene.css">
+    <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/lit.css"><link rel="stylesheet" href="assets/scene.css"><link rel="stylesheet" href="assets/land.css">
     <script src="assets/site.js" defer></script>
     <script src="assets/scene.js" defer></script>
+    <script src="assets/land.js" defer></script>
   </head>
   <body>
     <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -45,6 +46,8 @@
           <rect x="-16" y="-16" width="78" height="72" fill="white" />
           <path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" stroke="black" stroke-width="4" fill="black" />
         </mask>
+        <linearGradient id="hand-f" x2=".7" y2="1"><stop stop-color="#ffdb86"/><stop offset=".5" stop-color="#eeb23a"/><stop offset="1" stop-color="#c47f16"/></linearGradient>
+        <linearGradient id="hand-b" x2=".3" y2="1"><stop stop-color="#e5a532"/><stop offset="1" stop-color="#8f5a0e"/></linearGradient>
       </defs>
     </svg>
 
@@ -84,7 +87,7 @@
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-shell lit"><div class="lit-planes" aria-hidden="true"><i class="p4"></i><i class="p1"></i><i class="p2"></i><i class="p3"></i></div>
+        <div class="hero-shell lit dusk" data-loop><div class="ridges" aria-hidden="true"><svg viewBox="0 0 1400 420" preserveAspectRatio="xMidYMax slice"><g id="ridge-set"><g class="l1"><path class="r1a" d="M-40 480V210L150 96L232 480zM390 480V250L600 120L668 480zM820 480V262L1060 70L1120 480zM1290 480V232L1400 150L1430 480z"/><path class="r1b" d="M150 96L390 250V480H232zM600 120L820 262V480H668zM1060 70L1290 232V480H1120zM1400 150L1480 210V480H1430z"/></g><g class="l2"><path class="r2a" d="M-40 460V300L40 236L90 460zM240 460V330L430 206L510 460zM700 460V346L880 244L930 460zM1090 460V340L1280 190L1330 460z"/><path class="r2b" d="M40 236L240 330V460H90zM430 206L700 346V460H510zM880 244L1090 340V460H930zM1280 190L1480 330V460H1330z"/></g><g class="l3"><path class="r3a" d="M-40 430V330L190 280L250 430zM470 430V390L650 318L700 430zM960 430V396L1170 300L1230 430z"/><path class="r3b" d="M190 280L470 390V430H250zM650 318L960 396V430H700zM1170 300L1480 380V430H1230z"/></g></g></svg></div><div class="mascot" data-mascot aria-hidden="true"><svg class="fold-hands" viewBox="0 0 46 40" focusable="false"><g mask="url(#hands-seam)"><g data-palm="back"><g transform="translate(29 0) scale(-1 1)"><path fill="url(#hand-b)" d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z"/><path class="gloss" d="M2.6 21.5c.8 3.2 2.7 5.6 5.6 6.9"/><path class="gloss g2" d="M12.3 3.6v5M6.7 5.6v4.4"/></g></g></g><g data-palm="front"><g transform="translate(17 8)"><path fill="url(#hand-f)" d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z"/><path class="gloss" d="M2.6 21.5c.8 3.2 2.7 5.6 5.6 6.9"/><path class="gloss g2" d="M12.3 3.6v5M6.7 5.6v4.4"/></g></g><path class="fold-impact" d="M17 -5l-3 -4 M24 -6v-5 M31 -4l4 -4"/></svg><svg class="tail" viewBox="0 0 180 90" aria-hidden="true"><path d="M4 4C40 52 92 78 172 80"/></svg></div>
           <div class="wrap hero-center">
             <h1 id="hero-title">See where to click</h1>
             <p class="hero-lead">
@@ -203,6 +206,7 @@
                   </div>
 
                   <svg class="ink-layer" data-ink viewBox="0 0 1120 590" aria-hidden="true"></svg>
+                  <div class="hand" data-hand><svg viewBox="0 0 27 34" aria-hidden="true"><path fill="url(#hand-f)" stroke="#2a1c05" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke" d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z"/><path class="gloss" d="M12.6 3.4v9M2.4 22c.9 3 2.8 5.2 5.6 6.4"/></svg></div>
                   <div class="ptr" data-ptr><svg viewBox="0 0 20 24"><path d="M2 2v17.5l4.6-4.2 3 6.9 3.2-1.4-3-6.7h6.4z"/></svg><span>You</span></div>
                 </div>
 
@@ -218,6 +222,12 @@
                 </div>
                 <div class="tint"></div>
               </div>
+              <ol class="log" data-log aria-hidden="true">
+                <li data-state="done"><i></i><span>Heard the question</span></li>
+                <li data-state="done"><i></i><span>Read the sheet</span></li>
+                <li data-state="now"><i></i><span>Marked the gap</span></li>
+                <li><i></i><span>You fixed it</span></li>
+              </ol>
             </div>
 
             <div class="asks">
@@ -234,33 +244,80 @@
       </section>
 
       <div class="frame">
-      <section class="section reveal" id="how" aria-labelledby="how-title">
-        <div class="wrap split">
-          <div>
-            <h2 class="rise" id="how-title">Ask in your own words</h2>
+      <section class="section works" aria-label="Models Guide works with">
+        <div class="wrap">
+          <p>Use a model on your computer, or one you already pay for</p>
+          <ul class="marks">
+            <li><span class="logo-mark" style="--logo:url('logos/ollama.svg')" aria-hidden="true"></span>Ollama</li>
+            <li><span class="logo-mark" style="--logo:url('logos/lmstudio.svg')" aria-hidden="true"></span>LM Studio</li>
+            <li><span class="logo-mark" style="--logo:url('logos/openai.svg')" aria-hidden="true"></span>OpenAI</li>
+            <li><span class="logo-mark" style="--logo:url('logos/anthropic.svg')" aria-hidden="true"></span>Anthropic</li>
+            <li><span class="logo-mark" style="--logo:url('logos/gemini.svg')" aria-hidden="true"></span>Gemini</li>
+            <li><span class="logo-mark" style="--logo:url('logos/githubcopilot.svg')" aria-hidden="true"></span>Copilot</li>
+            <li><span class="logo-mark" style="--logo:url('logos/openrouter.svg')" aria-hidden="true"></span>OpenRouter</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="how" aria-labelledby="how-title">
+        <div class="wrap center-head">
+          <h2 class="rise" id="how-title">Ask in your own words</h2>
+          <p class="section-lead rise" style="--i:1">
+            Guide is the small bar you type or talk to. Describe the problem, even if you don't know what the button is called.
+          </p>
+        </div>
+        <div class="steps-wrap" data-loop>
+          <ol class="steps">
+            <li class="step step-1 rise-media">
+              <h3>You ask</h3>
+              <p>Type a question or tap the microphone. Speech is turned into text on your computer.</p>
+              <div class="art" aria-hidden="true"><div class="gbar" data-mode="listen"><div class="gbar-row"><span class="grip-d"></span><span class="g-hands"><svg class="fold-hands" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor"><g mask="url(#hands-seam)"><g data-palm="back"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)"/></g></g><g data-palm="front"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)"/></g><path class="fold-impact" d="M17 -5l-3 -4 M24 -6v-5 M31 -4l4 -4"/></svg></span><span class="g-field"><span class="g-wave"><i></i><i></i><i></i></span><span data-q data-type>Which one keeps this?</span></span><span class="g-act"><svg class="i-mic" viewBox="0 0 24 24"><path d="M8 6a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0V6ZM5 11v1a7 7 0 0 0 14 0v-1M12 19v3"/></svg><svg class="i-stop" viewBox="0 0 24 24"><path d="M6 5h12q1 0 1 1v12q0 1-1 1H6q-1 0-1-1V6q0-1 1-1Z"/></svg></span><span class="g-dots"><i></i><i></i><i></i></span></div></div></div>
+            </li>
+            <li class="step step-2 rise-media" style="--i:1">
+              <h3>Guide answers</h3>
+              <p>If you name a button, it doesn't need a model. Other questions go to the model you chose.</p>
+              <div class="art" aria-hidden="true"><span class="talk"><svg class="fold-hands" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor"><g mask="url(#hands-seam)"><g data-palm="back"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)"/></g></g><g data-palm="front"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)"/></g><path class="fold-impact" d="M17 -5l-3 -4 M24 -6v-5 M31 -4l4 -4"/></svg><i></i><i></i><i></i></span></div>
+            </li>
+            <li class="step step-3 rise-media" style="--i:2">
+              <h3>Guide draws</h3>
+              <p>Circles, arrows and numbered steps show you where to look.</p>
+              <div class="art" aria-hidden="true"><span class="save">Save<svg class="oval" viewBox="0 0 144 76" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M142 38A70 36 0 1 1 2 38A70 36 0 1 1 142 38"/></svg></span><span class="hand"><svg viewBox="0 0 27 34" aria-hidden="true"><path fill="url(#hand-f)" stroke="#2a1c05" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke" d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z"/><path class="gloss" d="M12.6 3.4v9M2.4 22c.9 3 2.8 5.2 5.6 6.4"/></svg></span></div>
+            </li>
+            <li class="step step-4 rise-media" style="--i:3">
+              <h3>You click</h3>
+              <p>The drawing doesn't block the button. Guide can't click for you.</p>
+              <div class="art" aria-hidden="true"><span class="pulse"></span><span class="save">Save</span><svg class="cur" viewBox="0 0 20 24" aria-hidden="true"><path d="M2 2v17.5l4.6-4.2 3 6.9 3.2-1.4-3-6.7h6.4z"/></svg></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="bar" aria-labelledby="bar-title">
+        <div class="wrap">
+          <div class="center-head">
+            <h2 class="rise" id="bar-title">See what Guide is doing</h2>
             <p class="section-lead rise" style="--i:1">
-              Guide is the small bar you type or talk to. Describe the problem, even if you don't know what the button is called.
+              The bar changes as it works, and folds down to the hands when you don't need it.
             </p>
-            <dl class="how-points">
-              <div class="rise" style="--i:1"><dt>You ask</dt><dd>Type a question or tap the microphone.</dd></div>
-              <div class="rise" style="--i:2"><dt>Guide answers</dt><dd>If you name a button, Guide finds it without a model. Other questions go to the model you chose.</dd></div>
-              <div class="rise" style="--i:3"><dt>Guide draws</dt><dd>Circles, arrows, labels and numbered steps appear as the answer comes in.</dd></div>
-              <div class="rise" style="--i:4"><dt>You click</dt><dd>The drawing doesn't block the button underneath. Guide can't click for you.</dd></div>
-            </dl>
           </div>
-          <figure class="rise-media media-panel app-card">
-            <img
-              data-theme-image
-              data-dark="assets/app-answer-dark.png"
-              data-light="assets/app-answer-light.png"
-              src="assets/app-answer-dark.png"
-              width="640"
-              height="518"
-              alt="Guide explaining that Save keeps this note, with a ring around Save, an arrow and a label reading Keeps it."
-              loading="lazy"
-            >
-            <figcaption>The real app on its practice note, asked "Which one keeps what I just wrote?" The model reply is a sample.</figcaption>
-          </figure>
+          <div class="states" data-loop>
+            <div class="state-stage rise-media" data-s="ready">
+              <div class="ridges" aria-hidden="true"><svg viewBox="0 0 1400 420" preserveAspectRatio="xMidYMax slice"><use href="#ridge-set"/></svg></div>
+              <div aria-hidden="true">
+                <div class="note"><span>Practice note</span><span class="save">Save<svg class="oval" viewBox="0 0 144 76" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M142 38A70 36 0 1 1 2 38A70 36 0 1 1 142 38"/></svg></span></div>
+                <div class="float"><div class="gbar" data-mode="idle" data-shut><div class="gbar-row"><span class="grip-d"></span><span class="g-hands"><svg class="fold-hands" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor"><g mask="url(#hands-seam)"><g data-palm="back"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)"/></g></g><g data-palm="front"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)"/></g><path class="fold-impact" d="M17 -5l-3 -4 M24 -6v-5 M31 -4l4 -4"/></svg></span><span class="g-field"><span class="g-wave"><i></i><i></i><i></i></span><span data-q>Ask Guide…</span></span><span class="g-act"><svg class="i-mic" viewBox="0 0 24 24"><path d="M8 6a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0V6ZM5 11v1a7 7 0 0 0 14 0v-1M12 19v3"/></svg><svg class="i-stop" viewBox="0 0 24 24"><path d="M6 5h12q1 0 1 1v12q0 1-1 1H6q-1 0-1-1V6q0-1 1-1Z"/></svg></span><span class="g-dots"><i></i><i></i><i></i></span></div><div class="gbar-more"><div><p data-a>Thinking…</p><div class="g-ok"><b>Allow once</b><b>Cancel</b></div></div></div></div></div>
+              </div>
+              <button type="button" class="ask-pause" data-pause-states aria-label="Pause animations"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+            </div>
+            <ul class="state-list">
+              <li><button type="button" class="state" data-state-pick="ready" aria-pressed="true"><b>Ready</b><span>Type, or tap the microphone</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" class="state" data-state-pick="listen" aria-pressed="false"><b>Listening</b><span>Turns your speech into text</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" class="state" data-state-pick="think" aria-pressed="false"><b>Thinking</b><span>Works out the answer</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" class="state" data-state-pick="allow" aria-pressed="false"><b>Asking first</b><span>Waits before using a hosted model</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" class="state" data-state-pick="draw" aria-pressed="false"><b>Answering</b><span>Explains while it draws</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" class="state" data-state-pick="fold" aria-pressed="false"><b>Folded away</b><span>Tap the hands to bring it back</span><i aria-hidden="true"></i></button></li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -373,56 +430,10 @@
         </div>
       </section>
 
-      <section class="section reveal" id="bar" aria-labelledby="bar-title">
-        <div class="wrap bar-layout">
-          <figure class="rise-media media-panel app-card">
-            <img
-              data-theme-image
-              data-dark="assets/app-options-dark.png"
-              data-light="assets/app-options-light.png"
-              src="assets/app-options-dark.png"
-              width="640"
-              height="466"
-              alt="Guide options panel showing Models and plans, Voice settings, Examples, theme, Clap sound, Minimise and Quit Supahand."
-              loading="lazy"
-            >
-            <figcaption>Guide options, behind the three dots.</figcaption>
-          </figure>
-          <div>
-            <h2 class="rise" id="bar-title">Move the bar or fold it up</h2>
-            <p class="section-lead rise" style="--i:1">
-              Drag the dotted grip to move Guide. Tap the hands and they clap, then the bar shrinks out of the way.
-            </p>
-            <ul class="bar-points">
-              <li><strong>Minimise</strong><span><kbd>Cmd</kbd>+<kbd>K</kbd> on macOS or <kbd>Ctrl</kbd>+<kbd>K</kbd> on Windows and Linux.</span></li>
-              <li><strong>Theme</strong><span>Choose light or dark in Guide options.</span></li>
-              <li><strong>Glass</strong><span>On macOS 26 or later, Guide can use the system glass if the optional component is installed. Otherwise the bar is solid.</span></li>
-            </ul>
-            <div class="hands-demo-row">
-              <button class="hands-demo" type="button" data-clap aria-label="Clap the hands">
-                <svg class="fold-hands" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
-                  <defs>
-                    <mask id="hands-seam-demo" maskUnits="userSpaceOnUse" x="-16" y="-16" width="78" height="72">
-                      <rect x="-16" y="-16" width="78" height="72" fill="white" />
-                      <g data-palm="front"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" stroke="black" stroke-width="4" fill="black" /></g>
-                    </mask>
-                  </defs>
-                  <g mask="url(#hands-seam-demo)">
-                    <g data-palm="back"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(29 0) scale(-1 1)" /></g>
-                  </g>
-                  <g data-palm="front"><path d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z" transform="translate(17 8)" /></g>
-                  <path class="fold-impact" d="M17 -5l-3 -4 M24 -6v-5 M31 -4l4 -4" />
-                </svg>
-                <span>Tap the hands</span>
-              </button>
-              <p class="hands-demo-note">The app plays this clap with sound. This site is silent.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="section reveal" id="access" aria-labelledby="access-title">
-        <div class="wrap narrow">
+        <div class="wrap">
+          <div class="split today">
+          <div>
           <h2 class="rise" id="access-title">What works today</h2>
           <p class="section-lead rise" style="--i:1">
             Supahand is an early preview. The demo at the top of this page includes features that aren't finished.
@@ -444,6 +455,21 @@
               <h3>Network</h3>
               <p>Once it's installed, Guide goes online only for the voice download and the hosted models you allow.</p>
             </div>
+          </div>
+          </div>
+          <figure class="rise-media media-panel app-card">
+            <img
+              data-theme-image
+              data-dark="assets/app-answer-dark.png"
+              data-light="assets/app-answer-light.png"
+              src="assets/app-answer-dark.png"
+              width="640"
+              height="518"
+              alt="Guide explaining that Save keeps this note, with a ring around Save, an arrow and a label reading Keeps it."
+              loading="lazy"
+            >
+            <figcaption>The real app on its practice note, asked "Which one keeps what I just wrote?" The model reply is a sample.</figcaption>
+          </figure>
           </div>
           <div class="built rise-media">
             <h3>Built with</h3>
@@ -493,8 +519,9 @@
       </section>
       </div>
 
-      <section class="install-lit lit lit-quiet reveal" id="install" aria-labelledby="install-title">
-        <div class="lit-planes" aria-hidden="true"><i class="p4"></i><i class="p1"></i><i class="p2"></i><i class="p3"></i></div><div class="wrap narrow">
+      <section class="install-lit lit dusk" id="install" aria-labelledby="install-title" data-loop>
+        <div class="ridges" aria-hidden="true"><svg viewBox="0 0 1400 420" preserveAspectRatio="xMidYMax slice"><use href="#ridge-set"/></svg></div><div class="wrap narrow">
+          <div class="install-mascot" aria-hidden="true"><span class="pulse"></span><span class="pulse"></span><div class="mascot" aria-hidden="true"><svg class="fold-hands" viewBox="0 0 46 40" focusable="false"><g mask="url(#hands-seam)"><g data-palm="back"><g transform="translate(29 0) scale(-1 1)"><path fill="url(#hand-b)" d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z"/><path class="gloss" d="M2.6 21.5c.8 3.2 2.7 5.6 5.6 6.9"/><path class="gloss g2" d="M12.3 3.6v5M6.7 5.6v4.4"/></g></g></g><g data-palm="front"><g transform="translate(17 8)"><path fill="url(#hand-f)" d="M0 20V8a2 2 0 0 1 4 0v7a.8.8 0 0 0 1.6 0V4a2 2 0 0 1 4 0v10a.8.8 0 0 0 1.6 0V2a2 2 0 0 1 4 0v12a.8.8 0 0 0 1.6 0V6a2 2 0 0 1 4 0v12l3.7-3.4c2.3-2 5.1.7 3.4 3.1L21 27c-2.1 3-5 5-10 5C4.9 32 0 27.4 0 20Z"/><path class="gloss" d="M2.6 21.5c.8 3.2 2.7 5.6 5.6 6.9"/><path class="gloss g2" d="M12.3 3.6v5M6.7 5.6v4.4"/></g></g><path class="fold-impact" d="M17 -5l-3 -4 M24 -6v-5 M31 -4l4 -4"/></svg></div></div>
           <h2 class="rise" id="install-title">Run Supahand locally</h2>
           <p class="section-lead rise" style="--i:1">
             You need Git, Bun 1.3.14 and Node.js 22 or later. Setup needs a network connection. Typing and local models work offline after that.
@@ -513,10 +540,11 @@ bun start</code></pre>
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" data-theme="dark">
       <div class="wrap">
         <div class="footer-grid">
           <div class="footer-brand-col">
+            <p class="footer-line">See where to click</p>
             <a class="footer-brand" href="index.html">
               <svg class="fold-hands" viewBox="0 0 46 40" aria-hidden="true" focusable="false" fill="currentColor">
                 <g mask="url(#hands-seam)">
@@ -527,7 +555,7 @@ bun start</code></pre>
               </svg>
               Supahand
             </a>
-            <p class="footer-note">Supahand shows you where to click. Early preview.</p>
+            <p class="footer-note">An early preview for macOS, Windows and Linux.</p>
           </div>
           <nav class="footer-col" aria-label="Product">
             <p class="footer-heading">Product</p>

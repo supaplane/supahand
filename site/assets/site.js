@@ -57,12 +57,6 @@
 
   window.supahandClap = clapHands;
 
-  document.querySelectorAll("[data-clap]").forEach((button) => {
-    button.addEventListener("click", () => {
-      if (clapHands(button)) announce("Hands clapped.");
-    });
-  });
-
   let currentTheme = root.dataset.theme === "light" ? "light" : "dark";
 
   const applyTheme = (theme) => {

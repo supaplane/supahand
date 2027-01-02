@@ -609,80 +609,6 @@ html.js .reveal[data-delay="2"] {
   align-items: center;
 }
 
-.bar-points {
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.bar-points li {
-  display: grid;
-  grid-template-columns: 78px minmax(0, 1fr);
-  gap: 14px;
-  padding: 12px 0;
-  color: var(--fold-text-secondary);
-  font-size: 0.93rem;
-  line-height: 1.5;
-}
-
-.bar-points li + li {
-  border-top: 1px solid var(--fold-border-subtle);
-}
-
-.bar-points strong {
-  color: var(--fold-text-primary);
-  font-weight: 600;
-}
-
-.hands-demo-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-  margin-top: 24px;
-}
-
-.hands-demo {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 54px;
-  padding: 6px 20px 6px 12px;
-  border: 1px solid var(--fold-border-control);
-  border-radius: var(--site-radius-control);
-  background: var(--fold-bg-panel);
-  color: var(--fold-text-primary);
-  font-family: var(--site-sans);
-  font-size: 0.86rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition:
-    background-color var(--fold-motion-control) var(--fold-ease-out),
-    border-color var(--fold-motion-control) var(--fold-ease-out),
-    transform var(--fold-motion-control) var(--fold-ease-out);
-}
-
-.hands-demo:hover {
-  background: var(--fold-bg-hover);
-  border-color: var(--fold-border-control-hover);
-}
-
-.hands-demo:active {
-  transform: scale(0.97);
-}
-
-.hands-demo .fold-hands {
-  width: 40px;
-}
-
-.hands-demo-note {
-  max-width: 30ch;
-  margin: 0;
-  color: var(--fold-text-subtle);
-  font-size: 0.8rem;
-  line-height: 1.45;
-}
-
 /* Scope */
 
 .scope-grid {
@@ -878,9 +804,24 @@ html.js .reveal[data-delay="2"] {
 
 /* Footer */
 
+/* A dark panel in both themes: the element carries data-theme="dark". */
 .site-footer {
-  padding: 42px 0 36px;
-  border-top: 1px solid var(--fold-border-subtle);
+  width: min(1392px, 100% - 2 * clamp(8px, 1.7vw, 24px));
+  margin: clamp(8px, 1.7vw, 24px) auto;
+  padding: clamp(40px, 4.6vw, 68px) 0 30px;
+  border-radius: clamp(26px, 2.6vw, 36px);
+  background: var(--fold-charcoal-900);
+  color: var(--fold-text-primary);
+}
+
+.footer-line {
+  margin: 0 0 30px;
+  color: var(--fold-text-primary);
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 
 .footer-grid {
@@ -1424,10 +1365,6 @@ html.js .reveal[data-delay="2"] {
     border-left: 0;
   }
 
-  .bar-points li {
-    grid-template-columns: 68px minmax(0, 1fr);
-  }
-
   .app-card {
     padding: 12px;
   }
@@ -1478,7 +1415,6 @@ html.js .reveal[data-delay="2"] {
   }
 
   .btn,
-  .hands-demo,
   .copy-button,
   .icon-button,
   .nav-links a {
@@ -1486,7 +1422,6 @@ html.js .reveal[data-delay="2"] {
   }
 
   .btn:active,
-  .hands-demo:active,
   .copy-button:active {
     transform: none;
   }
@@ -1511,8 +1446,7 @@ html.js .reveal[data-delay="2"] {
   .doc-figure img,
   .table-wrap,
   .code-block,
-  .copy-button,
-  .hands-demo {
+  .copy-button {
     border-color: CanvasText;
   }
 

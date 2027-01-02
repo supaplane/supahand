@@ -1,5 +1,5 @@
-/* Hero demo. Each scene is one question: Guide hears it, thinks, draws while it
-   answers, then reacts when the person clicks. Scripted, offline, decorative. */
+/* Hero demo. Each scene is one question: Guide hears it, thinks, sends a hand to draw
+   on the app while it answers, then the person clicks. Scripted, offline, decorative. */
 (() => {
   const stage = document.querySelector("[data-stage]");
   if (!stage) return;
@@ -7,7 +7,9 @@
   const view = $("[data-view]");
   const world = $("[data-world]");
   const ink = $("[data-ink]");
+  const hand = $("[data-hand]");
   const pointer = $("[data-ptr]");
+  const log = [...stage.querySelectorAll("[data-log] li")];
   const guide = $("[data-guide]");
   const question = $("[data-q]");
   const answer = $("[data-a]");
@@ -18,6 +20,7 @@
 
   /* Clock: every wait can be paused, resumed or dropped when the scene changes. */
   const timers = new Set();
+  let flight = null;
   let paused = false;
   const arm = (timer) => {
     timer.from = performance.now();
@@ -38,6 +41,8 @@
     if (next === paused) return;
     paused = next;
     view.toggleAttribute("data-hold", paused);
+    if (paused) flight?.pause();
+    else flight?.play();
     for (const timer of timers) {
       if (paused) {
         clearTimeout(timer.id);
@@ -48,27 +53,31 @@
   const dropTimers = () => {
     for (const timer of timers) clearTimeout(timer.id);
     timers.clear();
+    flight?.cancel();
+    flight = null;
   };
   /* With reduced motion a scene stops here, with its marks on screen. */
   const hold = () => (still.matches ? new Promise(() => {}) : Promise.resolve());
 
-  /* Camera */
-  let shot = { wide: [560, 295, 1], phone: [560, 295, 1] };
+  /* The whole desktop stays in view and still on a wide screen. A phone only has
+     room for part of it, so there the view pans to the part being explained. */
+  let shot = [560, 295, 1];
   const frame = (animate) => {
     const W = view.clientWidth;
     const H = view.clientHeight;
     const phone = W < 620;
-    const [cx, cy, zoom] = phone ? shot.phone : shot.wide;
+    const [cx, cy, zoom] = phone ? shot : [560, 295, 1];
     const scale = Math.max(W / WORLD.w, H / WORLD.h) * zoom;
     const top = phone ? 96 : 0;
     const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
     const x = clamp(W / 2 - cx * scale, W - WORLD.w * scale, 0);
     const y = clamp((H + top) / 2 - cy * scale, H - WORLD.h * scale, top);
+    view.style.setProperty("--s", phone ? 1 : scale.toFixed(4));
     world.classList.toggle("cam", animate);
     world.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${scale.toFixed(4)})`;
   };
-  const look = (wide, phone, animate = true) => {
-    shot = { wide, phone };
+  const look = (next, animate = true) => {
+    shot = next;
     frame(animate);
   };
 
@@ -121,8 +130,85 @@
     }
   };
 
+  /* The hand leaves the Guide bar, flies to the spot along a dotted arc and draws the
+     mark with its fingertip. */
+  const INK_EASE = "cubic-bezier(.6,0,.3,1)";
+  let at = null;
+  const glide = async (points, ms, easing) => {
+    const end = points.at(-1);
+    const pose = (p) => `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;
+    at = end;
+    hand.style.transform = pose(end);
+    if (still.matches) return;
+    flight = hand.animate(points.map((p) => ({ transform: pose(p) })), { duration: ms, easing });
+    if (paused) flight.pause();
+    await wait(ms);
+  };
+  const home = () => {
+    const r = rect($("[data-hands]"));
+    return { x: r.x + r.w / 2, y: r.y + r.h / 2 };
+  };
+  const fly = async (to) => {
+    const from = at ?? home();
+    const distance = Math.hypot(to.x - from.x, to.y - from.y);
+    if (still.matches || distance < 4) {
+      at = to;
+      return;
+    }
+    const ms = Math.round(Math.min(900, Math.max(320, distance * 1.9)));
+    const lift = Math.min(90, distance * 0.24);
+    const bend = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 - lift };
+    const along = (t) => ({
+      x: (1 - t) ** 2 * from.x + 2 * (1 - t) * t * bend.x + t * t * to.x,
+      y: (1 - t) ** 2 * from.y + 2 * (1 - t) * t * bend.y + t * t * to.y,
+    });
+    const dots = Math.floor(distance / 15);
+    if (dots > 3) {
+      const trail = mark(
+        Array.from({ length: dots - 1 }, (_, i) => {
+          const t = (i + 1) / dots;
+          const p = along(t);
+          const delay = Math.round(ms * (0.2 + t * 0.42));
+          return `<circle class="dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(0.9 + t * 1.3).toFixed(2)}" style="animation-delay:${delay}ms"/>`;
+        }).join(""),
+      );
+      trail.classList.add("trail");
+      trail.lastElementChild.addEventListener("animationend", () => trail.remove());
+    }
+    hand.classList.add("on");
+    await glide(Array.from({ length: 15 }, (_, i) => along(i / 14)), ms, "cubic-bezier(.5,.05,.25,1)");
+  };
+  const draw = async (group, ms = 560) => {
+    if (still.matches) return;
+    const stroke = group.querySelector(".s");
+    const length = stroke.getTotalLength();
+    const points = Array.from({ length: 25 }, (_, i) => stroke.getPointAtLength((length * i) / 24));
+    group.classList.add("wait");
+    group.style.setProperty("--d", `${ms}ms`);
+    await fly(points[0]);
+    group.classList.remove("wait");
+    await glide(points, ms, INK_EASE);
+  };
+  /* Back to the bar before the person's own pointer comes in. */
+  const rest = () => {
+    if (!at) return;
+    fly(home()).then(() => {
+      hand.classList.remove("on");
+      at = null;
+    });
+  };
+
   /* Guide */
-  const clap = () => window.supahandClap?.(guide);
+  const cheer = () => {
+    window.supahandClap?.(guide);
+    const mascot = document.querySelector("[data-mascot]");
+    if (mascot && !still.matches) window.supahandClap?.(mascot);
+  };
+  const tick = (done) => {
+    log.forEach((item, i) => {
+      item.dataset.state = i <= done ? "done" : i === done + 1 ? "now" : "";
+    });
+  };
   const say = async (text) => {
     answer.replaceChildren(
       ...text.split(" ").flatMap((word) => {
@@ -149,6 +235,7 @@
     }
     await wait(260);
     guide.dataset.mode = "think";
+    tick(0);
     answer.textContent = "Thinking…";
     guide.removeAttribute("data-shut");
     await wait(820);
@@ -180,6 +267,7 @@
       os: "mac",
       app: "Sheets",
       ask: "Why is this total so low?",
+      steps: ["Heard the question", "Read the sheet", "Marked the gap", "You fixed it"],
       reset(app) {
         app.querySelector("[data-range]").textContent = "D7";
         app.querySelector(".formula").classList.remove("edit");
@@ -187,62 +275,62 @@
         total.textContent = "3,230";
         total.classList.remove("ok");
       },
-      start: [[560, 295, 1], [840, 300, 1]],
+      start: [500, 300, 1],
       async play(app) {
-        look([800, 350, 1.2], [852, 360, 1.18]);
+        look([506, 330, 1.02]);
         const counted = span(rect("first"), rect("last"));
         const missed = [rect("miss1"), rect("miss2")];
         const talk = say("The sum stops at row 7. Paint and lighting come after it, so they're not counted.");
-        await wait(420);
-        box(counted, -3);
-        await wait(420);
-        label(counted.x - 62, counted.y + counted.h / 2, "Counted");
-        await wait(520);
-        for (const row of missed) {
-          highlight(row);
-          await wait(260);
-        }
-        label(counted.x - 62, missed[1].y, "Missed");
+        await wait(260);
+        await draw(box(counted, -3));
+        label(counted.x - 62, counted.y + counted.h * 0.416, "Counted");
+        tick(1);
+        await wait(260);
+        for (const row of missed) await draw(highlight(row), 300);
+        label(counted.x - 66, missed[1].y + missed[1].h / 2, "Missed");
+        tick(2);
         await talk;
         await hold();
-        await wait(1900);
+        await wait(1700);
 
         wipe();
-        look([488, 220, 1.28], [300, 220, 1.2]);
+        look([236, 250, 1]);
         const formula = rect("formula");
         say("Change D7 to D9 here and both rows will count.");
-        await wait(620);
-        ring(formula, 8, 5);
-        await wait(360);
-        arrow(
-          { x: formula.x + formula.w + 70, y: formula.y + 78 },
-          { x: formula.x + formula.w + 8, y: formula.y + 84 },
-          { x: formula.x + formula.w - 18, y: formula.y + formula.h + 12 },
+        await wait(200);
+        await draw(ring(formula, 8, 5));
+        await draw(
+          arrow(
+            { x: formula.x + formula.w + 58, y: formula.y + 78 },
+            { x: formula.x + formula.w + 6, y: formula.y + 84 },
+            { x: formula.x + formula.w - 18, y: formula.y + formula.h + 12 },
+          ),
+          420,
         );
-        label(formula.x + formula.w + 104, formula.y + 78, "To D9");
-        await wait(900);
-        place(560, 420);
+        label(formula.x + formula.w + 90, formula.y + 78, "To D9");
+        await wait(420);
+        rest();
+        place(480, 470);
         await moveTo(formula.x + formula.w - 24, formula.y + 14);
         await click();
         app.querySelector(".formula").classList.add("edit");
-        await wait(520);
+        await wait(480);
         app.querySelector("[data-range]").textContent = "D";
-        await wait(260);
+        await wait(240);
         app.querySelector("[data-range]").textContent = "D9";
-        await wait(620);
+        await wait(560);
         app.querySelector(".formula").classList.remove("edit");
         wipe();
         pointer.classList.remove("on");
-        look([800, 380, 1.2], [852, 400, 1.18]);
-        await wait(560);
+        look([506, 350, 1.02]);
+        await wait(420);
         const total = app.querySelector("[data-total]");
         total.textContent = "5,825";
         total.classList.add("ok");
         say("The total now covers all eight items.");
-        clap();
-        await wait(1500);
-        look([560, 295, 1], [840, 300, 1]);
-        await wait(1900);
+        tick(3);
+        cheer();
+        await wait(3200);
       },
     },
 
@@ -250,49 +338,57 @@
       os: "mac",
       app: "Photos",
       ask: "Blur behind the plant?",
+      steps: ["Heard the question", "Found the tools", "Numbered the steps", "You made the change"],
       reset(app) {
         app.removeAttribute("data-sel");
         app.querySelector(".soft").style.opacity = "";
         app.querySelector("[data-blur]").style.setProperty("--v", 0);
         app.querySelectorAll(".hit").forEach((element) => element.classList.remove("hit"));
       },
-      start: [[560, 295, 1], [450, 310, 1]],
+      start: [330, 300, 1],
       async play(app) {
-        look([622, 320, 1.22], [862, 320, 1.16]);
+        look([520, 280, 1]);
         const subject = rect("subject");
         const invert = rect("invert");
         const blur = rect("blur");
         const talk = say("Select the plant, invert the selection, then turn up the blur.");
-        await wait(520);
-        const one = step(subject.x - 20, subject.y + 17, 1);
-        await wait(620);
-        const two = step(invert.x - 20, invert.y + 17, 2);
-        await wait(620);
-        const three = step(blur.x - 20, blur.y + 15, 3);
+        tick(1);
+        await wait(260);
+        const numbers = [];
+        for (const [i, r] of [subject, invert, blur].entries()) {
+          await fly({ x: r.x - 20, y: r.y + r.h / 2 });
+          numbers.push(step(r.x - 20, r.y + r.h / 2, i + 1));
+          await wait(160);
+        }
         const circle = ring(subject, 4, 7);
+        await draw(circle);
+        tick(2);
         await talk;
         await hold();
-        await wait(900);
+        await wait(700);
 
-        place(620, 470);
+        rest();
+        place(430, 500);
         await moveTo(subject.x + subject.w / 2 + 20, subject.y + 18);
         await click();
         $('[data-t="subject"]').classList.add("hit");
         app.dataset.sel = "subject";
-        wipe(one, circle);
-        await wait(700);
-        const circle2 = ring(invert, 4, 7);
+        wipe(numbers[0], circle);
+        await wait(420);
         say("The plant is selected. Now invert it.");
-        await wait(620);
+        const circle2 = ring(invert, 4, 7);
+        await draw(circle2);
+        rest();
         await moveTo(invert.x + invert.w / 2 + 20, invert.y + 18);
         await click();
         $('[data-t="invert"]').classList.add("hit");
         app.dataset.sel = "invert";
-        wipe(two, circle2);
-        await wait(620);
-        const circle3 = ring(blur, 4, 7);
+        wipe(numbers[1], circle2);
+        await wait(420);
         say("Drag this until the window looks soft.");
-        await wait(620);
+        const circle3 = ring(blur, 4, 7);
+        await draw(circle3);
+        rest();
         const track = rect($("[data-blur]"));
         await moveTo(track.x + 6, track.y + 2);
         pointer.classList.add("down");
@@ -305,12 +401,13 @@
         }
         pointer.classList.remove("down");
         app.removeAttribute("data-sel");
-        wipe(three, circle3);
+        wipe(numbers[2], circle3);
         await wait(420);
         pointer.classList.remove("on");
-        look([545, 300, 1.08], [430, 310, 1.05]);
+        look([330, 300, 1]);
         say("The background is blurred and the plant is still sharp.");
-        clap();
+        tick(3);
+        cheer();
         await wait(3200);
       },
     },
@@ -319,30 +416,35 @@
       os: "win",
       app: "Settings",
       ask: "Why's my screen orange?",
+      steps: ["Heard the question", "Found the setting", "Showed the switch", "You turned it off"],
       tint: true,
       reset(app) {
         app.removeAttribute("data-page");
         app.removeAttribute("data-night");
         app.querySelector("[data-night-text]").textContent = "On until 7:00 am";
       },
-      start: [[560, 295, 1], [560, 300, 1]],
+      start: [420, 290, 1],
       async play(app) {
-        look([600, 300, 1.16], [556, 290, 1.08]);
+        look([430, 270, 1]);
         const display = rect("display");
         const talk = say("Night light came on at sunset. The switch is under Display.");
-        await wait(560);
-        ring({ ...display, w: 210 }, 4, 3);
-        await wait(460);
-        arrow(
-          { x: display.x + 318, y: display.y + 34 },
-          { x: display.x + 276, y: display.y + 44 },
-          { x: display.x + 222, y: display.y + 30 },
+        await wait(260);
+        await draw(ring({ ...display, w: 210 }, 4, 3));
+        tick(1);
+        await draw(
+          arrow(
+            { x: display.x + 300, y: display.y + 34 },
+            { x: display.x + 262, y: display.y + 44 },
+            { x: display.x + 222, y: display.y + 30 },
+          ),
+          360,
         );
-        label(display.x + 352, display.y + 32, "In here");
+        label(display.x + 334, display.y + 32, "In here");
         await talk;
         await hold();
-        await wait(900);
-        place(760, 480);
+        await wait(700);
+        rest();
+        place(560, 480);
         await moveTo(display.x + 120, display.y + 30);
         await click();
         wipe();
@@ -350,13 +452,14 @@
         app.dataset.page = "display";
         await wait(260);
         const night = rect("night");
-        look([720, 280, 1.3], [792, 290, 1.1]);
+        look([520, 270, 1]);
         say("Turn it off here, or change its hours.");
-        await wait(560);
-        ring(night, 10, 9);
-        await wait(420);
+        await wait(200);
+        await draw(ring(night, 10, 9));
         label(night.x - 72, night.y + 11, "Switch off");
+        tick(2);
         await wait(420);
+        rest();
         await moveTo(night.x + 24, night.y + 12);
         await click();
         app.dataset.night = "off";
@@ -365,9 +468,10 @@
         wipe();
         await wait(520);
         pointer.classList.remove("on");
-        look([560, 295, 1], [560, 300, 1]);
+        look([430, 280, 1]);
         say("Your colours are back to normal.");
-        clap();
+        tick(3);
+        cheer();
         await wait(3200);
       },
     },
@@ -384,6 +488,8 @@
 
     world.setAttribute("data-swap", "");
     pointer.classList.remove("on", "down");
+    hand.classList.remove("on");
+    at = null;
     guide.dataset.shut = "";
     await wait(210);
     ink.replaceChildren();
@@ -395,7 +501,11 @@
     $("[data-appname]").textContent = scene.app;
     view.toggleAttribute("data-tint", Boolean(scene.tint));
     question.textContent = "";
-    look(...scene.start, false);
+    log.forEach((item, i) => {
+      item.lastElementChild.textContent = scene.steps[i];
+    });
+    tick(-1);
+    look(scene.start, false);
     world.removeAttribute("data-swap");
     await wait(320);
     await hear(scene.ask);
@@ -412,6 +522,7 @@
     pauseButton.toggleAttribute("data-paused", userPaused);
     pauseButton.setAttribute("aria-label", userPaused ? "Play demo" : "Pause demo");
     pauseButton.hidden = still.matches;
+    document.documentElement.toggleAttribute("data-paused", userPaused);
   };
   pauseButton.addEventListener("click", () => {
     userPaused = !userPaused;
