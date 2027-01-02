@@ -238,7 +238,7 @@
         const total = app.querySelector("[data-total]");
         total.textContent = "5,825";
         total.classList.add("ok");
-        say("That's it. The total now covers all eight items.");
+        say("The total now covers all eight items.");
         clap();
         await wait(1500);
         look([560, 295, 1], [840, 300, 1]);
@@ -262,7 +262,7 @@
         const subject = rect("subject");
         const invert = rect("invert");
         const blur = rect("blur");
-        const talk = say("Yes. Pick out the plant, flip the selection to everything else, then turn up the blur.");
+        const talk = say("Select the plant, invert the selection, then turn up the blur.");
         await wait(520);
         const one = step(subject.x - 20, subject.y + 17, 1);
         await wait(620);
@@ -282,7 +282,7 @@
         wipe(one, circle);
         await wait(700);
         const circle2 = ring(invert, 4, 7);
-        say("Got the plant. Now flip it.");
+        say("The plant is selected. Now invert it.");
         await wait(620);
         await moveTo(invert.x + invert.w / 2 + 20, invert.y + 18);
         await click();
@@ -309,7 +309,7 @@
         await wait(420);
         pointer.classList.remove("on");
         look([545, 300, 1.08], [430, 310, 1.05]);
-        say("Done. Only the background changed.");
+        say("The background is blurred and the plant is still sharp.");
         clap();
         await wait(3200);
       },
@@ -351,7 +351,7 @@
         await wait(260);
         const night = rect("night");
         look([720, 280, 1.3], [792, 290, 1.1]);
-        say("Turn this off. You can also give it later hours.");
+        say("Turn it off here, or change its hours.");
         await wait(560);
         ring(night, 10, 9);
         await wait(420);
@@ -366,7 +366,7 @@
         await wait(520);
         pointer.classList.remove("on");
         look([560, 295, 1], [560, 300, 1]);
-        say("There you go. Your colours are back to normal.");
+        say("Your colours are back to normal.");
         clap();
         await wait(3200);
       },
