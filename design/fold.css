@@ -234,6 +234,10 @@
   );
   --ink-color-settled: var(--fold-fly);
   --ink-color-strike: var(--fold-crash);
+  --ink-text-on-paper: var(--fold-text-inverse);
+  --ink-text-on-signal: var(--fold-text-on-accent);
+  --ink-text-on-settled: var(--fold-ink);
+  --ink-text-on-strike: var(--fold-ink);
   --ink-tip-color: light-dark(
     var(--fold-signal-accessible-light),
     var(--fold-signal)
@@ -355,6 +359,10 @@
     --ink-color-signal: Highlight;
     --ink-color-settled: CanvasText;
     --ink-color-strike: CanvasText;
+    --ink-text-on-paper: Canvas;
+    --ink-text-on-signal: HighlightText;
+    --ink-text-on-settled: Canvas;
+    --ink-text-on-strike: Canvas;
     --ink-tip-color: Highlight;
     --hand-mark-color: CanvasText;
     --hand-lift-shadow: none;

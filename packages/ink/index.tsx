@@ -1,10 +1,27 @@
 import type { CSSProperties } from "react";
 import type { Mark } from "../protocol";
+import {
+  LABEL_HEIGHT,
+  LABEL_RADIUS,
+  measureLabelWidth,
+  resolveInkColour,
+  stepBadgeRadius,
+  type ManualMark,
+  type ManualStrokeMark,
+} from "./manual";
+
+export * from "./manual";
+export * from "./walkthrough";
 
 type Point = { x: number; y: number };
 
 export interface InkProps {
-  marks: readonly Mark[];
+  /** Assistant (Guide) marks rendered in the separated assistant ink layer. */
+  marks?: readonly Mark[];
+  /** User (manual) marks rendered in the separated user ink layer. */
+  userMarks?: readonly ManualMark[];
+  /** Active wet freehand stroke while the pointer is down. */
+  activeStroke?: ManualStrokeMark | null;
   viewBox?: string;
 }
 
@@ -14,16 +31,16 @@ const LABEL_BG = "var(--fold-bg-elevated, #242424)";
 const LABEL_TEXT = "var(--fold-text-primary, #f5f0e8)";
 const FONT_FAMILY = "var(--fold-font-mono, monospace)";
 
+const MANUAL_LABEL_BG = "var(--fold-bg-elevated)";
+const MANUAL_LABEL_TEXT = "var(--fold-text-primary)";
+const MANUAL_FONT_FAMILY = "var(--fold-font-mono)";
+const WET_OPACITY = "var(--ink-wet-opacity)";
+const DRY_OPACITY = "var(--ink-dry-opacity)";
+
 const STROKE_WIDTH = 3;
 const HIGHLIGHTER_WIDTH = 18;
 const HIGHLIGHTER_OPACITY = 0.32;
 const BOX_RADIUS = 8;
-const LABEL_HEIGHT = 28;
-const LABEL_PADDING_X = 10;
-const LABEL_CHAR_WIDTH = 7.8;
-const LABEL_RADIUS = 8;
-const STEP_RADIUS = 14;
-const STEP_WIDE_RADIUS = 16;
 const ARROW_HEAD_LENGTH = 12;
 const ARROW_HEAD_SPREAD = Math.PI / 6;
 
@@ -151,10 +168,7 @@ function renderMark(mark: Mark) {
 
     case "label": {
       if (!mark.text.trim()) return null;
-      const width = Math.max(
-        LABEL_HEIGHT,
-        Math.ceil(mark.text.length * LABEL_CHAR_WIDTH + LABEL_PADDING_X * 2),
-      );
+      const width = measureLabelWidth(mark.text);
       return (
         <g key={mark.id} data-mark-id={mark.id} data-mark-kind="label">
           <rect
@@ -186,7 +200,7 @@ function renderMark(mark: Mark) {
 
     case "step": {
       const text = String(mark.number);
-      const radius = text.length > 2 ? STEP_WIDE_RADIUS : STEP_RADIUS;
+      const radius = stepBadgeRadius(mark.number);
       return (
         <g key={mark.id} data-mark-id={mark.id} data-mark-kind="step">
           <circle
@@ -283,7 +297,129 @@ function renderMark(mark: Mark) {
   }
 }
 
-export function Ink({ marks, viewBox }: InkProps) {
+function renderManualMark(mark: ManualMark) {
+  const { stroke, text: textOnColour } = resolveInkColour(mark.colour);
+
+  switch (mark.kind) {
+    case "stroke": {
+      const d = buildSmoothPath(mark.points);
+      if (!d) return null;
+      const baseWidth = Number.isFinite(mark.strokeWidth)
+        ? Math.max(1, mark.strokeWidth)
+        : STROKE_WIDTH;
+      const renderedWidth =
+        mark.state === "dry"
+          ? Math.max(1, Math.round(baseWidth * 0.92 * 100) / 100)
+          : baseWidth;
+      return (
+        <g
+          key={mark.id}
+          data-mark-id={mark.id}
+          data-mark-kind="stroke"
+          data-ink-layer="user"
+          data-ink-colour={mark.colour}
+          data-ink-state={mark.state}
+        >
+          <path
+            d={d}
+            fill="none"
+            stroke={stroke}
+            strokeWidth={renderedWidth}
+            strokeOpacity={mark.state === "wet" ? WET_OPACITY : DRY_OPACITY}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      );
+    }
+
+    case "step": {
+      const text = String(mark.number);
+      const radius = stepBadgeRadius(mark.number);
+      return (
+        <g
+          key={mark.id}
+          data-mark-id={mark.id}
+          data-mark-kind="step"
+          data-ink-layer="user"
+          data-ink-colour={mark.colour}
+        >
+          <circle
+            cx={mark.x}
+            cy={mark.y}
+            r={radius}
+            fill={stroke}
+            stroke={stroke}
+            strokeWidth={1.5}
+          />
+          <text
+            x={mark.x}
+            y={mark.y}
+            textAnchor="middle"
+            dominantBaseline="central"
+            fill={textOnColour}
+            fontFamily={MANUAL_FONT_FAMILY}
+            fontSize={13}
+            fontWeight={600}
+          >
+            {text}
+          </text>
+        </g>
+      );
+    }
+
+    case "caption": {
+      const trimmed = mark.text.trim();
+      if (!trimmed) return null;
+      const width = measureLabelWidth(trimmed);
+      return (
+        <g
+          key={mark.id}
+          data-mark-id={mark.id}
+          data-mark-kind="caption"
+          data-ink-layer="user"
+          data-ink-colour={mark.colour}
+        >
+          <rect
+            x={mark.x - width / 2}
+            y={mark.y - LABEL_HEIGHT / 2}
+            width={width}
+            height={LABEL_HEIGHT}
+            rx={LABEL_RADIUS}
+            ry={LABEL_RADIUS}
+            fill={MANUAL_LABEL_BG}
+            stroke={stroke}
+            strokeWidth={1.5}
+          />
+          <text
+            x={mark.x}
+            y={mark.y}
+            textAnchor="middle"
+            dominantBaseline="central"
+            fill={MANUAL_LABEL_TEXT}
+            fontFamily={MANUAL_FONT_FAMILY}
+            fontSize={13}
+            fontWeight={600}
+          >
+            {trimmed}
+          </text>
+        </g>
+      );
+    }
+
+    default: {
+      const exhaustive: never = mark;
+      return exhaustive;
+    }
+  }
+}
+
+export function Ink({
+  marks = [],
+  userMarks = [],
+  activeStroke = null,
+  viewBox,
+}: InkProps) {
   return (
     <svg
       viewBox={viewBox}
@@ -294,7 +430,11 @@ export function Ink({ marks, viewBox }: InkProps) {
       pointerEvents="none"
       style={OVERLAY_STYLE}
     >
-      {marks.map(renderMark)}
+      <g data-ink-layer="assistant">{marks.map(renderMark)}</g>
+      <g data-ink-layer="user">
+        {userMarks.map(renderManualMark)}
+        {activeStroke ? renderManualMark(activeStroke) : null}
+      </g>
     </svg>
   );
 }

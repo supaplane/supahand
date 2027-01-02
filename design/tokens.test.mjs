@@ -15,6 +15,9 @@ test("all Fold references resolve to declared tokens", () => {
     "catalogue.css",
     "../apps/desktop/ui.css",
     "../packages/ink/index.tsx",
+    "../packages/ink/manual.ts",
+    "../packages/ink/toolbar.tsx",
+    "../packages/ink/toolbar.css",
   ]) {
     for (const [, name] of read(file).matchAll(/var\((--[\w-]+)/g)) {
       assert.ok(tokens.has(name), file + " uses missing token " + name);
@@ -31,6 +34,18 @@ test("controls use semantic colours and a 44px target", () => {
   assert.match(
     read("components.css"),
     /min-height:\s*var\(--fold-control-min-height\)/,
+  );
+  assert.doesNotMatch(
+    read("../packages/ink/toolbar.css"),
+    /#[\da-f]{3,8}\b|(?:rgb|hsl)a?\(/i,
+  );
+  assert.match(
+    read("../packages/ink/toolbar.css"),
+    /min-height:\s*var\(--fold-control-min-height\)/,
+  );
+  assert.doesNotMatch(
+    read("../packages/ink/manual.ts"),
+    /#[\da-f]{3,8}\b|(?:rgb|hsl)a?\(/i,
   );
 });
 

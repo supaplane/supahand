@@ -1,0 +1,134 @@
+/* Fold manual ink toolbar and walkthrough controls. Pure Fold tokens; no raw colour literals. */
+
+.fold-ink-toolbar,
+.fold-walkthrough-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fold-space-6);
+  padding: var(--fold-space-5) var(--fold-space-7);
+  border-radius: var(--fold-radius-lg);
+  border: var(--fold-stroke-hairline) solid var(--fold-border-hairline);
+  background: var(--fold-bg-panel);
+  color: var(--fold-text-primary);
+  font-family: var(--fold-font-ui);
+}
+
+.fold-ink-group,
+.fold-ink-colours,
+.fold-ink-layer-actions,
+.fold-walkthrough-nav {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fold-space-3);
+}
+
+.fold-ink-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fold-space-4);
+  box-sizing: border-box;
+  min-height: var(--fold-control-min-height);
+  min-width: var(--fold-control-min-height);
+  padding: var(--fold-space-4) var(--fold-space-6);
+  border-radius: var(--fold-radius-md);
+  border: var(--fold-stroke-hairline) solid var(--fold-border-control);
+  background: var(--fold-bg-control);
+  color: var(--fold-text-control);
+  font: var(--fold-font-weight-medium)
+    var(--fold-font-size-control)/var(--fold-line-height-control)
+    var(--fold-font-ui);
+  cursor: pointer;
+  transition:
+    background-color var(--fold-motion-control) var(--fold-ease-out),
+    border-color var(--fold-motion-control) var(--fold-ease-out);
+}
+
+.fold-ink-swatch:hover {
+  background: var(--fold-bg-hover);
+  border-color: var(--fold-border-control-hover);
+}
+
+.fold-ink-swatch[aria-checked="true"] {
+  background: var(--fold-bg-selected);
+  color: var(--fold-text-on-selected);
+  border-color: var(--fold-accent);
+  text-decoration: underline;
+  text-underline-offset: var(--fold-space-2);
+}
+
+.fold-ink-swatch:focus-visible {
+  outline: var(--fold-outline-focus);
+  outline-offset: var(--fold-focus-offset);
+}
+
+.fold-ink-dot {
+  width: var(--fold-space-6);
+  height: var(--fold-space-6);
+  border-radius: var(--fold-radius-pill);
+  border: var(--fold-stroke-hairline) solid var(--fold-border-control);
+  flex: none;
+}
+
+.fold-ink-dot[data-ink-colour="paper"] {
+  background: var(--ink-color);
+}
+
+.fold-ink-dot[data-ink-colour="signal"] {
+  background: var(--ink-color-signal);
+}
+
+.fold-ink-dot[data-ink-colour="settled"] {
+  background: var(--ink-color-settled);
+}
+
+.fold-ink-dot[data-ink-colour="strike"] {
+  background: var(--ink-color-strike);
+}
+
+.fold-ink-meta,
+.fold-walkthrough-meta {
+  display: grid;
+  gap: var(--fold-space-1);
+  min-width: 0;
+  flex: 1;
+}
+
+.fold-walkthrough-title {
+  font-size: var(--fold-font-size-control);
+  font-weight: var(--fold-font-weight-semibold);
+  color: var(--fold-text-primary);
+}
+
+.fold-walkthrough-progress {
+  font-family: var(--fold-font-mono);
+  font-size: var(--fold-font-size-caption);
+  color: var(--fold-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold-ink-swatch {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .fold-ink-toolbar,
+  .fold-walkthrough-bar {
+    border-color: CanvasText;
+  }
+
+  .fold-ink-swatch {
+    border-color: ButtonText;
+  }
+
+  .fold-ink-swatch[aria-checked="true"] {
+    border-color: Highlight;
+  }
+
+  .fold-ink-dot {
+    border-color: CanvasText;
+  }
+}
