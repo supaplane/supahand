@@ -10,6 +10,8 @@
     "check": "tsc --noEmit",
     "start": "bun run build && node scripts/start.cjs apps/desktop/main.cjs",
     "proof": "bun run build && node scripts/proof.mjs",
+    "build:macos": "sh workers/macos-helper/build.sh && bun build packages/macos-bridge/overlay.ts --outdir .tmp/macos-helper --target node",
+    "verify:macos": "bun run build:macos && SUPAHAND_NATIVE=1 bun test packages/macos-bridge/native.test.ts && node scripts/start.cjs scripts/proof-macos-overlay.mjs",
     "design": "bun build design/catalogue.tsx --outdir dist --target browser --production",
     "proof:design": "bun run build && bun run design && node scripts/proof-design.mjs",
     "storybook": "storybook dev --host 127.0.0.1 -p 6006 --no-open",
