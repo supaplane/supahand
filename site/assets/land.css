@@ -2,22 +2,22 @@
    Loops run only while their section is on screen and stop with the pause button. */
 :root,[data-theme]{
  --dusk-0:light-dark(#f3e9d6,#171615);--dusk-1:light-dark(#f2dfba,#2a241b);--dusk-2:light-dark(#efcc8a,#5a4221);--dusk-3:light-dark(#e7b258,#a87323);
- --r1a:light-dark(#edc885,#7c5826);--r1b:light-dark(#e3b669,#664719);
- --r2a:light-dark(#dfad5c,#553c1c);--r2b:light-dark(#cf9944,#432f15);
- --r3a:light-dark(#cf9742,#372814);--r3b:light-dark(#bd8735,#281d10);
- --art-a:light-dark(#f4e6c8,#33291a);--art-b:light-dark(#efd6a2,#473417);
+ --c-rim:light-dark(#fffdf6,#e9b453);--c-hi:light-dark(#fff3d6,#b27c2c);--c-mid:light-dark(#f3cb7e,#6b4a1e);--c-low:light-dark(#e2a746,#221a10);
+ --art-a:light-dark(#f4e6c8,#33291a);--art-b:light-dark(#f3ddb0,#473417);--art-c:light-dark(#eccb8b,#664719);
  --card:light-dark(#fffdf9,#201f1d);
 }
-/* Backdrop */
+:root{--curve-back:url(curves/back-dark.webp);--curve-front:url(curves/front-dark.webp)}
+:root[data-theme=light]{--curve-back:url(curves/back-light.webp);--curve-front:url(curves/front-light.webp)}
+/* Backdrop. scripts/render-curves.mjs draws the curves; they drift slowly while on screen. */
 .dusk{background:linear-gradient(180deg,var(--dusk-0),var(--dusk-1) 34%,var(--dusk-2) 68%,var(--dusk-3));box-shadow:none}
-.ridges{position:absolute;inset:0;z-index:-1;overflow:clip;border-radius:inherit;corner-shape:inherit;pointer-events:none}
-.ridges svg{position:absolute;inset:auto 0 0;width:100%;height:min(46%,560px);max-width:none}
-.r1a{fill:var(--r1a)}.r1b{fill:var(--r1b)}.r2a{fill:var(--r2a)}.r2b{fill:var(--r2b)}.r3a{fill:var(--r3a)}.r3b{fill:var(--r3b)}
+.curves{position:absolute;inset:0;z-index:-1;overflow:clip;border-radius:inherit;corner-shape:inherit;pointer-events:none}
+.curves i{position:absolute;inset:-5%;background:var(--curve-back) 0 0/100% 100%}.curves i+i{background-image:var(--curve-front)}
+.curves::after{content:"";position:absolute;inset:0;opacity:.34;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .38 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero-shell{padding:clamp(56px,7.6vw,112px) clamp(12px,1.7vw,24px) clamp(28px,3.4vw,48px)}
 .hero h1{max-width:none;margin-bottom:20px;font-size:clamp(2.7rem,5.6vw,4.9rem);line-height:1}
 .hero-center{max-width:1000px}
 .hero-lead{max-width:50ch;margin-bottom:30px;font-size:clamp(1.06rem,1.35vw,1.22rem);text-wrap:balance}
-.hero .hero-lead,.hero .stage-note{color:var(--fold-text-primary)}
+.hero .hero-lead,.hero .stage-note,.lit-quiet :is(.section-lead,figcaption),.install-lit .section-lead{color:var(--fold-text-primary)}
 .hero .btn{min-height:48px;padding-inline:26px}
 .hero .asks{width:fit-content;margin:22px auto 0;padding:5px;gap:4px;border-radius:40px;background:var(--fold-bg-app);box-shadow:var(--shadow-card)}.hero .ask-list{gap:4px}
 .hero .ask[aria-pressed=true]{background:var(--fold-bg-elevated)}
@@ -27,6 +27,7 @@
 .mascot .fold-impact{stroke:var(--fold-accent)}
 .mascot .tail{position:absolute;left:58%;top:96%;width:120%;overflow:visible;fill:none;stroke:var(--fold-accent);stroke-width:4;stroke-linecap:round;stroke-dasharray:0 11}
 .gloss{fill:none;stroke:#fff;stroke-width:1.1;stroke-linecap:round;opacity:.5}.gloss.g2{stroke-width:.9;opacity:.34}
+.lit-quiet .curves{opacity:.5;scale:-1 1}
 /* Framed column with a pin at each corner */
 .frame .section{position:relative}
 .frame .section:not(:first-child)::before,.frame .section:not(:first-child)::after{content:"";position:absolute;top:-3.5px;width:6px;height:6px;border-radius:50%;background:var(--fold-text-muted)}
@@ -46,11 +47,11 @@
 .step h3{margin:0;padding:28px 26px 0;font-size:1.5rem;font-weight:600;letter-spacing:-.025em;line-height:1.15}
 .step p{margin:10px 0 0;padding-inline:26px;color:var(--fold-text-secondary);font-size:.95rem;line-height:1.5}
 .art{position:relative;flex:1;min-height:230px;margin-top:24px;overflow:clip;border-radius:0 0 30px 30px}
-.art::before,.art::after{content:"";position:absolute;inset:0}
-.art::before{background:var(--art-a);clip-path:polygon(0 62%,46% 12%,100% 78%,100% 100%,0 100%)}
-.art::after{background:var(--art-b);clip-path:polygon(28% 100%,100% 34%,100% 100%)}
+.art::before,.art::after{content:"";position:absolute;border-radius:50%}
+.art::before{inset:26% -46% -90% -34%;rotate:-9deg;background:linear-gradient(180deg,var(--art-b),var(--art-a) 46%)}
+.art::after{inset:58% -70% -90% 12%;rotate:-14deg;background:linear-gradient(180deg,var(--art-c),var(--art-b) 40%)}
 .art>*{z-index:1}
-.step-1 .art{background:linear-gradient(180deg,var(--card),var(--dusk-1) 42%,var(--dusk-2))}.step-1 .art::before{background:var(--r1a)}.step-1 .art::after{background:var(--r1b)}
+.step-1 .art{background:linear-gradient(180deg,var(--card),var(--dusk-1) 42%,var(--dusk-2))}.step-1 .art::before{background:linear-gradient(180deg,var(--c-hi),var(--c-mid) 40%)}.step-1 .art::after{background:linear-gradient(180deg,var(--c-rim),var(--c-mid) 16%,var(--c-low) 62%)}
 .step-1 .gbar{position:absolute;left:50%;top:50%;translate:-50% -50%}
 .step-1 [data-type]{display:inline-block;clip-path:inset(0 0 0 0)}
 .talk{position:absolute;left:50%;top:50%;display:grid;gap:10px;width:min(168px,76%);padding:16px;border-radius:18px;background:var(--fold-bg-panel);box-shadow:inset 0 0 0 1px var(--fold-border-subtle),var(--shadow-card);translate:-50% -50%}
@@ -64,7 +65,6 @@
 /* What Guide is doing */
 .states{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center;margin-top:clamp(36px,4vw,56px)}
 .state-stage{position:relative;isolation:isolate;height:clamp(400px,38vw,520px);overflow:clip;border-radius:36px;background:linear-gradient(200deg,var(--dusk-0),var(--dusk-1) 40%,var(--dusk-2) 84%)}
-.state-stage .ridges svg{height:42%}
 .float{position:absolute;left:50%;top:43%;translate:-50% -50%}
 .float .gbar{zoom:1.18;transition:width 420ms var(--fold-ease-out)}
 .float .gbar[data-fold]{width:60px}.gbar .gbar-row>*{transition:opacity 180ms linear}
@@ -92,7 +92,7 @@
 @media(max-width:1180px){.mascot{right:3%}}
 @media(max-width:1020px){.hero .mascot{display:none}.steps{grid-template-columns:1fr 1fr}.step-1,.step{min-height:400px}.step-3::before{content:none!important}.states{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
- .hero-shell{padding-top:44px}.hero .asks{width:auto;border-radius:28px}.ridges svg{height:300px}
+ .hero-shell{padding-top:44px}:is(.hero,.install-lit,.lit-quiet) .curves i{inset:-5% -75%}.hero .asks{width:auto;border-radius:28px}
  .steps{grid-template-columns:minmax(0,1fr)}.step{min-height:0}.step .art{min-height:200px}
  .step+.step::before,.step-3.step::before{content:""!important;right:auto;left:50px;top:auto;bottom:calc(100% - 1px);width:66px;height:calc(var(--gap) + 2px);
   -webkit-mask:radial-gradient(ellipse 23px 50% at 0 50%,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(ellipse 23px 50% at 100% 50%,transparent 97%,#000) right/51% 100% no-repeat;
@@ -115,10 +115,7 @@
  .state-stage[data-s=draw] .oval path{stroke-dasharray:1;animation:ink-draw 700ms cubic-bezier(.6,0,.3,1) 420ms both}
  .install-mascot .pulse{width:170px;height:170px;margin:-85px;animation:ring 2.4s ease-out infinite}.install-mascot .pulse+.pulse{animation-delay:1.2s}
  html[data-paused] [data-loop] *,[data-loop]:not(.live) *{animation-play-state:paused!important}
- @supports(animation-timeline:view()){
-  .hero .ridges .l1{animation:drift linear both;--to:-46px;animation-timeline:scroll(root);animation-range:0 1100px;animation-play-state:running!important}
-  .hero .ridges .l2{animation:drift linear both;--to:-22px;animation-timeline:scroll(root);animation-range:0 1100px;animation-play-state:running!important}
- }
+ .curves i{animation:sway 15s ease-in-out infinite alternate}.curves i+i{animation-name:sway2;animation-duration:19s}
 }
 @keyframes breathe{50%{transform:translateY(-7px) scale(1.018)}}
 @keyframes tail{to{stroke-dashoffset:-22}}
@@ -134,8 +131,9 @@
 @keyframes press{0%,37%{transform:none}41%{transform:scale(.95)}47%,100%{transform:none}}
 @keyframes sheen{to{background-position:0 0}}
 @keyframes ring{from{opacity:.8;transform:scale(.55)}to{opacity:0;transform:scale(1.2)}}
-@keyframes drift{to{transform:translateY(var(--to))}}
+@keyframes sway{from{transform:translate(-1.6%,1.4%)}to{transform:translate(1.6%,-1.6%) rotate(1.2deg)}}
+@keyframes sway2{from{transform:translate(1.8%,-.6%)}to{transform:translate(-1.8%,1.6%) rotate(-.9deg)}}
 @media(prefers-reduced-motion:reduce){.state-stage *,.step *{transition:none!important}.states .ask-pause{display:none}.install-mascot .pulse{display:none}}
-@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){.dusk,.state-stage{background:var(--fold-bg-panel)}.ridges{display:none}}
-@media(forced-colors:active){.ridges,.mascot,.step+.step::before{display:none}.step,.state,.state-stage{border:1px solid CanvasText}.state[aria-pressed=true]{background:Highlight;color:HighlightText;forced-color-adjust:none}.state[aria-pressed=true] b{color:HighlightText}.art,.float,.note{forced-color-adjust:none}.log{color:CanvasText}}
+@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){.dusk,.state-stage{background:var(--fold-bg-panel)}.curves{display:none}}
+@media(forced-colors:active){.curves,.mascot,.step+.step::before{display:none}.step,.state,.state-stage{border:1px solid CanvasText}.state[aria-pressed=true]{background:Highlight;color:HighlightText;forced-color-adjust:none}.state[aria-pressed=true] b{color:HighlightText}.art,.float,.note{forced-color-adjust:none}.log{color:CanvasText}}
 @media(prefers-reduced-motion:reduce){.step-3 .hand{translate:72px 0}}

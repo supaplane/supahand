@@ -2,10 +2,6 @@
  --lit-top:light-dark(color-mix(in oklab,var(--fold-paper-200) 94%,var(--fold-signal)),color-mix(in oklab,var(--fold-charcoal-800) 94%,var(--fold-signal)));
  --lit-mid:light-dark(color-mix(in oklab,var(--fold-paper-200) 86%,var(--fold-signal)),color-mix(in oklab,var(--fold-charcoal-900) 95%,var(--fold-signal)));
  --lit-low:light-dark(color-mix(in oklab,var(--fold-paper-300) 62%,var(--fold-signal)),color-mix(in oklab,var(--fold-charcoal-900) 70%,var(--fold-signal-deep)));
- --lit-ray:light-dark(rgb(255 255 255/.55),rgb(245 240 232/.06));
- --lit-ray-low:light-dark(rgb(255 255 255/.3),rgb(245 240 232/.045));
- --lit-shade:light-dark(rgb(122 92 40/.13),rgb(0 0 0/.34));
- --lit-glow:light-dark(rgb(232 179 61/.32),rgb(232 179 61/.2));
  --lit-rim:light-dark(rgb(255 255 255/.7),rgb(255 255 255/.09));
  --mat:light-dark(rgb(255 255 255/.5),rgb(255 255 255/.07));
  --mat-edge:light-dark(rgb(38 30 12/.12),rgb(255 255 255/.12));
@@ -21,12 +17,6 @@
 .lit{position:relative;isolation:isolate;width:min(var(--frame-max),100% - 2*var(--edge));margin-inline:auto;border-radius:var(--r-lit);
  background:linear-gradient(180deg,var(--lit-top),var(--lit-mid) 48%,var(--lit-low));box-shadow:inset 0 0 0 1px var(--lit-rim)}
 @supports (corner-shape:squircle){.lit{corner-shape:squircle;border-radius:calc(var(--r-lit)*1.6)}}
-.lit-planes{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip;border-radius:inherit;corner-shape:inherit}
-.lit-planes i{position:absolute;inset:-96px 0}
-.lit-planes .p1{inset:-96px auto -96px 0;width:32%;clip-path:polygon(0 0,100% 0,42% 100%,0 100%);background:linear-gradient(101deg,transparent 22%,var(--lit-ray) 63%)}
-.lit-planes .p2{inset:-96px 0 -96px auto;width:22%;clip-path:polygon(0 0,100% 0,100% 100%,59% 100%);background:linear-gradient(262deg,transparent 8%,var(--lit-shade) 62%)}
-.lit-planes .p3{inset:auto 0 -96px;height:48%;clip-path:polygon(0 46%,100% 0,100% 100%,0 100%);background:linear-gradient(168deg,var(--lit-ray-low) 32%,transparent 60%)}
-.lit-planes .p4{inset:auto 0 0;height:70%;background:radial-gradient(56% 62% at 50% 82%,var(--lit-glow),transparent 72%)}
 .hero-shell{padding:clamp(40px,3.9vw,56px) clamp(12px,1.7vw,24px) clamp(28px,3.4vw,48px)}
 .hero h1{margin-bottom:16px}
 .hero-lead{margin-bottom:24px}
@@ -46,7 +36,7 @@
 .ring svg{position:absolute;inset:-.4em 0;width:100%;height:calc(100% + .8em);overflow:visible}
 .ring path{fill:none;stroke:var(--ink-color-signal);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
 @media(max-width:960px){#faq .narrow{grid-template-columns:minmax(0,1fr)}#faq h2{position:static}}
-@media(max-width:700px){.frame{border-inline:0}.lit-planes .p1,.lit-planes .p2{display:none}}
+@media(max-width:700px){.frame{border-inline:0}}
 /* motion */
 html.js .reveal{opacity:1;transform:none;transition:none}
 @media (prefers-reduced-motion:no-preference){
@@ -58,11 +48,10 @@ html.js .reveal{opacity:1;transform:none;transition:none}
 
 }
 
-@media (forced-colors:active){.lit{background:Canvas;border:1px solid CanvasText}.lit-planes{display:none}.ring path{stroke:Highlight}}
-@media (prefers-contrast:more),(prefers-reduced-transparency:reduce){.lit{background:var(--fold-bg-panel);box-shadow:inset 0 0 0 1px var(--fold-border-control)}.lit-planes{display:none}}
+@media (forced-colors:active){.lit{background:Canvas;border:1px solid CanvasText}.ring path{stroke:Highlight}}
+@media (prefers-contrast:more),(prefers-reduced-transparency:reduce){.lit{background:var(--fold-bg-panel);box-shadow:inset 0 0 0 1px var(--fold-border-control)}}
 
 .install-lit h2{margin:0 0 14px;font-size:clamp(1.85rem,3.1vw,2.6rem);font-weight:600;letter-spacing:-.03em;line-height:1.08}
-.lit-quiet .p3{display:none}
 #faq .faq-list{margin-top:0;max-width:none}
 .logo-mark{display:block;width:28px;height:28px;background-color:var(--fold-text-primary);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;opacity:.86}
 @media(forced-colors:active){.logo-mark{background-color:CanvasText;opacity:1}}
