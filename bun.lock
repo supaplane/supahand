@@ -31,6 +31,9 @@
     "packages/ink": {
       "name": "@supahand/ink",
     },
+    "packages/macos-bridge": {
+      "name": "@supahand/macos-bridge",
+    },
     "packages/protocol": {
       "name": "@supahand/protocol",
     },
@@ -231,6 +234,8 @@
     "@supahand/desktop": ["@supahand/desktop@workspace:apps/desktop"],
 
     "@supahand/ink": ["@supahand/ink@workspace:packages/ink"],
+
+    "@supahand/macos-bridge": ["@supahand/macos-bridge@workspace:packages/macos-bridge"],
 
     "@supahand/protocol": ["@supahand/protocol@workspace:packages/protocol"],
 
