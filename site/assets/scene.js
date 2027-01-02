@@ -110,6 +110,11 @@
       y = clamp((H + top) / 2 - cy * scale, H - DESK.h * scale, top) - rigs[os].y * scale;
     }
     view.toggleAttribute("data-far", far);
+    /* Cursor size: about 2% of the demo's width, never under 1.15rem or over 1.75rem. */
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const cursor = clamp(W * 0.021, 1.15 * rem, 1.75 * rem);
+    layer.style.setProperty("--k", (cursor / 24 / scale).toFixed(4));
+    layer.style.setProperty("--z", (far ? 1 : scale / base).toFixed(4));
     view.style.setProperty("--s", phone ? 1 : base.toFixed(4));
     world.classList.toggle("cam", animate);
     world.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${scale.toFixed(4)})`;
@@ -297,7 +302,7 @@
   };
   const click = async () => {
     pointer.classList.add("down");
-    await wait(130);
+    await wait(260);
     pointer.classList.remove("down");
   };
 
@@ -350,7 +355,7 @@
         await wait(420);
         rest();
         place(480, 470);
-        await moveTo(formula.x + formula.w - 24, formula.y + 14);
+        await moveTo(formula.x + formula.w - 8, formula.y + formula.h - 2);
         await click();
         app.querySelector(".formula").classList.add("edit");
         await wait(480);
