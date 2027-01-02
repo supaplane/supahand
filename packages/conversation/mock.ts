@@ -7,8 +7,11 @@ import type { InkSurface, PlanChunk, Planner, PlanRequest } from "./controller";
 import type { LiveAudioSource, LiveTransport } from "./live";
 import type { SpeechChunk, SpeechOutput } from "./speech";
 
-/** Let pending promise callbacks run. */
-export const settle = () => new Promise<void>((done) => setTimeout(done, 0));
+/**
+ * Let pending promise callbacks run. Not a timer: Windows rounds `setTimeout(0)`
+ * up to about 16 ms, which is too slow for repeated stepping.
+ */
+export const settle = () => new Promise<void>((done) => setImmediate(done));
 
 type Deferred = { resolve(): void; reject(error: Error): void };
 
